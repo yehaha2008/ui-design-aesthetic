@@ -1,0 +1,50 @@
+# ui-design-aesthetic（全局 UI 排版与审美插件）
+
+将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`）**、**12 条审美黑名单**、**视觉标杆基准** 与 **独立评审子代理** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
+
+## 目录结构
+
+```text
+ui-design-aesthetic/
+├── plugin.json                              # 插件清单
+├── rules/AGENTS.md                          # 全局常驻精炼铁律 + 技能路由触发
+├── agents/ui-design-reviewer.md             # 独立 UI 审美与红线走查子代理
+└── skills/ui-design-aesthetic/
+    ├── SKILL.md                             # 4 步设计执行与多断点自检流程
+    ├── references/
+    │   ├── layout-spec.md                   # 24 条完整排版规范（R01-R24）
+    │   ├── anti-patterns.md                 # 12 条审美黑名单（A01-A12）
+    │   └── taste-benchmarks.md              # 标杆品味锚点 + 专属补充区
+    └── examples/
+        ├── README.md                        # 参考图库说明
+        ├── good/                            # 放你喜欢的标杆界面截图 + 批注
+        └── bad/                             # 放你讨厌的反面界面截图 + 批注
+```
+
+## 安装与团队共享（Antigravity）
+
+### 全局安装（本机所有项目与 Agent 自动生效）
+
+```bash
+git clone https://github.com/yehaha2008/ui-design-aesthetic.git ~/.gemini/config/plugins/ui-design-aesthetic
+```
+
+### 单项目共享（推荐团队协作）
+
+```bash
+git clone https://github.com/yehaha2008/ui-design-aesthetic.git .agents/plugins/ui-design-aesthetic
+```
+
+提交到项目 Git 仓库后，其他同事拉取代码打开项目即可自动生效。
+
+### 更新插件
+
+```bash
+git -C ~/.gemini/config/plugins/ui-design-aesthetic pull
+```
+
+## 持续迭代方式
+
+1. 随时往 `skills/ui-design-aesthetic/examples/good/` 与 `bad/` 放入截图（支持 `.png` / `.jpg` / `.webp`）及同名 `.md` 批注；
+2. 对话中纠正 AI 审美判断后使用 `/learn`，将偏好沉淀进 `taste-benchmarks.md` 或 `anti-patterns.md`；
+3. 需要关闭或查看插件详情时，前往 Antigravity 的 **Customizations / Plugins** 页面管理 `ui-design-aesthetic`。
