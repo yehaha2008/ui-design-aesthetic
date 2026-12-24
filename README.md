@@ -9,17 +9,20 @@ ui-design-aesthetic/
 ├── plugin.json                              # 插件清单
 ├── rules/AGENTS.md                          # 全局常驻精炼铁律 + 技能路由触发
 ├── agents/ui-design-reviewer.md             # 独立 UI 审美与红线走查子代理
-└── skills/ui-design-aesthetic/
-    ├── SKILL.md                             # 4 步设计执行与多断点自检流程
-    ├── references/
-    │   ├── layout-spec.md                   # 24 条完整排版规范（R01-R24）
-    │   ├── motion-spec.md                   # 8 条交互动效与 AI 状态机规范（M01-M08）
-    │   ├── anti-patterns.md                 # 18 条审美与动效黑名单（A01-A18）
-    │   └── taste-benchmarks.md              # 标杆品味锚点 + 专属补充区
-    └── examples/
-        ├── README.md                        # 参考图库说明
-        ├── good/                            # 标杆界面批注（含 affectUI 示例）
-        └── bad/                             # 反面界面截图 + 批注
+└── skills/
+    ├── learn-ui-reference/
+    │   └── SKILL.md                         # 自动学习新 UI/动效网站并去重合入规范
+    └── ui-design-aesthetic/
+        ├── SKILL.md                             # 4 步设计执行与多断点自检流程
+        ├── references/
+        │   ├── layout-spec.md                   # 24 条完整排版规范（R01-R24）
+        │   ├── motion-spec.md                   # 8 条交互动效与 AI 状态机规范（M01-M08）
+        │   ├── anti-patterns.md                 # 18 条审美与动效黑名单（A01-A18）
+        │   └── taste-benchmarks.md              # 标杆品味锚点 + 专属补充区
+        └── examples/
+            ├── README.md                        # 参考图库说明
+            ├── good/                            # 标杆界面批注（含 affectUI 示例）
+            └── bad/                             # 反面界面截图 + 批注
 ```
 
 ## 安装与团队共享（Antigravity）
@@ -46,6 +49,7 @@ git -C ~/.gemini/config/plugins/ui-design-aesthetic pull
 
 ## 持续迭代方式
 
-1. 随时往 `skills/ui-design-aesthetic/examples/good/` 与 `bad/` 放入截图（支持 `.png` / `.jpg` / `.webp`）及同名 `.md` 批注；
-2. 对话中纠正 AI 审美判断后使用 `/learn`，将偏好沉淀进 `taste-benchmarks.md` 或 `anti-patterns.md`；
-3. 需要关闭或查看插件详情时，前往 Antigravity 的 **Customizations / Plugins** 页面管理 `ui-design-aesthetic`。
+1. **自动学习新网站/仓库**：在对话中发一句 *“用 `learn-ui-reference` 学习这个网站：`https://...`”*，即可自动完成截屏解剖、源码动效参数提取、去重合入并递增版本；
+2. **手动投喂参考图**：随时往 `skills/ui-design-aesthetic/examples/good/` 与 `bad/` 放入截图（支持 `.png` / `.jpg` / `.webp`）及同名 `.md` 批注；
+3. **纠偏沉淀**：对话中纠正 AI 审美判断后使用 `/learn`，将偏好沉淀进 `taste-benchmarks.md` 或 `anti-patterns.md`；
+4. **插件管理**：需要关闭或查看插件详情时，前往 Antigravity 的 **Customizations / Plugins** 页面管理 `ui-design-aesthetic`。
