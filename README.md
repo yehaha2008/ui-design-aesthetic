@@ -11,7 +11,8 @@ ui-design-aesthetic/
 ├── agents/ui-design-reviewer.md             # 独立 UI 审美与红线走查子代理
 └── skills/
     ├── learn-ui-reference/
-    │   └── SKILL.md                         # 自动学习新 UI/动效网站并去重合入规范
+    │   ├── SKILL.md                         # 自动学习新 UI/动效网站并去重合入规范
+    │   └── scripts/sync-to-github.py        # 通过 GitHub 插件一键原子同步（含截图）
     └── ui-design-aesthetic/
         ├── SKILL.md                             # 4 步设计执行与多断点自检流程
         ├── references/
@@ -49,7 +50,7 @@ git -C ~/.gemini/config/plugins/ui-design-aesthetic pull
 
 ## 持续迭代方式
 
-1. **自动学习新网站/仓库**：在对话中直接发 *“学习 `https://...`”*（也支持 *“学一下 `https://...`”* / *“learn `https://...`”*），即可自动触发 `learn-ui-reference` 完成截屏解剖、源码动效参数提取、去重合入并递增版本（非 UI 链接会自动跳过不污染插件）；
+1. **自动学习新网站/仓库**：在对话中直接发 *“学习 `https://...`”*（也支持 *“学一下 `https://...`”* / *“learn `https://...`”*），即可自动触发 `learn-ui-reference` 完成截屏解剖、源码动效参数提取、去重合入、递增版本并通过 GitHub 插件自动推送文本与参考截图至远端仓库（非 UI 链接会自动跳过不污染插件）；
 2. **手动投喂参考图**：随时往 `skills/ui-design-aesthetic/examples/good/` 与 `bad/` 放入截图（支持 `.png` / `.jpg` / `.webp`）及同名 `.md` 批注；
 3. **纠偏沉淀**：对话中纠正 AI 审美判断后使用 `/learn`，将偏好沉淀进 `taste-benchmarks.md` 或 `anti-patterns.md`；
 4. **插件管理**：需要关闭或查看插件详情时，前往 Antigravity 的 **Customizations / Plugins** 页面管理 `ui-design-aesthetic`。

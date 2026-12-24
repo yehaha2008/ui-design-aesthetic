@@ -47,9 +47,13 @@ description: >-
 - 典型反面截图 + 痛点批注存入 `../ui-design-aesthetic/examples/bad/`（建议控制在 `≤ 5` 张）。
 - 仅当提炼出全新**全局底线铁律**时，才同步精炼更新 `../../rules/AGENTS.md` 与 `../../agents/ui-design-reviewer.md`。
 
-### Step 5 — 版本递增、校验与同步
+### Step 5 — 版本递增、校验与自动同步
 
-1. 递增插件根目录 `plugin.json` 的语义版本号并校验 JSON 合法性；
+1. 递增插件根目录 `plugin.json` 的语义版本号并校验 JSON 合法性（`jq . ~/.gemini/config/plugins/ui-design-aesthetic/plugin.json`）；
 2. 必要时更新 `README.md` 目录说明；
-3. 若用户要求团队同步，推送更新至团队仓库（`https://github.com/yehaha2008/ui-design-aesthetic`）并执行 `git clone` + `diff` 校验一致。
-4. 向用户简洁汇报：**学到了哪些增量规则/参数、改了哪些文件、是否发现可借鉴的反例或瑕疵**。
+3. 直接运行内置原子同步脚本（复用 Antigravity 已连接的 GitHub 插件 `gh api`，无需打开 Chrome，可同时推送文本规范与 `.png`/`.jpg`/`.webp` 二进制截图）：
+   ```bash
+   python3 ~/.gemini/config/plugins/ui-design-aesthetic/skills/learn-ui-reference/scripts/sync-to-github.py -m "feat: learn <site> (vX.Y.Z)"
+   ```
+   若 GitHub 插件未连接或推送失败，明确提示用户检查 **Plugins → GitHub → Accounts** 后再重试；
+4. 向用户简洁汇报：**学到了哪些增量规则/参数、改了哪些文件、GitHub 提交链接以及是否发现可借鉴的反例或瑕疵**。
