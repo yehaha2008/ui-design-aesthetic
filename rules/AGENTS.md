@@ -1,0 +1,11 @@
+# UI Design & Layout Aesthetic Rules
+
+Whenever a task involves UI/UX design, page layout architecture, spacing or grid decisions, responsive breakpoints, frontend or native UI code (iOS/SwiftUI, Android/Compose, macOS/Windows, Web/HTML/CSS/React), visual mockups, screenshot critique, or design-to-dev handoff, **activate and follow the `ui-design-aesthetic` skill** before producing solutions.
+
+## Non-Negotiable Baseline (Always On)
+
+1. **4/8 Spacing Grid & Tokens**: Base spacing on `space.100 = 8` with `4` fine steps (and `2 / 6 / 10` strictly for optical/icon compensation). Do not invent arbitrary odd magic values such as `13`, `15`, `17`, or `19`.
+2. **Zero External Margin on Leaf Components**: Atomic/leaf UI components (`Button`, `Input`, `Badge`, `Card`, `Avatar`, etc.) must not declare external `margin`. Own all spacing in parent layout primitives (`Box`, `Stack`, `Inline`, `Grid`, `Bleed`) via `gap` and `padding`.
+3. **Space-Driven Adaptation, Safe Areas & Targets**: Adapt by available window size class (supporting reflow down to `320` width and dynamic font scaling), never by hardcoded device type. Keep interactive controls inside native safe areas and away from desktop window bottom edges. Meet minimum hit targets: iOS `44×44 pt`, Android `48×48 dp`, Desktop pointer `≥ 32×32 px` (touch `44×44`).
+4. **Whitespace Over Noise & Anti-Slop Aesthetics**: Use proximity and whitespace before reaching for dividers or nested borders. Avoid generic "AI slop" styling: heavy layered shadows, rainbow/neon gradients, centered-everything layouts, flat typography hierarchy, and full-width stretched forms or prose on large screens.
+5. **Visual & Redline Self-Check**: For substantial UI outputs or reviews, audit against rules `R01`–`R24` and the anti-patterns blacklist (or delegate an independent review to the `ui-design-reviewer` subagent). When previewing a runnable UI, inspect rendered screenshots at `390`, `834`, and `1440` widths and fix issues before concluding.
