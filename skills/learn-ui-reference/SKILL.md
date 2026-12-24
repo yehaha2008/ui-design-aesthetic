@@ -1,7 +1,7 @@
 ---
 name: learn-ui-reference
 description: >-
-  Use this skill whenever the user shares a UI design system URL, interactive/motion showcase website, GitHub UI component repository, or interface screenshot and asks to "learn from this site", "study its design/motion", "extract its aesthetic rules", or "update our ui-design-aesthetic plugin". Automates visual inspection, token/motion extraction, deduplicated merging into references/examples, and versioned sync.
+  Use this skill whenever the user says "学习 <URL>", "学一下 <URL>", "learn <URL>", or shares a UI design system URL, interactive/motion showcase website, GitHub UI component repository, or interface screenshot asking to extract its design/motion rules or update the ui-design-aesthetic plugin. Automates visual inspection, token/motion extraction, deduplicated merging into references/examples, and versioned sync.
 ---
 
 # Learn UI Reference 自动化审美学习流水线
@@ -14,7 +14,7 @@ description: >-
 
 1. **打开并截图**：使用内置浏览器或 Chrome DevTools 访问目标网址，等待完全渲染后截取首屏与核心交互态（如下拉、Tab 切换、展开、审批确认、加载态）。
 2. **定位真实规范源**：优先查找站点的 Docs、Design System / Tokens 页面、开源 GitHub 仓库或免费组件源码，用真实参数代替肉眼猜想。
-3. **遵守边界**：仅分析公开/免费可访问的内容；不绕过登录态、付费墙或验证码。
+3. **遵守边界**：仅分析公开/免费可访问的内容；不绕过登录态、付费墙或验证码。若打开后发现该链接**与 UI / 视觉设计 / 交互动效无关**，仅做正常摘要汇报并停止，不要污染 `ui-design-aesthetic` 插件。
 
 ### Step 2 — 平面与布局解剖（对照 `R01`–`R24`）
 
