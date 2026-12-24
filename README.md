@@ -49,7 +49,7 @@ git -C ~/.gemini/config/plugins/ui-design-aesthetic pull
 
 ## 持续迭代方式
 
-1. **自动学习新网站/仓库**：在对话中发一句 *“用 `learn-ui-reference` 学习这个网站：`https://...`”*，即可自动完成截屏解剖、源码动效参数提取、去重合入并递增版本；
+1. **自动学习新网站/仓库**：在对话中直接发 *“学习 `https://...`”*（也支持 *“学一下 `https://...`”* / *“learn `https://...`”*），即可自动触发 `learn-ui-reference` 完成截屏解剖、源码动效参数提取、去重合入并递增版本（非 UI 链接会自动跳过不污染插件）；
 2. **手动投喂参考图**：随时往 `skills/ui-design-aesthetic/examples/good/` 与 `bad/` 放入截图（支持 `.png` / `.jpg` / `.webp`）及同名 `.md` 批注；
 3. **纠偏沉淀**：对话中纠正 AI 审美判断后使用 `/learn`，将偏好沉淀进 `taste-benchmarks.md` 或 `anti-patterns.md`；
 4. **插件管理**：需要关闭或查看插件详情时，前往 Antigravity 的 **Customizations / Plugins** 页面管理 `ui-design-aesthetic`。
