@@ -1,6 +1,6 @@
-# 交互动效与微交互规范 v1.1（`M01`–`M10`）
+# 交互动效与微交互规范 v1.2（`M01`–`M10`）
 
-> **方法论来源**：提炼自 **affectUI**、**Animate UI**、**Motion Primitives**、**Cult UI** 与 **Libraries.dev** 的开源源码、设计系统文档与交互状态机，融合多端原生应用性能与无障碍最佳实践。  
+> **方法论来源**：提炼自 **affectUI**、**Animate UI**、**Motion Primitives**、**Cult UI**、**Libraries.dev** 与 **Aceternity UI** 的开源源码、设计系统文档与交互状态机，融合多端原生应用性能与无障碍最佳实践。  
 > **规则总量**：**共 10 条核心动效规则（`M01`–`M10`）**。
 
 ---
@@ -37,9 +37,9 @@
 | **`--motion-spring-pop`** | `cubic-bezier(0.34, 1.56, 0.64, 1)` | 仅用于**极小范围落定反馈**（对勾、星标、完成徽章 Pop），**严禁用于跨屏位移或弹窗** |
 | **`--motion-glide`** | `cubic-bezier(0.25, 0.9, 0.3, 1)` | 水平滑动指示条、Tab / Segmented Control 胶囊平滑切换 |
 
-### 6 档 Spring 物理弹簧阶梯（跨端源码实测）
+### 9 档 Spring 物理弹簧阶梯（跨端源码实测）
 
-提炼自 **Animate UI**、**Motion Primitives** 与 **Cult UI** 开源组件源码，可直接映射至 Motion / SwiftUI / Jetpack Compose：
+提炼自 **Animate UI**、**Motion Primitives**、**Cult UI** 与 **Aceternity UI** 开源组件源码，可直接映射至 Motion / SwiftUI / Jetpack Compose：
 
 | 交互场景 | 源码实测 Spring 参数 | 体感特征 |
 | :--- | :--- | :--- |
@@ -49,6 +49,9 @@
 | **文字形变 / 滑动数字** | `stiffness: 280, damping: 18, mass: 0.3` | 轻质量微弹、灵动不拖沓 |
 | **常规弹窗 / 展开卡片** | `stiffness: 150–200, damping: 20–25`（弹窗 `bounce: 0`，卡片 `bounce ≤ 0.2`） | 沉稳舒展 |
 | **柔和磁吸反馈（Magnetic）** | `stiffness: 26.7, damping: 4.1, mass: 0.2` | 轻盈吸附跟随指针（慎用于高频表单） |
+| **滚动追踪进度束（Tracing Beam）** | `stiffness: 500, damping: 90` | 高刚度强阻尼，紧贴滚动条无滞后晃动 |
+| **滚动缩放导航栏（Resizable Navbar）** | `stiffness: 200, damping: 50` | 沉稳过阻尼收缩为悬浮胶囊，无回弹干扰 |
+| **词组翻转（Flip Words）** | `stiffness: 100, damping: 10`（**仅限标题/营销**） | 轻盈浮起微弹，禁用在高频业务表单 |
 
 ### 品牌人格 × 物理性格决策表（严禁同产品内精神分裂）
 
@@ -143,9 +146,9 @@
 
 ---
 
-## `M09` 高质感产品微交互模版（4 种）
+## `M09` 高质感产品微交互模版（10 种）
 
-提炼自 **Motion Primitives** 与 **Cult UI**，均服务于“交代空间因果、降低切换迷失感”：
+提炼自 **Motion Primitives**、**Cult UI** 与 **Aceternity UI**，均服务于“交代空间因果、降低切换迷失感”：
 
 1. **共享元素形变（Morphing Dialog / Popover / Toolbar）**
    - 使用 FLIP（`getBoundingClientRect` + `transform`）或 Motion `layoutId`，让触发卡片平滑展开变形为详情弹窗，收起时原路缩回，消除弹窗“凭空闪现”的割裂感。
@@ -156,6 +159,20 @@
    - 根据 `nextIndex - prevIndex` 正负自动决定面板从左侧还是右侧滑入（结合 `M04` 非对称滑块胶囊）；若通过键盘方向键触发，遵守 `M01` 直接 `0ms` 瞬切。
 4. **悬停渐进揭示卡（Shift Card）**
    - 静止态只展示标题与核心状态；Hover / Focus-within 时通过 CSS Grid `0fr → 1fr` 平滑揭示次级元信息与操作按钮，隐藏态务必挂载 `inert`。
+5. **聚焦对比卡组（Focus Cards）**
+   - 鼠标移入某张卡片时，对兄弟卡片施加轻微 `blur-sm` 与 `scale-[0.98–0.99]`（`150–300ms`），强化当前焦点视觉层级而不改变网格占位。
+6. **方向感知悬停层（Direction-Aware Hover）**
+   - 基于指针进入象限角（`atan2`）判断从上/右/下/左哪一侧滑入遮罩文案，背景图同步轻放大（`scale-[1.15]`，`duration: 0.2s–0.5s`），赋予画廊与媒体卡真实空间因果。
+7. **多态反馈按钮（Stateful Button）**
+   - 将提交按钮本身升级为状态机（`Idle → Spinner → Checkmark → Idle`），宽高过渡平滑、绝不跳动（`duration: 0.2s–0.3s`），省去按钮旁重复的状态文字。
+8. **对比滑块与局部放大镜（Compare Slider & Lens）**
+   - **Compare Slider**：通过拖动分割线（`radial-gradient(50px–100px at left, white, transparent)` 柔光分割束，支持 3D 展示态 `rotateX(15deg) translateZ(80px)`）直观对比前后版本；
+   - **Lens**：跟随指针呈现圆形放大遮罩（`radial-gradient(circle 85px at x y, black 100%, transparent 100%)`，`duration: 0.3s`），适用于设计稿细节核查与摄影预览。
+9. **滚动收缩导航栏（Resizable Navbar）**
+   - 页面滚动超过阈值后，顶部全宽导航平滑收缩为带 `backdrop-blur-md` 的居中悬浮胶囊，使用过阻尼弹簧（`stiffness: 200, damping: 50`），兼顾首屏大气与滚动后阅读面积。
+10. **占位轮播消散输入框与分步加载器（Vanish Input & Multi-Step Loader）**
+    - **Vanish Input**：多条示例 Prompt 自动滑入轮播，提交瞬间输入文字缩放淡出或粒子消散（`duration: 0.3s, scale-50`）；
+    - **Multi-Step Loader**：长任务期间居中高亮当前步骤，上下辅以径向渐隐遮罩（`radial-gradient(900px at center, transparent 30%, white)` + `backdrop-blur-2xl`，`duration: 0.5s`）收敛视线。
 
 ---
 
