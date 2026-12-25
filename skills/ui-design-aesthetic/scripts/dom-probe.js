@@ -34,13 +34,23 @@
     });
   }
 
+  const isClippedByAncestor = (el) => {
+    let p = el.parentElement;
+    while (p && p !== document.body && p !== document.documentElement) {
+      const ox = getComputedStyle(p).overflowX;
+      if (ox === 'hidden' || ox === 'clip' || ox === 'auto' || ox === 'scroll') return true;
+      p = p.parentElement;
+    }
+    return false;
+  };
+
   // 2. Clipped / overflowing elements & text (Broken)
   const allEls = document.querySelectorAll('main *, header *, article *, section *, nav *');
   for (let i = 0; i < allEls.length && broken.length < 40; i++) {
     const el = allEls[i];
     if (!isVisible(el)) continue;
     const r = el.getBoundingClientRect();
-    if (r.right > vw + 2 || r.left < -2) {
+    if ((r.right > vw + 2 || r.left < -2) && !isClippedByAncestor(el)) {
       broken.push({ rule: 'R24', type: 'viewport-clip', target: labelOf(el), right: Math.round(r.right), vw });
     }
     const cs = getComputedStyle(el);
