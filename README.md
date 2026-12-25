@@ -1,6 +1,6 @@
 # ui-design-aesthetic（全局 UI 排版与审美插件）
 
-将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`）**、**8 条交互动效规范（`M01`–`M08`）**、**18 条审美与动效黑名单（`A01`–`A18`）**、**视觉标杆基准** 与 **独立评审子代理** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
+将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`）**、**10 条交互动效规范（`M01`–`M10`）**、**19 条审美与动效黑名单（`A01`–`A19`）**、**官网特效隔离参考库**、**视觉标杆基准** 与 **独立评审子代理** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
 
 ## 目录结构
 
@@ -17,8 +17,9 @@ ui-design-aesthetic/
         ├── SKILL.md                             # 4 步设计执行与多断点自检流程
         ├── references/
         │   ├── layout-spec.md                   # 24 条完整排版规范（R01-R24）
-        │   ├── motion-spec.md                   # 8 条交互动效与 AI 状态机规范（M01-M08）
-        │   ├── anti-patterns.md                 # 18 条审美与动效黑名单（A01-A18）
+        │   ├── motion-spec.md                   # 10 条交互动效、Spring 阶梯与 AI 状态机（M01-M10）
+        │   ├── showcase-effects.md              # 官网营销特效隔离库与 6 大开源库选型表
+        │   ├── anti-patterns.md                 # 19 条审美与动效黑名单（A01-A19）
         │   └── taste-benchmarks.md              # 标杆品味锚点 + 专属补充区
         └── examples/
             ├── README.md                        # 参考图库说明

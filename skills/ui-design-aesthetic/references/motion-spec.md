@@ -1,16 +1,19 @@
-# 交互动效与微交互规范 v1.0（`M01`–`M08`）
+# 交互动效与微交互规范 v1.1（`M01`–`M10`）
 
-> **方法论来源**：提炼自 **affectUI**（开源 Motion / Component 源码、设计系统文档与交互状态机），融合多端原生应用性能与无障碍最佳实践。  
-> **规则总量**：**共 8 条核心动效规则（`M01`–`M08`）**。
+> **方法论来源**：提炼自 **affectUI**、**Animate UI**、**Motion Primitives**、**Cult UI** 与 **Libraries.dev** 的开源源码、设计系统文档与交互状态机，融合多端原生应用性能与无障碍最佳实践。  
+> **规则总量**：**共 10 条核心动效规则（`M01`–`M10`）**。
 
 ---
 
-## `M01` 动效克制铁律（4 条）
+## `M01` 动效克制铁律（7 条）
 
 1. **单区域最多 1 个显著动效**：同一卡片、消息气泡、面板或输入区内，绝不同时并排两个互相争抢注意力的动画。
 2. **退出快于进入**：用户关注新出现的内容，而离开的内容应利落退场（例如进入 `460ms` / 退出 `320ms`，或弹出 `220ms` / 收起 `160ms`）。
-3. **产品工作台禁用营销装饰动效**：漂移网格、WebGL 流光背景、流光渐变标题等仅用于官网/营销落地页，禁止塞入高频业务工作台。
+3. **产品工作台禁用营销装饰动效**：漂移网格、WebGL 流光背景、流光渐变标题等仅用于官网/营销落地页，禁止塞入高频业务工作台（营销特效参考独立文档 [showcase-effects.md](./showcase-effects.md)）。
 4. **状态切换绝不跳动（Nothing jumps）**：行高、卡片尺寸与锚点在加载、完成、报错切换时平滑过渡或预留稳定尺寸；不在组件旁重复展示相同状态信息。
+5. **“每天打开 50 次”克制律**（来自 Animate UI）：高频菜单、下拉、Popover 的动效必须快且不打扰——只交代“从哪来、到哪去”，立刻退场把舞台让给任务本身。
+6. **键盘导航零动画（Nothing on keyboard navigation）**：用户用方向键 `←/→/↑/↓` 快速切换菜单、Tab 或列表项时跳过过渡动画（`0ms`），绝不让动画拖慢键盘肌肉记忆。
+7. **全量可中断与原语注入**：连续点击或快速反向操作时，动画必须从当前帧平滑折返绝不阻塞吞事件；架构上优先在无头原语层（Radix / Base UI / React Aria）注入动效，不侵入业务组件的布局与样式。
 
 ---
 
@@ -33,6 +36,27 @@
 | **`--motion-ease`** | `cubic-bezier(0.22, 1, 0.36, 1)` | 默认主力减速曲线（快出慢停）：进入、展开、位移、宽度渐变 |
 | **`--motion-spring-pop`** | `cubic-bezier(0.34, 1.56, 0.64, 1)` | 仅用于**极小范围落定反馈**（对勾、星标、完成徽章 Pop），**严禁用于跨屏位移或弹窗** |
 | **`--motion-glide`** | `cubic-bezier(0.25, 0.9, 0.3, 1)` | 水平滑动指示条、Tab / Segmented Control 胶囊平滑切换 |
+
+### 6 档 Spring 物理弹簧阶梯（跨端源码实测）
+
+提炼自 **Animate UI**、**Motion Primitives** 与 **Cult UI** 开源组件源码，可直接映射至 Motion / SwiftUI / Jetpack Compose：
+
+| 交互场景 | 源码实测 Spring 参数 | 体感特征 |
+| :--- | :--- | :--- |
+| **高亮滑块 / Tooltip 跟随** | `stiffness: 300–350, damping: 35` | 极速利落、几乎无回弹 |
+| **自动高度折叠 / Tab / Switch** | `stiffness: 300, damping: 30, bounce: 0, restDelta: 0.01` | 零过冲、精准停稳 |
+| **灵动岛 / 共享元素形变** | `stiffness: 400, damping: 25–30` | 高响应、紧凑有弹性 |
+| **文字形变 / 滑动数字** | `stiffness: 280, damping: 18, mass: 0.3` | 轻质量微弹、灵动不拖沓 |
+| **常规弹窗 / 展开卡片** | `stiffness: 150–200, damping: 20–25`（弹窗 `bounce: 0`，卡片 `bounce ≤ 0.2`） | 沉稳舒展 |
+| **柔和磁吸反馈（Magnetic）** | `stiffness: 26.7, damping: 4.1, mass: 0.2` | 轻盈吸附跟随指针（慎用于高频表单） |
+
+### 品牌人格 × 物理性格决策表（严禁同产品内精神分裂）
+
+| 物理性格 | 参数倾向 | 适配产品类型 |
+| :--- | :--- | :--- |
+| **精密零回弹** | `cubic-bezier(0.22, 1, 0.36, 1)` 或 `bounce: 0` | 效率工具、B 端后台、系统级原生 App |
+| **轻质量微弹** | `mass: 0.3, damping: 18–25`（极轻微弹性） | 消费级 App、AI 助手、内容社区 |
+| **先锋表现力** | 强回弹 / 3D / 磁吸 / 液态金属 | **仅限**创意官网、新品发布页、交互 Demo |
 
 ---
 
@@ -116,3 +140,32 @@
 - 关闭或缩短至 `1ms`，移除 `animation` 与循环渐变位移；
 - 光扫文字回退为纯色 `-webkit-text-fill-color: currentColor`；
 - **完整保留所有状态切换、计数更新与可读文本**，不能因禁用动效而丢失反馈。
+
+---
+
+## `M09` 高质感产品微交互模版（4 种）
+
+提炼自 **Motion Primitives** 与 **Cult UI**，均服务于“交代空间因果、降低切换迷失感”：
+
+1. **共享元素形变（Morphing Dialog / Popover / Toolbar）**
+   - 使用 FLIP（`getBoundingClientRect` + `transform`）或 Motion `layoutId`，让触发卡片平滑展开变形为详情弹窗，收起时原路缩回，消除弹窗“凭空闪现”的割裂感。
+   - 推荐弹簧：`stiffness: 400, damping: 25–30`（或 `stiffness: 300, damping: 30, bounce: 0`）。
+2. **渐进式边缘模糊（Progressive Blur）**
+   - 在可滚动列表/悬浮导航边缘，叠加 4–6 层递增 `backdrop-filter: blur(1px → 8px)` 与 `mask-image` 渐变遮罩，替代生硬的纯色渐变条，呈现通透的原生层次感。
+3. **方向感知切换（Direction-Aware Tabs）**
+   - 根据 `nextIndex - prevIndex` 正负自动决定面板从左侧还是右侧滑入（结合 `M04` 非对称滑块胶囊）；若通过键盘方向键触发，遵守 `M01` 直接 `0ms` 瞬切。
+4. **悬停渐进揭示卡（Shift Card）**
+   - 静止态只展示标题与核心状态；Hover / Focus-within 时通过 CSS Grid `0fr → 1fr` 平滑揭示次级元信息与操作按钮，隐藏态务必挂载 `inert`。
+
+---
+
+## `M10` AI 多模态等待与反馈特效（来自 `Libraries.dev`）
+
+AI 产品最核心的体验痛点是模型思考/语音/生图那 `3–10s` 的等待焦虑。**铁律：同一时刻画面内只允许 1 个焦点在呼吸。**
+
+| 模版 | 源码实测节奏与机制 | 适用场景 |
+| :--- | :--- | :--- |
+| **Border Beam（绕边流光）** | `line 3.1s` / `pulse 2.3s` / `rotate 1.96s`；纯 CSS `@property --beam-angle` 或 `conic-gradient` 沿圆角边缘柔和扫过 | AI 输入框激活态、Agent 运行中卡片边框 |
+| **Thinking Orbs / Voice Glow / Ring** | 极低对比柔和光球呼吸 + 随音量振幅形变的环形光晕（`Libraries.dev` 提供 React / SwiftUI / React Native 多端参考） | 语音对话、AI 思考中等待态 |
+| **Liquid Gooey（液态粘连）** | SVG `feGaussianBlur` + `feColorMatrix` alpha 阈值融合（极克制使用） | 胶囊按钮展开合并、多选气泡聚合 |
+| **Image Generation Mosaic Loader** | 从低分辨率彩色马赛克网格随进度逐格清晰演变为成图 | AI 生图、视觉内容加载过渡 |
