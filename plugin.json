@@ -1,9 +1,9 @@
 {
   "name": "ui-design-aesthetic",
   "displayName": "UI Design & Layout Aesthetic",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "repository": "https://github.com/yehaha2008/ui-design-aesthetic",
-  "description": "Global multi-platform UI layout, spacing, responsive design, motion/micro-interactions (24 layout rules R01-R24, 10 motion rules M01-M10 with 9 Spring tiers and 10 product patterns), 19 anti-patterns (A01-A19), isolated showcase effects library (36 verified templates including deep Aceternity UI analysis), an automated design-learning skill (learn-ui-reference), and a dedicated UI design reviewer subagent.",
+  "description": "Global multi-platform UI layout, spacing, responsive design, motion/micro-interactions (24 layout rules R01-R24, 10 motion rules M01-M10 with 5 easing curves, 11 Spring tiers, and 20 product patterns), 19 anti-patterns (A01-A19), isolated showcase effects library (54 verified templates across all 7 UI/motion libraries), an automated design-learning skill (learn-ui-reference), and a dedicated UI design reviewer subagent.",
   "suggestedPrompts": [
     "按 R01-R24 与 M01-M10 规范评审当前界面的布局、动效与视觉审美",
     "设计一个适配手机、平板与桌面端的多端页面布局方案",

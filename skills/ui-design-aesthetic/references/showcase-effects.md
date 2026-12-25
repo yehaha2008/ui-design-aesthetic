@@ -1,4 +1,4 @@
-# 官网 / 营销展示页特效参考库 v1.1（隔离区）
+# 官网 / 营销展示页特效参考库 v1.2（隔离区）
 
 > [!CAUTION]
 > **严格隔离边界（对应反模式 `A14`）**：本文档收录的视觉特效**仅限官网 Hero、新品发布页、作品集与演示 Demo 使用**，并且**整页最多只允许 1 处视觉戏眼（Hero Moment）**，其余区域全部退后做克制排版。**严禁将这些特效流入高频 SaaS / 原生 App 工作台或数据表单页！**
@@ -40,7 +40,25 @@
 
 ---
 
-## 三、6 大开源 UI / 动效库选型速查表
+## 三、其余 5 大动效库深挖补充：官网表现力与创意交互特效（7 项实测参数）
+
+以下参数提取自 `motion-primitives`、`animate-ui`、`Libraries.dev` 与 `react-bits` 真实仓库源码，严格隔离在 `A14` 边界内使用：
+
+| # | 特效模式 | 来源库 | 核心机制与实测参数 | 适用戏眼位置 |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | **TextRoll & InfiniteSlider** | Motion Primitives | `TextRoll` 逐字 `rotateX: 0 → 90`（`ease: 'easeIn'`）；`InfiniteSlider` 线性无缝跑马灯支持悬停平滑降速（`speedOnHover`）而非生硬急停 | 首屏品牌标语、合作品牌 Logo 墙 |
+| 2 | **FlipButton & Clip-Path PageTransition** | Animate UI | 3D 翻转按钮（`stiffness: 280, damping: 20`，`rotateX/rotateY` 90° 双面翻折）与基于 `clip-path` 的视图擦除转场（`duration: 0.3–0.45s`） | 展示页 CTA 彩蛋、专题章节切换 |
+| 3 | **MetalFX（液态金属高光环 & MetalText）** | Libraries.dev | 基于液态金属着色器的金属流光边框与内阴影字形，随指针角度反射邻近高光 | 发布会旗舰按钮、限量徽章 |
+| 4 | **DistortionWaves（色散畸变波纹转场）** | Libraries.dev | 从按钮/边缘/头像向外扩散的色散 + 渐进模糊波纹，承载视图切换并保留玻璃细边 | AI 语音/新品视图转场戏眼 |
+| 5 | **MagicBento（跨卡边框共振聚光矩阵）** | React Bits | `cubic-bezier(0.22, 1, 0.36, 1)` + `(0.34, 1.4, 0.64, 1)` + `scale(0.97)` 按压，单指针径向光晕同时照亮相邻多张 Bento 卡片边框，原生支持 `prefers-reduced-motion` | 官网特性 Bento 矩阵 |
+| 6 | **FlowingMenu（方向感知跑马灯导航项）** | React Bits | `duration: 700–1100ms`、`cubic-bezier(0.2, 0.9, 0.2, 1)`，判断指针上下进入边并滑入横向跑马灯条 | 创意工作室全屏导航菜单 |
+| 7 | **ClickSpark & StickerPeel（点击径向火花 & 拟真剥离贴纸）** | React Bits | 点击点发射 8 射线短距火花 + 贴纸折角光影剥离，均支持 `prefers-reduced-motion`（**禁止用于常规业务按钮**） | 作品集彩蛋、互动营销页 |
+
+---
+
+## 四、6 大开源 UI / 动效库选型速查表
+
+> 注：以上 6 大开源库与 `affectUI`（共 **7 大来源**）均已完成真实源码参数深挖，全量 **54 套**可交互模版已收录至展厅。
 
 | 开源库 | 仓库 & 量级 | 核心优势 | 推荐归属 |
 | :--- | :--- | :--- | :--- |

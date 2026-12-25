@@ -1,6 +1,6 @@
-# 交互动效与微交互规范 v1.2（`M01`–`M10`）
+# 交互动效与微交互规范 v1.3（`M01`–`M10`）
 
-> **方法论来源**：提炼自 **affectUI**、**Animate UI**、**Motion Primitives**、**Cult UI**、**Libraries.dev** 与 **Aceternity UI** 的开源源码、设计系统文档与交互状态机，融合多端原生应用性能与无障碍最佳实践。  
+> **方法论来源**：提炼自 **affectUI**、**Animate UI**、**Motion Primitives**、**Cult UI**、**Libraries.dev**、**Aceternity UI** 与 **React Bits** 的开源源码、设计系统文档与交互状态机，融合多端原生应用性能与无障碍最佳实践。  
 > **规则总量**：**共 10 条核心动效规则（`M01`–`M10`）**。
 
 ---
@@ -29,15 +29,17 @@
 | `--motion-calm` | **`320ms`** | 大卡片重排、面板伸缩、快速退出转场 |
 | `--motion-slow` | **`420ms`** | 整组列表入场（每项错峰 `30–60ms`） |
 
-### 3 条核心缓动曲线
+### 5 条核心缓动曲线
 
 | Token | 曲线参数 | 适用边界 |
 | :--- | :--- | :--- |
 | **`--motion-ease`** | `cubic-bezier(0.22, 1, 0.36, 1)` | 默认主力减速曲线（快出慢停）：进入、展开、位移、宽度渐变 |
 | **`--motion-spring-pop`** | `cubic-bezier(0.34, 1.56, 0.64, 1)` | 仅用于**极小范围落定反馈**（对勾、星标、完成徽章 Pop），**严禁用于跨屏位移或弹窗** |
 | **`--motion-glide`** | `cubic-bezier(0.25, 0.9, 0.3, 1)` | 水平滑动指示条、Tab / Segmented Control 胶囊平滑切换 |
+| **`--motion-family`** | `cubic-bezier(0.26, 0.08, 0.25, 1)` | 来自 Cult UI `FamilyDrawer`：多视图无缝高度抽屉与 `0.27s` 切换专用 |
+| **`--motion-elastic-release`** | `cubic-bezier(0.2, 0.8, 0.2, 1)` | 来自 React Bits `ElasticSlider`：`280ms` 超界回弹与丝滑释放 |
 
-### 9 档 Spring 物理弹簧阶梯（跨端源码实测）
+### 11 档 Spring 物理弹簧阶梯（跨端源码实测）
 
 提炼自 **Animate UI**、**Motion Primitives**、**Cult UI** 与 **Aceternity UI** 开源组件源码，可直接映射至 Motion / SwiftUI / Jetpack Compose：
 
@@ -52,6 +54,8 @@
 | **滚动追踪进度束（Tracing Beam）** | `stiffness: 500, damping: 90` | 高刚度强阻尼，紧贴滚动条无滞后晃动 |
 | **滚动缩放导航栏（Resizable Navbar）** | `stiffness: 200, damping: 50` | 沉稳过阻尼收缩为悬浮胶囊，无回弹干扰 |
 | **词组翻转（Flip Words）** | `stiffness: 100, damping: 10`（**仅限标题/营销**） | 轻盈浮起微弹，禁用在高频业务表单 |
+| **原地胶囊展开面板（MorphSurface）** | `stiffness: 550, damping: 45, mass: 0.7`（次级 `500/35`、`350/22`） | 紧凑高响应原地展开，无拖泥带水 |
+| **无头物理开关（AnimatedSwitch）** | `stiffness: 300, damping: 25, bounce: 0` | 搭配按压微拉伸，零过冲精准停稳 |
 
 ### 品牌人格 × 物理性格决策表（严禁同产品内精神分裂）
 
@@ -146,9 +150,9 @@
 
 ---
 
-## `M09` 高质感产品微交互模版（10 种）
+## `M09` 高质感产品微交互模版（20 种）
 
-提炼自 **Motion Primitives**、**Cult UI** 与 **Aceternity UI**，均服务于“交代空间因果、降低切换迷失感”：
+提炼自 **Motion Primitives**、**Cult UI**、**Aceternity UI**、**Animate UI** 与 **React Bits**，均服务于“交代空间因果、降低切换迷失感”：
 
 1. **共享元素形变（Morphing Dialog / Popover / Toolbar）**
    - 使用 FLIP（`getBoundingClientRect` + `transform`）或 Motion `layoutId`，让触发卡片平滑展开变形为详情弹窗，收起时原路缩回，消除弹窗“凭空闪现”的割裂感。
@@ -173,6 +177,26 @@
 10. **占位轮播消散输入框与分步加载器（Vanish Input & Multi-Step Loader）**
     - **Vanish Input**：多条示例 Prompt 自动滑入轮播，提交瞬间输入文字缩放淡出或粒子消散（`duration: 0.3s, scale-50`）；
     - **Multi-Step Loader**：长任务期间居中高亮当前步骤，上下辅以径向渐隐遮罩（`radial-gradient(900px at center, transparent 30%, white)` + `backdrop-blur-2xl`，`duration: 0.5s`）收敛视线。
+11. **悬停径向聚光卡（Spotlight）**（Motion Primitives）
+    - 使用 `useSpring(0, { bounce: 0 })` 平滑跟随指针在卡片表面投影低饱和径向光晕，提示当前可交互焦点。
+12. **共享字符平滑形变（TextMorph）**（Motion Primitives）
+    - 使用 `stiffness: 280, damping: 18, mass: 0.3` 与 `layoutId`，同字符平滑位移动画替代生硬交叉淡入（如 `Save ↔ Saved`、`Confirm ↔ Continue`）。
+13. **动态宽高展开工具栏（ToolbarExpandable）**（Motion Primitives）
+    - 使用 `bounce: 0.1, duration: 0.25s`，单胶囊按内容实测宽高无缝展开/切换子面板，绝无跳动。
+14. **多视图无缝高度抽屉（FamilyDrawer）**（Cult UI）
+    - 使用标志性缓动 `[0.26, 0.08, 0.25, 1]` / `[0.25, 1, 0.5, 1]`、`duration: 0.27s`、`scale: 0.96 → 1`，在多步抽屉视图间丝滑过渡容器高度。
+15. **胶囊原地变形指令面（MorphSurface）**（Cult UI）
+    - 使用 `stiffness: 550, damping: 45, mass: 0.7` 与 `layoutId`，紧凑按钮原地展开为 AI 提示词/反馈面板。
+16. **物理弹性重排列表（SortableList）**（Cult UI）
+    - 使用 `bounce: 0–0.2`、`duration: 0.12–0.4s` 与 `layoutId` 实现 FLIP 行重排、拖拽抬升与完成折叠。
+17. **实时占比投票条（ChoicePoll / VoteTally）**（Cult UI）
+    - 点击选项后平滑伸缩占比进度条，配合 `tabular-nums` 防数字抖动。
+18. **路径描边勾选与零过冲开关（AnimatedCheckbox & Switch）**（Animate UI）
+    - Checkbox 采 `duration: 0.2s`、`scale: 0.95 → 1.05` + SVG `pathLength: 0 → 1` 描边；Switch 采 `stiffness: 300, damping: 25, bounce: 0`。
+19. **图标微弹复制与液态填充按钮（CopyButton & LiquidButton）**（Animate UI）
+    - CopyButton 采 `duration: 0.25s`、`scale: 0 ↔ 1` 交叉切图标；LiquidButton 采 `duration: 0.3s`、`ease: [0.25, 0.1, 0.35, 1]` 由底向上液态灌注。
+20. **超界橡胶拉伸滑块（ElasticSlider）**（React Bits）
+    - 采 `duration: 280ms`、`cubic-bezier(0.2, 0.8, 0.2, 1)`，拖过 `0%`/`100%` 边界时按体积守恒（`scaleX` 与 `1/scaleX`）橡胶拉伸并放大端侧图标（`scale(1 → 1.35)`），松手回弹，原生响应 `prefers-reduced-motion`。
 
 ---
 
@@ -186,3 +210,4 @@ AI 产品最核心的体验痛点是模型思考/语音/生图那 `3–10s` 的�
 | **Thinking Orbs / Voice Glow / Ring** | 极低对比柔和光球呼吸 + 随音量振幅形变的环形光晕（`Libraries.dev` 提供 React / SwiftUI / React Native 多端参考） | 语音对话、AI 思考中等待态 |
 | **Liquid Gooey（液态粘连）** | SVG `feGaussianBlur` + `feColorMatrix` alpha 阈值融合（极克制使用） | 胶囊按钮展开合并、多选气泡聚合 |
 | **Image Generation Mosaic Loader** | 从低分辨率彩色马赛克网格随进度逐格清晰演变为成图 | AI 生图、视觉内容加载过渡 |
+| **BotAvatars（动态表情智能体头像）** | 2D Canvas 矢量充气造型 + 眨眼/环顾微动作，内置 `idle / working / sleeping` 三态交叉动画，零 WebGL 依赖，支持 `prefers-reduced-motion` 静帧 | Agent 在线状态人格化表达（补齐 `Libraries.dev` 9/9 开源包） |
