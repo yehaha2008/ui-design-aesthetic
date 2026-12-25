@@ -12,12 +12,13 @@ description: >-
 
 ### Step 1 — 先定范式与空间骨架
 
-动手画方案或写 UI 代码前，先明确 4 项结构决策（完整规则表按需查阅 [layout-spec.md](./references/layout-spec.md)）：
+动手画方案或写 UI 代码前，先明确 5 项结构决策（完整规则表按需查阅 [layout-spec.md](./references/layout-spec.md)）：
 
+0. **按项目背景选定主参考体系（`layout-spec.md` 第七章）**：先识别当前项目的平台与业务类型（Apple 原生 / Android 与折叠屏 / B 端中后台 / 数据监控云平台 / 跨端协作 SaaS / Windows 桌面 / 官网发布页），命中主参考体系 + 辅助体系，并结合**六大体系 8 条共性底线**与该体系独有规范给出建议（而非千篇一律套用单一模板）。
 1. **页面范式归类（`R13`–`R17`）**：属于 Feed 信息流、List-Detail 双栏、Supporting Pane 检查器、Manuscript/Form 聚焦单栏，还是渐进式披露组合？
-2. **空间尺寸类与断点（`R09`–`R12`）**：按可用宽度定义 `Compact (<600)`、`Medium (600–839)`、`Expanded (840–1199)`、`Large (1200–1599)`、`X-Large (≥1600)` 的导航演进（Tab Bar ↔ Rail ↔ Sidebar）与响应式变换手法。
-3. **栅格与安全区（`R05`–`R08`）**：声明列数（4/8/12/24）、固定 Gutter、动列定槽策略、平台安全区避让与 `leading/trailing` 逻辑方向。
-4. **间距 Token 分层（`R01`–`R04`）**：按 Small（0–8）、Medium（12–24）、Large（32–80）选用 `space.*` Token，不在子组件与模块间混用。
+2. **空间尺寸类与断点（`R09`–`R12`）**：按可用宽度（及 Apple `Vertical Compact` 高度紧凑态）定义断点与导航演进；必要时对照 Fluent 2（6 档）或 Ant Design（`576/768/992/1200/1600/1920`）官方阈值。
+3. **栅格与安全区（`R05`–`R08`）**：声明列数（4/8/12/24）、固定 Gutter、双窗格 `24dp` 间距、动列定槽策略、平台安全区避让与 `leading/trailing` / `inline/block` 逻辑方向。
+4. **间距 Token 分层（`R01`–`R04`）**：按 Small（0–8）、Medium（12–24）、Large（32–80）及 Macro（96/160）选用 `space.*` Token（宏观区域按需采用 Carbon 流体间距），不在子组件与模块间混用。
 
 ### Step 2 — 对齐审美基准与黑名单
 

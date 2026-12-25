@@ -1,9 +1,9 @@
-# 多端原生应用设计排版指导规范 v1.0
+# 多端原生应用设计排版指导规范 v2.0
 
-> **适用范围**：iOS（`pt`）/ Android（`dp`）/ 桌面端 macOS & Windows（`px` / `pt`）统一体验规范  
-> **信息密度基调**：均衡现代（克制留白与操作效率并重）  
-> **规则总量**：**共 6 大类、24 条核心排版规则（`R01`–`R24`）**  
-> **方法论来源**：整合 Apple HIG、Material Design 3、Microsoft Fluent 2、IBM Carbon、Atlassian Design 与 Ant Design 六大体系共识。
+> **适用范围**：iOS（`pt`）/ Android（`dp`）/ 桌面端 macOS & Windows（`px` / `pt`）统一体验规范（含 watchOS / tvOS / visionOS 扩展速查）  
+> **信息密度基调**：均衡现代（克制留白与操作效率并重），支持**按项目背景路由至对应主导体系**  
+> **规则总量**：**共 6 大类、24 条核心排版规则（`R01`–`R24`）+ 六大体系特点/共性/路由矩阵**  
+> **方法论来源**：完整整合 **Apple HIG**、**Material Design 3**、**Microsoft Fluent 2**、**IBM Carbon**、**Atlassian Design** 与 **Ant Design** 六大体系官方规范。
 
 ---
 
@@ -53,8 +53,11 @@ flowchart LR
 | `space.500` | `5×` | `40` | `2.5rem` | Large | 宽屏区块分隔、大卡片组间隔 |
 | `space.600` | `6×` | `48` | `3rem` | Large | 页面主章节分隔、营销/引导页留白 |
 | `space.800` | `8×` | `64` | `4rem` | Large | 宽屏主内容区顶部呼吸留白、空状态上下缓冲 |
-| `space.1000` | `10×` | `80` | `5rem` | Large | 超大屏/桌面独立视窗宏观留白上限 |
+| `space.1000` | `10×` | `80` | `5rem` | Large | 超大屏/桌面独立视窗宏观留白（Atlassian 常规上限 / Carbon `$spacing-11`） |
+| `space.1200` | `12×` | `96` | `6rem` | Large / Macro | 对应 Carbon `$spacing-12`；大屏章节区隔、桌面端 Hero 上下留白 |
+| `space.2000` | `20×` | `160` | `10rem` | Large / Macro | 对应 Carbon `$spacing-13`；超大屏 / 官网发布页宏观呼吸上限 |
 
+> **Ant Design 模度哲学**：受柯布西耶“模度思想”启发，基础间距按 $8 + 8n$（`8 / 16 / 24 / 32...`）偶数递增，以数学秩序对齐绝大多数显示分辨率。  
 > **负间距 Token**：提供 `space.negative.025`（`-2`）至 `space.negative.400`（`-32`），仅用于子元素突破父容器内边距（如通栏分割线或头像叠放）。工程上应**优先使用 `Bleed` 布局原语**，避免散落硬编码负值。
 
 ### `R02` 间距三层语义分层
@@ -70,10 +73,11 @@ flowchart LR
 - **能用留白区分的分组，绝不滥用分割线或描边卡片**。间距越近，元素语义相关性越强；间距越大，层级分隔越明确。
 - **视觉权重与周边留白正相关**：页面主标题、核心操作区应获得比次级信息更大的周边留白，引导视线聚焦；允许局部数据区高密度呈现，但整页必须保留能让视线休息的空白区域。
 
-### `R04` 光学微调与静态 Token 跳档
+### `R04` 光学微调、静态 Token 跳档与流体间距层
 
 - **光学微调（Optical Adjustment）**：视觉重心不对称的图形、图标、圆角标签不可机械套用等距数值，允许在标尺内微调 ±2（如使用 `space.075` / `space.125`）以达成视觉平衡。
-- **静态 Token 跳档机制**：单个 Token 的数值**不随屏幕尺寸自动缩放**。如需响应式调整密度，必须在断点处显式切换至标尺的另一档（例如：桌面端容器内边距 `space.300`（24）→ 移动端断点切换为 `space.200`（16）；桌面模块间距 `space.400` → 移动端 `space.300`）。
+- **静态 Token 跳档机制（组件与面板内）**：单个静态 Token 的数值**不随屏幕尺寸自动缩放**。如需响应式调整密度，必须在断点处显式切换至标尺的另一档（例如：桌面端容器内边距 `space.300`（24）→ 移动端断点切换为 `space.200`（16）；桌面模块间距 `space.400` → 移动端 `space.300`）。
+- **流体间距层（Macro 宏观区域，源自 IBM Carbon）**：对于大屏落地页与宏观布局区块，可采用随视口百分比平滑伸缩的**流体间距 Token**（对应 Carbon `$fluid-spacing-01`–`04`），搭配 3 种非 Token 辅助布局法：**`center`**（流体居中）、**`auto`**（非对称自由伸缩）、**`gutter`**（严格跟随 2x Grid 列槽）。
 
 ---
 
@@ -126,6 +130,16 @@ flowchart LR
 | **Large** | `1200`–`1599` | Regular（大屏/Stage Manager） | Large | 标准笔记本 / 桌面主窗 | `12` 列（可选 `24`） | `32` (`space.400`) | `24` (`space.300`) |
 | **X-Large** | `≥ 1600` | 外接显示器 | Extra-Large | 大屏 / 宽屏最大化 | `12` 列（内容限宽） | 弹性外边距 | `24`–`32` |
 
+> **二维 Size Class 补全 — 高度紧凑态（Vertical Compact，源自 Apple HIG）**：不仅按宽度划分，还需识别**高度受限场景**（如手机横屏 `Compact / Regular width + Compact height`）。此时必须主动压缩导航栏高度、收起多余副标题/大号标题区、合并为紧凑单行工具栏，避免顶部/底部 Chrome 吃掉过半垂直可视区。
+
+#### 多体系官方断点对照速查表
+
+| 统一档位 / 参考系 | 档位与精确宽度阈值（`px` / `dp`） | 典型适用项目 |
+| :--- | :--- | :--- |
+| **统一 / Material 3（5 档）** | `Compact <600` · `Medium 600–839` · `Expanded 840–1199` · `Large 1200–1599` · `X-Large ≥1600` | Android / 折叠屏 / 跨端默认规范 |
+| **Fluent 2（6 档）** | `Small 320–479` · `Medium 480–639` · `Large 640–1023` · `X-Large 1024–1365` · `XX-Large 1366–1919` · `XXX-Large ≥1920` | Windows 桌面、Microsoft 365 / 跨端生产力 |
+| **Ant Design（6+1 档）** | `xs <576` · `sm ≥576` · `md ≥768` · `lg ≥992` · `xl ≥1200` · `xxl ≥1600` · `xxxl ≥1920` | Web 企业级中后台、数据管理台 |
+
 ### `R10` 五种标准响应式变换手法
 
 窗口跨断点变化时，优先从以下 5 种标准手法中选择组合，避免无序缩放：
@@ -150,8 +164,9 @@ flowchart LR
 
 在 Large / X-Large 桌面端窗口下，主框架二选一，不得混出无边界拉伸：
 
-1. **左右工作台模型（Left-Right）**：左侧导航栏**定宽**（`220`–`280`，可折叠至 `64`–`72`），右侧工作区**流体缩放**（表格、画布、多栏列表）。
-2. **上下聚焦模型（Top-Bottom）**：顶部导航通栏，两侧设定**最小安全外边距**（`≥ 32`）；中间主内容区流体缩放，达到阅读/结构上限（常规 `1200`–`1440`）后居中锁宽，避免超宽屏信息分散。
+1. **左右工作台模型（Left-Right）**：左侧导航栏**定宽**（`220`–`280`，可折叠至 `64`–`72`），右侧工作区**流体缩放**（表格、画布、多栏列表）。参考 Ant Design `1440px` 基准画板，右侧栅格典型可见宽约 **`1136px`**，常用 `Row / Col` 24 栅格非对称切分如 `6:18`、`8:16`。
+2. **上下聚焦模型（Top-Bottom）**：顶部导航通栏（Ant Design 标准高 **`48px`** 紧凑 / **`64px`** 常规），两侧设定**最小安全外边距**（`≥ 32`）；中间主内容区流体缩放，达到阅读/结构上限（Ant Design 经典上限 **`1200px`**，宽版可达 `1440px`）后居中锁宽，避免超宽屏信息分散。
+3. **桌面主流验证宽度（Ant Design）**：重点验收 **`1920`**、**`1440`**、**`1366`** 与 **`1280`** 四档桌面主流分辨率。
 
 ---
 
@@ -172,17 +187,20 @@ flowchart LR
 - 以**可配置网格 + 卡片**为核心单元，适配动态流、消息聚合、图库、课程与商品浏览。
 - 允许混排不同跨度卡片（如首屏重点卡跨 2 列，常规卡均等排布）建立主次，禁止无规则瀑布流破坏横向扫视对齐。
 - 单卡宽度达到过宽阈值时必须增加列数而非横向拉扁卡片；旋转、折叠展开、拖拽窗口时触发平滑 Reflow。
+- **辅助控件跨断点迁移（Material 3 Feed 规范）**：
+  - **Filter Chips（筛选胶囊条）**：Compact 下置顶横向可滚动；Expanded+ 下与页头/标题行内联对齐；
+  - **FAB 主操作按钮**：Compact 下悬浮右下角安全区；Expanded+ 下停靠至 Navigation Rail / 侧边栏顶部，减少遮挡内容面积。
 
 ### `R14` 列表-详情分栏范式（List-Detail）
 
 - 适配邮件、IM 会话、工单、设置项与主从数据浏览。
-- **双栏比例规范**：Expanded+ 状态下左侧列表占 **`30%`–`35%`**（最小宽度 `280`–`360`，防止摘要过度截断），右侧详情占 **`65%`–`70%`**（详情正文仍遵守 `R16` 阅读行宽上限）。
+- **双栏比例与窗格间距规范**：Expanded+ 状态下左侧列表占 **`30%`–`35%`**（最小宽度 `280`–`360`，防止摘要过度截断），右侧详情占 **`65%`–`70%`**（详情正文仍遵守 `R16` 阅读行宽上限）；**双窗格间距（Pane Spacing，源自 Material 3）标准为 `24dp`（`space.300`）**，高自由度工作台可提供可拖拽分隔条（**Drag Handle**）。
 - **状态连续性**：从 Compact 放大至 Expanded 时，若当前正在查看详情，应保留选中态并自动展开双栏；从 Expanded 缩至 Compact 时，保留详情视图并显示返回列表按钮。
 
 ### `R15` 辅助面板 / 检查器范式（Supporting Pane / Inspector）
 
 - 适配文档批注、属性编辑、筛选器、AI 副驾与详情上下文工具。
-- Expanded+ 下主内容区占主位，右侧检查器默认宽 **`280`–`360`** 且**支持手动折叠/展开**，折叠后主区流体补位。
+- Expanded+ 下主内容区占主位，右侧检查器默认宽 **`280`–`360`** 且**支持手动折叠/展开**，折叠后主区流体补位；与主窗格之间同样保持 **`24dp`（`space.300`）标准窗格间距**（或使用可拖拽分隔条）。
 - Compact / Medium 狭窄窗口下严禁硬挤出三栏，必须降级为 **Bottom Sheet、抽屉（Drawer）或 Modal 弹窗**，并在桌面端避免将补充信息硬塞入小型悬浮工具条（Ornament/Toolbar）。
 
 ### `R16` 聚焦阅读 / 表单页范式（Manuscript / Form）
@@ -246,9 +264,9 @@ flowchart LR
 
 | 布局原语 | 职责定义 | Figma 映射 | SwiftUI（iOS/macOS） | Jetpack Compose（Android） | Desktop / WebView CSS |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`Box`** | 基础容器（内边距、背景、边框、圆角） | Frame + Padding | `ZStack` / `.padding()` | `Box(Modifier.padding())` | `div` / `padding` |
+| **`Box`** | 基础容器（优先逻辑轴属性 `paddingInline` / `paddingBlock` 天然兼容 RTL） | Frame + Padding | `ZStack` / `.padding()` | `Box(Modifier.padding())` | `div` / `padding-inline`, `padding-block` |
 | **`Stack`** | 纵向等距堆叠 | Auto Layout（Vertical） | `VStack(spacing: ...)` | `Column(Arrangement.spacedBy(...))` | `flex-direction: column; gap` |
-| **`Inline`** | 横向等距排列（支持换行） | Auto Layout（Horizontal） | `HStack` / `FlowLayout` | `Row` / `FlowRow` | `flex-direction: row; gap` |
+| **`Inline`** | 横向等距排列（区分水平 **`space`** 与换行垂直 **`rowSpace`**） | Auto Layout（Horizontal Wrap） | `HStack` / `FlowLayout` | `Row` / `FlowRow` | `flex-direction: row; flex-wrap; column-gap / row-gap` |
 | **`Grid`** | 二维响应式栅格 | Layout Grid / Auto Grid | `LazyVGrid` / `Grid` | `LazyVerticalGrid` | `display: grid; gap` |
 | **`Bleed`** | 安全负间距突破容器内边距 | Negative Padding / Clip Off | 负 `.padding()` 封装 | `layout` / Offset 封装 | 负 `margin` 封装（受控） |
 
@@ -274,7 +292,59 @@ flowchart LR
 
 ---
 
-## 附录：规则来源溯源与治理原则
+## 七、六大设计体系版式特征、共性底线与按项目选型路由
+
+### 7.1 六大体系版式基因与核心特点对照
+
+| 体系 | 设计哲学 | 模度与栅格 | 断点体系 | 独门强项 | 最适配场景 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Apple HIG** | 人本直觉、空间感与原生材质层级 | Layout Guides / Safe Area；强调留白与呼吸 | 二维 Size Class（Horizontal & Vertical `Compact / Regular`） | Liquid Glass 悬浮分层、Dynamic Type 弹性降级、watch/tv/vision 全硬件生态 | iOS / iPadOS / macOS 原生应用、消费级精品 App |
+| **Material Design 3** | 表现力与跨尺寸规范化（Canonical） | `4/8dp` 基数、双窗格 `24dp` Pane Spacing | 5 档（`600 / 840 / 1200 / 1600`） | 成熟范式库（Feed / List-Detail / Supporting Pane）、折叠屏连续性、Bar→Rail→Drawer 演进 | Android 应用、折叠屏、多端内容/社区 App |
+| **Microsoft Fluent 2** | 跨端一致性与办公效率 | `4px` 基数 + `2/6/10` 图标补偿；12 列 + 4 类网格 | 6 档（`320 / 480 / 640 / 1024 / 1366 / 1920`） | 5 种标准响应式变换、异形对象对齐、鼠标/触控双热区体系 | Windows 桌面、办公协作套件、跨端 SaaS |
+| **IBM Carbon** | 理性工业秩序与高密度数据表达 | 2x Grid（`8px` Mini-unit）、13 档标尺（`2–160px`） | 5 档 + 流体间距层 `$fluid-spacing-01..04` | 静态跳档 × 宏观流体间距分层、`center/auto/gutter` 布局法、严苛无外边距规范 | 企业级云平台、金融/监控大屏、专业数据工作台 |
+| **Atlassian Design** | 工程可组合与协作语义严谨 | `8px` 百分比命名（`space.0`–`space.1000`）+ 负 Token | 组件容器驱动为主 | 5 大原语（`Box/Stack/Inline/Grid/Bleed`）、`rowSpace`、`paddingInline/Block` | 项目协作工具、工单/文档工作台、多团队前端设计系统 |
+| **Ant Design** | “确定性”与中后台高效率 | $8 + 8n$ 模度 + **`24` 栅格**（`Row/Col`） | `576 / 768 / 992 / 1200 / 1600 / 1920` | 左右（`~1136px` 可见区）/ 上下（`48/64px` 顶栏 + `1200px` 锁宽）双模型、`1440px` 统一画板与 4 条产研法则 | 中文 B 端中后台、ERP/CRM、表单与列表密集系统 |
+
+### 7.2 六大体系的 8 条「跨厂绝对共性底线」
+
+无论项目选定哪一家体系作为主参考，以下 8 条在六大体系中高度一致，默认**不可违背**：
+
+1. **4/8 偶数模度与逻辑单位**：以 `8` 为主基准、`4` 为精细步进（光学微调允许 `2/6/10`），按 `pt` / `dp` / `px`（Web `rem`）映射。
+2. **空间驱动而非设备名硬编码**：永远以当前可用窗口宽度/高度决策布局，兼容 `320` 极窄分屏与窗口自由缩放。
+3. **动列定槽与阅读行宽约束**：列宽随窗口伸缩、Gutter 保持定值；长文与表单必须有 `max-width` 防止超宽拉扁。
+4. **留白优先于分割线与框套框**：亲密性分组优先用间距表达，克制描边与重阴影。
+5. **安全区避让与 Edge-to-Edge 分层**：背景允许通栏延伸，交互控件严守安全区且与滚动内容明确分层。
+6. **动态字号弹性与最小触控热区**：文字容器禁写死高度，触控热区守住 `44pt` / `48dp` / 桌面指针 `≥32px`。
+7. **组件零外边距与原语化间距**：原子组件禁止写外部 `margin`，所有间距归父级容器原语统一声明。
+8. **逻辑方向与 RTL 就绪**：使用 `leading/trailing`、`inline/block` 取代写死的 `left/right`。
+
+### 7.3 按项目背景 × 需求自动路由决策表
+
+在以后提供排版建议、评审或生成 UI 代码前，**先根据项目背景命中主参考体系，再结合辅助体系给出针对性建议**：
+
+| 项目背景与核心需求 | 主参考体系 | 辅助参考 | 建议落地要点 |
+| :--- | :--- | :--- | :--- |
+| **iOS / iPadOS / macOS 原生应用** | **Apple HIG** | Atlassian 原语 | 优先用 Safe Area + 二维 Size Class（含 Vertical Compact）、Liquid Glass 材质分层、Dynamic Type 与 `44pt` 热区 |
+| **Android / 折叠屏 / 内容发现 App** | **Material Design 3** | Apple HIG | 走 `600/840/1200/1600` 5 档、canonical 范式（Feed/List-Detail/Supporting Pane）、`24dp` 双窗格间距与 Filter/FAB 跨断点迁移 |
+| **企业级 B 端中后台 / ERP / CRM** | **Ant Design** | IBM Carbon | 采用 `1440px` 基准画板 + `24` 栅格、左右/上下双模型（顶栏 `48/64px`、内容 `1200px` 锁宽），验收 `1920/1440/1366/1280` |
+| **数据监控 / 云平台 / 工业级控制台** | **IBM Carbon** | Ant Design | 采用 2x Grid（`8px` Mini-unit）、静态 Token 跳档 × 宏观 `$fluid-spacing`，注重高密度留白节奏与严谨对齐 |
+| **跨端协作 / 文档 / 工单 / SaaS 套件** | **Atlassian Design** | Fluent 2 | 强推 `Box/Stack/Inline/Grid/Bleed` + `paddingInline/Block` + `rowSpace`，严格执行组件零外部 `margin` |
+| **Windows 桌面 / 办公软件** | **Microsoft Fluent 2** | Atlassian Design | 参照 `320/480/640/1024/1366/1920` 6 档断点、5 种响应式变换与鼠标/触控双热区自适应 |
+| **官网 / 新品发布页 / 作品集展示** | **Apple HIG + IBM Carbon** | `showcase-effects.md` | 宏观留白启用 `space.1200`（96）–`space.2000`（160）与流体间距，整页最多 1 处 `A14` 隔离区视觉戏眼 |
+
+---
+
+## 附录 A：扩展硬件平台（watchOS / tvOS / visionOS）布局约束速查
+
+| 平台 | 专属布局特征与物理边界 | 核心避让与交互要求 |
+| :--- | :--- | :--- |
+| **watchOS** | 小屏圆角/弧边表盘、一瞥可读（Glanceable）、纵向滚动列表为主 | 遵循 Safe Area 避让四角弧度截断与数码表冠（Digital Crown）侧边提示；按表壳尺寸（如 41/45/49mm）弹性缩放，避免密集并排控件 |
+| **tvOS** | 10-foot 客厅远距体验、固定横屏大网格、焦点引擎驱动（Focus-based） | 预留电视 **Overscan Insets** 安全内缩；放大字体、列距与焦点高亮外扩余量，避免控件贴近屏幕边缘 |
+| **visionOS** | 3D 空间窗口（Spatial Glass）、无边框圆角玻璃体、凝视+捏合（Gaze & Pinch） | 控件保持在舒适水平/垂直视野范围内；增大凝视热区防误触；附属导航/操作栏优先置于窗体外的 **Ornament** 悬浮饰件，避免遮挡主空间内容 |
+
+---
+
+## 附录 B：规则来源溯源与治理原则
 
 | 规则模块 | 主要参考设计体系 |
 | :--- | :--- |
