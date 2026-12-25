@@ -1,0 +1,267 @@
+{
+  "version": "2.0.0",
+  "description": "Structured design knowledge index for ui-design-aesthetic v2.0.0: 3 surface modes, 6 layout systems, 54 verified motion templates, 8 declarative decision rules, and 8 universal commonalities.",
+  "modes": [
+    {
+      "id": "operate",
+      "name": "Operate",
+      "label_zh": "工作台操作模式（Operate）",
+      "goal": "让用户高效、零迷失地完成工作任务。熟悉的结构与控件稳定性永远高于炫技。",
+      "world_budget": "视觉世界仅允许贡献 4 项：字体气质、色板体系、信息密度档位、1 个克制的标志性微交互；严禁重写常规导航/表单/列表心智。",
+      "motion_ceiling": "precision-zero-bounce（精密零回弹 / 轻质量微弹），120–320ms，键盘导航 0ms，单区域最多 1 个显著动效。",
+      "allow_a14": false,
+      "default_density": "balanced-to-dense",
+      "keywords": ["后台", "中后台", "工作台", "工具", "仪表盘", "控制台", "管理", "表单", "saas", "dashboard", "admin", "erp", "crm", "workbench", "console", "analytics", "monitoring", "tool", "workspace", "kanban", "jira", "settings", "agent", "风控", "监控", "数据", "协作"]
+    },
+    {
+      "id": "read",
+      "name": "Read",
+      "label_zh": "专注阅读模式（Read）",
+      "goal": "服务于深度理解与长时阅读。读者的问题领先，寻路清晰，文字背后绝无表演。",
+      "world_budget": "视觉世界拥有外框（页头、侧栏目录、代码块、Callout），但正文阅读栏保持绝对平静、真实行宽（中文 30–40 字 / 西文 60–75 字符）与高感知对比度（APCA |Lc| ≥ 75）。",
+      "motion_ceiling": "calm-minimal（极克制静态优先），仅保留阅读进度与折叠展开，正文区域严禁背景漂移或持续闪烁。",
+      "allow_a14": false,
+      "default_density": "calm-airy",
+      "keywords": ["阅读", "写作", "文档", "知识库", "文章", "博客", "笔记", "帮助中心", "指南", "规范", "手册", "markdown", "docs", "documentation", "article", "reading", "writing", "notes", "wiki", "knowledge", "guide", "blog", "journal", "editor", "reader"]
+    },
+    {
+      "id": "persuade",
+      "name": "Persuade / Experience",
+      "label_zh": "说服与体验展示模式（Persuade / Experience）",
+      "goal": "建立强烈品牌识别与渴望感，清晰呈现价值主张与主行动点（CTA）。",
+      "world_budget": "允许视觉世界接管整页结构、排版节奏与表现力，但整页最多仅 1 处 A14 级视觉戏眼（Hero Moment），其余区域退后服务阅读。",
+      "motion_ceiling": "expressive-isolated（表现力隔离区），允许滚动叙事、3D 放平、极光/光束氛围层，但必须完整支持 prefers-reduced-motion 静帧回退。",
+      "allow_a14": true,
+      "default_density": "spacious-editorial",
+      "keywords": ["官网", "落地页", "发布页", "营销", "首页", "品牌", "作品集", "活动页", "展示", "发布会", "hero", "landing", "marketing", "launch", "showcase", "portfolio", "brand", "homepage", "promo", "product page", "website", "demo", "hardware", "硬件"]
+    }
+  ],
+  "layout_systems": [
+    {
+      "id": "apple-hig",
+      "name": "Apple HIG",
+      "label_zh": "Apple Human Interface Guidelines",
+      "grid": "Layout Guides / Safe Area；弹性容器与清晰留白呼吸（Edge-to-Edge 背景 + Safe Area 控件）",
+      "breakpoints": "二维 Size Class：Horizontal & Vertical Compact / Regular（含手机横屏 Vertical Compact 压缩策略）",
+      "spacing_scale": "4/8pt 逻辑单位，强调整体留白层级与 Liquid Glass / 毛玻璃悬浮分层",
+      "hit_target": "44 × 44 pt",
+      "signature_rules": [
+        "二维 Size Class（尤其 Vertical Compact 高度受限时压缩导航高度与副标题）",
+        "Dynamic Type 弹性缩放（文字容器禁写死高度，大字号自动纵向堆叠）",
+        "Liquid Glass / 半透明悬浮材质分离 Chrome 控制层与滚动内容层",
+        "扩展硬件速查：watchOS 弧边避让 / tvOS Overscan / visionOS Ornament"
+      ],
+      "best_for": "iOS / iPadOS / macOS 原生应用、消费级精品工具、AI 写作/创意桌面 App",
+      "avoid_for": "高密度 Windows 专属 Ribbon 菜单或超密 24 栅格财务报表后台",
+      "keywords": ["apple", "ios", "ipados", "macos", "mac", "swiftui", "iphone", "ipad", "watchos", "tvos", "visionos", "苹果", "原生", "精品", "写作", "笔记", "创意", "液态玻璃", "liquid glass", "消费级", "app", "官网", "发布页", "硬件", "发布会", "hero", "landing", "launch", "hardware", "showcase", "品牌"]
+    },
+    {
+      "id": "material-3",
+      "name": "Material Design 3",
+      "label_zh": "Google Material Design 3",
+      "grid": "4/8dp 基数；Canonical 多窗格架构（双窗格标准 24dp Pane Spacing + 可拖拽分隔条）",
+      "breakpoints": "5 档 Window Size Classes：Compact <600 · Medium 600–839 · Expanded 840–1199 · Large 1200–1599 · X-Large ≥1600",
+      "spacing_scale": "4/8dp 步进，配合 HCT 感知色板与 Tone 差 ≥40/50 对比度保证",
+      "hit_target": "48 × 48 dp",
+      "signature_rules": [
+        "Canonical 页面范式：Feed / List-Detail / Supporting Pane",
+        "双窗格间距标准 24dp（space.300），跨断点保留选中态与连续性",
+        "导航自动演进：Bar (<600) → Rail (600–839) → Sidebar/Drawer (≥840)",
+        "Feed Filter Chips 与 FAB 跨断点迁移（FAB 从右下悬浮停靠至 Rail 顶部）"
+      ],
+      "best_for": "Android 应用、折叠屏、平板多窗格、多端内容发现与社区 Feed 产品",
+      "avoid_for": "桌面专属超密多表联动 ERP 后台",
+      "keywords": ["android", "material", "m3", "foldable", "compose", "jetpack", "安卓", "折叠屏", "平板", "信息流", "feed", "社区", "内容", "发现", "多窗格", "list-detail", "supporting pane", "mobile", "phone", "手机", "移动"]
+    },
+    {
+      "id": "fluent-2",
+      "name": "Microsoft Fluent 2",
+      "label_zh": "Microsoft Fluent 2",
+      "grid": "12 列灵活网格 + 4 类基础网格（Column / Modular / Manuscript / Baseline）",
+      "breakpoints": "6 档：320–479 · 480–639 · 640–1023 · 1024–1365 · 1366–1919 · ≥1920",
+      "spacing_scale": "4px 基数 + 2/6/10 专用于图标内部透明留白光学补偿",
+      "hit_target": "桌面指针 ≥ 32 × 32 px（触控 44 × 44 px）",
+      "signature_rules": [
+        "5 种标准响应式变换：Reposition / Resize / Reflow / Show-Hide / Re-architect",
+        "异形对象（图标/头像）视觉居中 + 文本 Leading 对齐",
+        "320px 极端窄宽重排底线与桌面双热区（鼠标 vs 触控）",
+        "2/6/10px 光学补偿让图标严格贴合 4px 网格"
+      ],
+      "best_for": "Windows 桌面软件、办公效率套件、跨端企业 SaaS 与生产力工具",
+      "avoid_for": "强调先锋视觉实验的潮流艺术官网",
+      "keywords": ["windows", "fluent", "microsoft", "desktop", "office", "winui", "wpf", "桌面", "办公", "效率", "生产力", "saas", "pc", "软件", "跨端"]
+    },
+    {
+      "id": "ibm-carbon",
+      "name": "IBM Carbon",
+      "label_zh": "IBM Carbon Design System (2x Grid)",
+      "grid": "2x Grid（8px Mini-unit）+ 严格动列定槽与非 Token 辅助布局法（center / auto / gutter）",
+      "breakpoints": "5 档 + 宏观流体间距层（$fluid-spacing-01..04）随视口百分比伸缩",
+      "spacing_scale": "13 档标尺：2 / 4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64 / 80 / 96 / 160 px",
+      "hit_target": "桌面指针 ≥ 32 × 32 px（紧凑数据表行保持清晰焦点环）",
+      "signature_rules": [
+        "静态 Token 断点跳档（组件/面板）× 流体间距层（宏观区块）双轨机制",
+        "13 档上限达 96px（space.1200）与 160px（space.2000）支撑大屏呼吸",
+        "严苛组件零外部 margin + Stack 垂直等距编排",
+        "高密度专业数据表的理性工业秩序与低噪中性灰"
+      ],
+      "best_for": "企业云平台、金融风控、可观测性监控大屏、工业级专业控制台",
+      "avoid_for": "轻松娱乐化、强社交表情的消费级小工具",
+      "keywords": ["carbon", "ibm", "cloud", "monitoring", "telemetry", "analytics", "enterprise", "data", "大屏", "监控", "云平台", "金融", "风控", "工业", "控制台", "高密度", "数据", "报表", "专业", "workbench"]
+    },
+    {
+      "id": "atlassian",
+      "name": "Atlassian Design",
+      "label_zh": "Atlassian Design System",
+      "grid": "5 大布局原语：Box / Stack / Inline / Grid / Bleed（组件 100% 零外部 margin）",
+      "breakpoints": "容器与语义密度驱动为主，结合 8px 百分比 Token 显式切档",
+      "spacing_scale": "space.0–space.1000（0 / 2 / 4 / 6 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 64 / 80）+ 负间距 Token",
+      "hit_target": "桌面 ≥ 32 × 32 px（触控 44 × 44 px）",
+      "signature_rules": [
+        "Box 优先使用逻辑轴属性 paddingInline / paddingBlock（天然 RTL 就绪）",
+        "Inline 显式区分水平间距 space 与换行垂直间距 rowSpace",
+        "负间距突破容器内边距必须通过 Bleed 原语封装",
+        "严格遵循 Small(0–8) / Medium(12–24) / Large(32–80) 三层语义"
+      ],
+      "best_for": "项目协作工具、工单/文档工作台、多团队前端设计系统与组件库工程",
+      "avoid_for": "重视觉全屏叙事型营销发布页",
+      "keywords": ["atlassian", "jira", "confluence", "collaboration", "project", "ticket", "saas", "design system", "token", "协作", "项目", "工单", "团队", "设计系统", "组件库", "任务", "看板", "文档工作台", "notion"]
+    },
+    {
+      "id": "ant-design",
+      "name": "Ant Design",
+      "label_zh": "Ant Design（中后台标准）",
+      "grid": "24 栅格（Row / Col，如 6:18、8:16）+ 动列定槽",
+      "breakpoints": "6+1 档：xs <576 · sm ≥576 · md ≥768 · lg ≥992 · xl ≥1200 · xxl ≥1600 · xxxl ≥1920",
+      "spacing_scale": "柯布西耶 8 + 8n 偶数模度；1440px 统一基准画板",
+      "hit_target": "桌面 ≥ 32 × 32 px",
+      "signature_rules": [
+        "左右布局（左固定导航，右侧栅格典型可见宽 ~1136px）与上下布局（48/64px 顶栏 + 1200px 锁宽）双经典模型",
+        "24 栅格灵活切分复杂表单与列表密集区",
+        "必验 4 档桌面主流分辨率：1920 / 1440 / 1366 / 1280",
+        "4 条产研交付标注法则（动静区/偶数 Token/网格参数/起止列定位）"
+      ],
+      "best_for": "中文企业级 B 端中后台、ERP / CRM、运营管理平台、复杂表单与列表密集系统",
+      "avoid_for": "原生 iOS/watchOS 轻量消费级应用",
+      "keywords": ["ant", "antd", "b端", "中后台", "后台", "管理系统", "运营", "erp", "crm", "审核", "表单", "表格", "列表", "企业级", "中文", "saas", "admin", "dashboard", "backoffice", "风控", "控制台"]
+    }
+  ],
+  "motion_templates": [
+    {"id": "01", "name": "Spotlight（悬停径向聚光卡）", "source": "Motion Primitives", "category": "product", "modes_allowed": ["operate", "persuade"], "physics": "bounce: 0", "params": "useSpring(0, { bounce: 0 }); radial 140px", "why": "低饱和微光跟随指针，轻柔提示当前可交互焦点而不增加边框噪点。", "anti_context": "纯文字长阅读段落、移动端触控列表", "keywords": ["hover", "spotlight", "聚光", "卡片", "焦点", "saas", "dashboard", "workbench"]},
+    {"id": "02", "name": "TextMorph（共享字符平滑形变）", "source": "Motion Primitives", "category": "product", "modes_allowed": ["operate", "read", "persuade"], "physics": "light-spring", "params": "k=280, d=18, m=0.3, layoutId", "why": "保留共有字符平滑位移（如 Save ↔ Saved），降低状态切换跳闪与认知断裂。", "anti_context": "超长句子或高频日志流", "keywords": ["text", "morph", "button", "状态", "文字", "形变", "确认", "save", "submit", "ai"]},
+    {"id": "03", "name": "ToolbarExpandable（动态宽高展开工具栏）", "source": "Motion Primitives", "category": "product", "modes_allowed": ["operate", "read"], "physics": "calm-zero-overshoot", "params": "bounce: 0.1, duration: 0.25s", "why": "单胶囊按内容实测宽高无缝展开/切换子面板，释放主画布空间。", "anti_context": "顶层一级全局主导航", "keywords": ["toolbar", "工具栏", "展开", "搜索", "筛选", "editor", "写作", "工作台", "macos", "apple"]},
+    {"id": "04", "name": "TextRoll + InfiniteSlider（滚字与变速跑马灯）", "source": "Motion Primitives", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "rotateX 0→90 easeIn; speedOnHover", "why": "悬停逐字翻滚与减速 Logo 墙增强品牌首屏动态质感。", "anti_context": "Operate 工作台、Read 长文正文、A14 禁用区", "keywords": ["marquee", "跑马灯", "logo", "官网", "landing", "hero", "marketing", "roll", "品牌"]},
+    {"id": "05", "name": "FamilyDrawer（多视图无缝高度抽屉）", "source": "Cult UI", "category": "product", "modes_allowed": ["operate", "read"], "physics": "calm-zero-overshoot", "params": "cubic-bezier(0.26, 0.08, 0.25, 1), 0.27s, scale 0.96→1", "why": "多步设置/安全抽屉切换时平滑插值真实高度，消除弹窗跳高。", "anti_context": "桌面大型多表并行工作区", "keywords": ["drawer", "抽屉", "多步", "设置", "安全", "mobile", "ios", "android", "settings", "onboarding"]},
+    {"id": "06", "name": "MorphSurface（胶囊原地变形指令面）", "source": "Cult UI", "category": "product", "modes_allowed": ["operate", "read"], "physics": "snappy-compact", "params": "k=550, d=45, m=0.7, layoutId", "why": "紧凑触发胶囊原地展开为 AI 提问/反馈面板，保持空间锚点连续。", "anti_context": "超复杂多列表单", "keywords": ["ai", "prompt", "胶囊", "原地展开", "反馈", "assistant", "agent", "command", "writing", "写作"]},
+    {"id": "07", "name": "SortableList（物理弹性重排列表）", "source": "Cult UI", "category": "product", "modes_allowed": ["operate"], "physics": "calm-zero-overshoot", "params": "bounce: 0–0.2, duration: 0.12–0.4s, FLIP", "why": "拖拽或上下移动行时用 FLIP 交代新旧位置关系，避免列表瞬间乱跳。", "anti_context": "静态只读文章、超长万行虚拟表", "keywords": ["list", "sort", "排序", "看板", "任务", "协作", "kanban", "todo", "jira", "notion", "reorder"]},
+    {"id": "08", "name": "ChoicePoll / VoteTally（实时占比投票）", "source": "Cult UI", "category": "product", "modes_allowed": ["operate", "persuade"], "physics": "calm-zero-overshoot", "params": "bar width 380ms + tabular-nums", "why": "持久化 DOM 条形平滑伸缩 + 等宽数字，直观反馈实时投票/进度占比。", "anti_context": "高频秒级跳动监控曲线", "keywords": ["poll", "vote", "投票", "占比", "进度", "社区", "feed", "analytics", "dashboard"]},
+    {"id": "09", "name": "AnimatedCheckbox & Switch（描边与零过冲开关）", "source": "Animate UI", "category": "product", "modes_allowed": ["operate", "read"], "physics": "precision-zero-bounce", "params": "Checkbox 0.2s pathLength; Switch k=300 d=25 bounce=0", "why": "高频表单控件微反馈利落零过冲，符合 50×/day 克制律。", "anti_context": "纯展示静态文档", "keywords": ["checkbox", "switch", "开关", "勾选", "表单", "设置", "form", "settings", "后台", "admin", "ios"]},
+    {"id": "10", "name": "CopyButton & LiquidButton（复制交叉与灌注）", "source": "Animate UI", "category": "product", "modes_allowed": ["operate", "read", "persuade"], "physics": "precision-zero-bounce", "params": "Copy 0.25s scale 0↔1; Liquid 0.3s [0.25,0.1,0.35,1]", "why": "代码块/Token 一键复制即时确认，减少多余 Toast 噪音。", "anti_context": "表格内每行重复高对比灌注主按钮", "keywords": ["copy", "复制", "code", "docs", "文档", "token", "liquid", "button", "cta", "开发", "写作"]},
+    {"id": "11", "name": "FlipButton & Clip-Path 页面擦除", "source": "Animate UI", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "k=280, d=20, rotateX 90°; clip-path 0.3–0.45s", "why": "在专题发布页创造鲜明的双面 CTA 彩蛋与幕布式转场记忆点。", "anti_context": "高频表单提交按钮、工作台 Tab 切页", "keywords": ["flip", "clip-path", "wipe", "cta", "官网", "发布页", "landing", "hero", "marketing"]},
+    {"id": "12", "name": "BotAvatars（三态智能体表情头像）", "source": "Libraries.dev", "category": "ai", "modes_allowed": ["operate", "persuade"], "physics": "light-spring", "params": "idle / working / sleeping cross-anim, 0 WebGL", "why": "以低成本矢量表情人格化传达 Agent 状态，缓解 3–10s 等待焦虑。", "anti_context": "严肃金融审计报表、纯文档正文", "keywords": ["ai", "agent", "bot", "avatar", "等待", "表情", "assistant", "chat", "智能体"]},
+    {"id": "13", "name": "MetalFX（液态金属高光环 & MetalText）", "source": "Libraries.dev", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "pointer-reactive anisotropic sheen / liquidMetal", "why": "为发布会旗舰按钮与限量徽章提供硬件级金属光影质感。", "anti_context": "Operate 工作台、Read 文档、常规列表", "keywords": ["metal", "液态金属", "硬件", "官网", "发布页", "hero", "luxury", "hardware", "launch"]},
+    {"id": "14", "name": "DistortionWaves（畸变波纹视图转场）", "source": "Libraries.dev", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "radial wave 680ms + edge hairline", "why": "在新品演示或语音入口处提供强记忆点的水波色散切换。", "anti_context": "高频 B 端页面切换、低性能设备", "keywords": ["wave", "波纹", "畸变", "转场", "ai", "语音", "hero", "launch", "官网", "demo"]},
+    {"id": "15", "name": "ElasticSlider（超界橡胶拉伸滑块）", "source": "React Bits", "category": "product", "modes_allowed": ["operate", "persuade"], "physics": "light-spring", "params": "280ms cubic-bezier(0.2,0.8,0.2,1), scaleX·1/scaleX", "why": "拖过边界时通过物理拉伸反馈“已到极值”，增强原生触感。", "anti_context": "需要精确输入数值的财务参数栏（需配数字框）", "keywords": ["slider", "滑块", "音量", "调节", "原生", "ios", "macos", "apple", "audio", "editor", "媒体"]},
+    {"id": "16", "name": "MagicBento（跨卡边框共振聚光）", "source": "React Bits", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "mask-composite border resonance, scale 0.97", "why": "单指针联动照亮相邻 Bento 卡片边框，统一展示特性矩阵层次。", "anti_context": "高密度业务数据看板、长文文档", "keywords": ["bento", "官网", "特性", "landing", "hero", "marketing", "showcase", "grid"]},
+    {"id": "17", "name": "FlowingMenu（方向感知跑马灯菜单）", "source": "React Bits", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "700–1100ms cubic-bezier(0.2,0.9,0.2,1)", "why": "为创意工作室全屏导航提供戏剧化的上下切入流动反馈。", "anti_context": "日常工作台侧边栏或下拉菜单", "keywords": ["menu", "菜单", "作品集", "创意", "portfolio", "官网", "landing", "studio"]},
+    {"id": "18", "name": "ClickSpark & StickerPeel（火花与剥离贴纸）", "source": "React Bits", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "8-ray spark 420ms; corner peel 320ms", "why": "作品集/活动页彩蛋交互，强化趣味记忆点。", "anti_context": "所有常规业务按钮与表单", "keywords": ["spark", "sticker", "贴纸", "彩蛋", "作品集", "portfolio", "playful", "活动页", "demo"]},
+    {"id": "19", "name": "Focus Cards（聚焦模糊对比卡组）", "source": "Aceternity UI", "category": "product", "modes_allowed": ["operate", "persuade"], "physics": "precision-zero-bounce", "params": "blur-sm, scale-[0.98], 150–300ms", "why": "移入时轻度虚化兄弟卡片，无需改布局即可强力突出当前选项。", "anti_context": "需同时对比多卡数字的数据监控屏", "keywords": ["focus", "card", "卡片", "画廊", "对比", "gallery", "feed", "showcase", "portfolio"]},
+    {"id": "20", "name": "Direction-Aware Hover（方向感应遮罩）", "source": "Aceternity UI", "category": "product", "modes_allowed": ["operate", "persuade"], "physics": "precision-zero-bounce", "params": "atan2 entry edge, scale-[1.15], 0.2–0.5s", "why": "遮罩层严格沿指针进入方向推进，建立真实空间因果。", "anti_context": "纯文字表格行、触控主导无悬停列表", "keywords": ["hover", "gallery", "画廊", "图片", "作品集", "media", "feed", "电商", "card"]},
+    {"id": "21", "name": "Stateful Button（多态无跳动按钮）", "source": "Aceternity UI", "category": "product", "modes_allowed": ["operate", "read", "persuade"], "physics": "precision-zero-bounce", "params": "Idle→Spinner→Check→Idle, 0.2–0.3s, Nothing jumps", "why": "按钮自身即状态机，消除旁边重复提示文字与布局抖动。", "anti_context": "需并发显示多条子任务明细的批量提交", "keywords": ["button", "按钮", "提交", "状态", "form", "表单", "后台", "admin", "saas", "ai"]},
+    {"id": "22", "name": "Compare Slider（前后版本对比滑块）", "source": "Aceternity UI", "category": "product", "modes_allowed": ["operate", "read", "persuade"], "physics": "precision-zero-bounce", "params": "clip-path inset, beam divider, 0/0.4/1s", "why": "直观同屏拖动对比优化前后/原图与生成图。", "anti_context": "纯结构化字段 diff（用文本 diff 更清晰）", "keywords": ["compare", "对比", "前后", "slider", "图片", "设计", "评审", "ai", "生图", "editor"]},
+    {"id": "23", "name": "Lens（指针局部放大镜）", "source": "Aceternity UI", "category": "product", "modes_allowed": ["operate", "read"], "physics": "precision-zero-bounce", "params": "radial-gradient circle 85px, 0.3s", "why": "不跳转详情即可原位放大核查像素细节、图表与摄影。", "anti_context": "纯短文本卡片", "keywords": ["lens", "放大镜", "细节", "图表", "设计稿", "摄影", "review", "analytics", "image"]},
+    {"id": "24", "name": "Resizable Navbar（滚动收缩胶囊导航）", "source": "Aceternity UI", "category": "product", "modes_allowed": ["read", "persuade"], "physics": "calm-zero-overshoot", "params": "k=200, d=50, backdrop-blur-md, useScroll", "why": "首屏完整大气，滚动后过阻尼收缩为居中胶囊，让出纵向阅读面积。", "anti_context": "强左侧 Sidebar 工作台", "keywords": ["navbar", "导航", "滚动", "胶囊", "docs", "官网", "landing", "blog", "阅读", "apple"]},
+    {"id": "25", "name": "Vanish Input（占位轮播与消散提交）", "source": "Aceternity UI", "category": "product", "modes_allowed": ["operate", "persuade"], "physics": "light-spring", "params": "scale-50 vanish 0.3s, placeholder cycle", "why": "空态用示例 Prompt 降低起手门槛，提交瞬间利落消散反馈。", "anti_context": "需要保留搜索词修改的过滤框", "keywords": ["input", "ai", "prompt", "搜索", "输入", "chat", "agent", "assistant", "写作"]},
+    {"id": "26", "name": "Multi-Step Loader（径向遮罩分步加载）", "source": "Aceternity UI", "category": "ai", "modes_allowed": ["operate", "persuade"], "physics": "calm-zero-overshoot", "params": "radial-gradient mask, backdrop-blur-2xl, 0.5s", "why": "长任务期间居中聚焦当前步骤并淡出上下上下文，稳定用户预期。", "anti_context": "毫秒级瞬间完成的常规请求", "keywords": ["loader", "分步", "ai", "agent", "任务", "生成", "等待", "workflow", "deploy"]},
+    {"id": "27", "name": "Tracing Beam（滚动追踪光束进度）", "source": "Aceternity UI", "category": "scroll", "modes_allowed": ["read", "persuade"], "physics": "calm-zero-overshoot", "params": "k=500, d=90, useScroll + useSpring SVG beam", "why": "高刚度进度束紧贴阅读进度，帮助长文/时间轴建立位置感。", "anti_context": "无滚动短表单页、数据表格", "keywords": ["scroll", "progress", "阅读", "长文", "时间轴", "docs", "article", "写作", "知识库", "changelog"]},
+    {"id": "28", "name": "Sticky Scroll Reveal（吸顶交叉叙事）", "source": "Aceternity UI", "category": "scroll", "modes_allowed": ["read", "persuade"], "physics": "calm-zero-overshoot", "params": "useScroll sticky right panel crossfade", "why": "左文右图逐章联动，像苹果发布会页一样循序讲清核心机制。", "anti_context": "高密度操作台", "keywords": ["sticky", "scroll", "叙事", "发布页", "官网", "landing", "tutorial", "教程", "docs"]},
+    {"id": "29", "name": "Container 3D Scroll（透视放平展示）", "source": "Aceternity UI", "category": "scroll", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "rotateX 20°→0°, scale 0.92→1", "why": "产品主界面截图首屏压轴放平，制造强烈的登场仪式感。", "anti_context": "Operate 工作台与正文阅读页", "keywords": ["3d", "scroll", "发布页", "官网", "hero", "hardware", "硬件", "product", "landing"]},
+    {"id": "30", "name": "Flip Words（标题词组模糊翻转）", "source": "Aceternity UI", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "k=100, d=10, blur + y-rise, 0.2–0.3s", "why": "动态替换 Hero 标题单一关键词，精炼传达多维价值。", "anti_context": "业务表单标签、导航标题", "keywords": ["hero", "title", "flip", "官网", "landing", "发布页", "marketing"]},
+    {"id": "31", "name": "Text Flipping Board（机械翻牌看板）", "source": "Aceternity UI", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "2-half split-flap rotateX, stagger 45ms", "why": "机场翻牌机械质感赋予发布页标语或倒计时强视觉焦点。", "anti_context": "高频刷新业务状态栏", "keywords": ["board", "flip", "翻牌", "看板", "倒计时", "发布页", "官网", "hardware", "launch"]},
+    {"id": "32", "name": "Hero & Pointer Highlight（荧光划重点）", "source": "Aceternity UI", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "sweep 0.5/2s; pointer box 0.1/0.5/1s", "why": "以协作选框与荧光底纹直观强调核心卖点词。", "anti_context": "正文大段持续高亮造成视觉污染", "keywords": ["highlight", "荧光", "协作", "卖点", "官网", "landing", "marketing", "hero"]},
+    {"id": "33", "name": "Card Stack（层叠景深卡片栈）", "source": "Aceternity UI", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "persistent DOM, y: 0/-12/-24, scale 1/0.94/0.88", "why": "在有限高度内层叠轮播评价/精选案例并保持景深层次。", "anti_context": "需要同时扫视对比所有项的任务列表", "keywords": ["stack", "卡片栈", "评价", "testimonial", "案例", "官网", "landing", "showcase"]},
+    {"id": "34", "name": "Liquid Glass（液态折射玻璃胶囊）", "source": "Aceternity UI", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "backdrop-blur-md + inset rim refraction", "why": "营造苹果级光学质感演示控件，须搭配磨砂回退层。", "anti_context": "复杂文字表单下方透明叠加导致对比度不足", "keywords": ["liquid", "glass", "液态玻璃", "apple", "hardware", "硬件", "官网", "hero", "launch"]},
+    {"id": "35", "name": "Aurora & Lamp（极光 vs 锥形顶光）", "source": "Aceternity UI", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "conic-gradient / blur-[10px], 0.8s, reduced-motion", "why": "纯 CSS 营造暗/亮色 Hero 剧场氛围，零 WebGL 负担。", "anti_context": "高频 SaaS 工作台与长阅读正文背景", "keywords": ["aurora", "lamp", "极光", "顶光", "linear", "暗色", "dark", "hero", "官网", "发布页"]},
+    {"id": "36", "name": "Background Ripple Grid（点阵涟漪扩散）", "source": "Aceternity UI", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "8×4 grid, Euclidean distance stagger wave", "why": "点击交互触发几何波纹，适合品牌互动区彩蛋。", "anti_context": "常规后台卡片背景", "keywords": ["ripple", "grid", "涟漪", "点阵", "互动", "官网", "landing", "demo", "portfolio"]},
+    {"id": "37", "name": "Spring 物理 4 档对比器", "source": "Animate UI / Motion Primitives / Cult UI", "category": "product", "modes_allowed": ["operate", "read", "persuade"], "physics": "precision-zero-bounce", "params": "k=180–400, d=18–35, m=0.3–1, interruptible", "why": "定义统一物理性格与可中断折返基准，杜绝同产品弹簧精神分裂。", "anti_context": "混用多套相反物理性格", "keywords": ["spring", "弹簧", "物理", "中断", "基础", "system", "design system", "规范"]},
+    {"id": "38", "name": "Direction-Aware Tabs（方向感知+键盘零动画）", "source": "Cult UI + Animate UI", "category": "product", "modes_allowed": ["operate", "read"], "physics": "precision-zero-bounce", "params": "lead 160ms / trail 220ms; ←/→ 0ms instant", "why": "鼠标切换有弹性因果，键盘方向键切换零延迟不拖慢肌肉记忆。", "anti_context": "键盘切换仍强加 300ms 过渡", "keywords": ["tabs", "标签", "切换", "键盘", "a11y", "无障碍", "后台", "admin", "saas", "dashboard", "docs"]},
+    {"id": "39", "name": "In-Stage FLIP Morphing Card（共享元素形变）", "source": "Motion Primitives", "category": "product", "modes_allowed": ["operate", "read", "persuade"], "physics": "snappy-compact", "params": "getBoundingClientRect + transform invert, 320/220ms", "why": "原地展开/收起消除弹窗凭空闪现的割裂感，在 iframe 中永不偏移。", "anti_context": "低性能超多卡片同时全量动画", "keywords": ["morph", "flip", "弹窗", "详情", "modal", "expand", "card", "list-detail", "feed", "apple"]},
+    {"id": "40", "name": "Dynamic Island（灵动岛多态胶囊）", "source": "Cult UI", "category": "product", "modes_allowed": ["operate", "persuade"], "physics": "snappy-compact", "params": "k=400, d=30, multi-state pill morph", "why": "以单一顶置胶囊紧凑承载静默→运行→完成多态，极大节约屏幕面积。", "anti_context": "需要常驻展示大量操作按钮的工具栏", "keywords": ["island", "灵动岛", "胶囊", "状态", "ios", "macos", "apple", "ai", "agent", "notification"]},
+    {"id": "41", "name": "Progressive Blur（渐进式边缘模糊）", "source": "Motion Primitives", "category": "product", "modes_allowed": ["operate", "read", "persuade"], "physics": "precision-zero-bounce", "params": "4-layer backdrop-filter 1→10px + linear mask", "why": "以通透渐变模糊替代生硬底边分割条，保持滚动层次感。", "anti_context": "低端 GPU 设备滥用超大面积多层 blur", "keywords": ["blur", "渐进模糊", "滚动", "边缘", "apple", "ios", "macos", "docs", "写作", "阅读", "feed"]},
+    {"id": "42", "name": "Shift Card（悬停渐进揭示卡）", "source": "Cult UI", "category": "product", "modes_allowed": ["operate", "persuade"], "physics": "calm-zero-overshoot", "params": "Grid 0fr→1fr 320ms + inert", "why": "静止态保持极简留白，交互时零跳动展开操作栏并用 inert 防误聚焦。", "anti_context": "隐藏主操作导致触控端用户无法发现", "keywords": ["shift", "card", "渐进披露", "grid", "0fr", "inert", "后台", "saas", "kanban", "workspace"]},
+    {"id": "43", "name": "Number Ticker（里程表数字滚动）", "source": "affectUI / Motion Primitives", "category": "product", "modes_allowed": ["operate", "persuade"], "physics": "light-spring", "params": "right-anchored persistent cols + tabular-nums", "why": "右锚定数位列 + 等宽数字，9,999→10,000 进位绝不乱跳。", "anti_context": "秒级高频刷新股票撮合盘", "keywords": ["number", "ticker", "数字", "kpi", "仪表盘", "dashboard", "analytics", "数据", "大屏", "金融"]},
+    {"id": "44", "name": "Unified Shimmer（视口同步骨架光扫）", "source": "affectUI", "category": "product", "modes_allowed": ["operate", "read"], "physics": "precision-zero-bounce", "params": "2.2s linear fixed-wave / 2.0s text sheen", "why": "同屏骨架共享同一道连续光波，消除各闪各的割裂感。", "anti_context": "已加载完成的静态区域长期挂光扫", "keywords": ["shimmer", "skeleton", "骨架屏", "加载", "loading", "feed", "dashboard", "saas", "admin", "docs"]},
+    {"id": "45", "name": "Magnetic & Liquid Gooey（磁吸与液态粘连）", "source": "Motion Primitives + Libraries.dev", "category": "product", "modes_allowed": ["persuade", "operate"], "physics": "light-spring", "params": "Magnetic k=26.7 d=4.1 m=0.2; SVG gooey filter", "why": "为焦点按钮增加轻量磁吸或胶囊合并时的有机流体质感。", "anti_context": "密集表格工具按钮、高频表单", "keywords": ["magnetic", "gooey", "磁吸", "粘连", "创意", "fab", "button", "官网", "demo"]},
+    {"id": "46", "name": "Thinking Loader（8 射线与阶段交叉滚入）", "source": "affectUI", "category": "ai", "modes_allowed": ["operate", "read", "persuade"], "physics": "calm-zero-overshoot", "params": "8-ray 800ms twinkle; out 320ms / in 460ms; check draw", "why": "阶段文案新旧交叉滚入 + 描边对勾，清晰交代 AI 正在做什么。", "anti_context": "无阶段变化的一般静态加载", "keywords": ["ai", "thinking", "思考", "agent", "streaming", "加载", "写作", "知识库", "chat", "assistant"]},
+    {"id": "47", "name": "Tool Call Card（工具调用卡状态流转）", "source": "affectUI", "category": "ai", "modes_allowed": ["operate", "read"], "physics": "calm-zero-overshoot", "params": "auto-expand on error, Pop badge, retry -60° kick", "why": "报错自动展开排查，重试自动收起且尊重用户手动展开状态。", "anti_context": "普通静态信息卡片", "keywords": ["ai", "agent", "tool", "调用", "工作台", "调试", "console", "workflow", "报错"]},
+    {"id": "48", "name": "Decision Inbox（人机审批 1100ms 缓冲流）", "source": "affectUI", "category": "ai", "modes_allowed": ["operate"], "physics": "calm-zero-overshoot", "params": "confirm pill + 1100ms hold + 0fr collapse", "why": "确认后停留 1100ms 让用户看清已生效，再平滑折叠展开下一项。", "anti_context": "无须确认的高频单键快捷操作", "keywords": ["ai", "agent", "approval", "审批", "确认", "风控", "后台", "工单", "inbox", "decision"]},
+    {"id": "49", "name": "Border Beam（AI 绕边流光输入框）", "source": "Libraries.dev", "category": "ai", "modes_allowed": ["operate", "read", "persuade"], "physics": "precision-zero-bounce", "params": "rotate 1.96s / pulse 2.3s / line 3.1s @property", "why": "单屏仅 1 个激活焦点时，柔和指示 AI 正在运行而不抢正文。", "anti_context": "同屏超过 1 张卡片同时跑流光边框", "keywords": ["ai", "border", "beam", "输入", "运行中", "agent", "prompt", "写作", "chat"]},
+    {"id": "50", "name": "Thinking Orb / Voice Ring + Mosaic Loader", "source": "Libraries.dev", "category": "ai", "modes_allowed": ["operate", "persuade"], "physics": "light-spring", "params": "breathing orb + voice ring + mosaic tile reveal", "why": "化解语音对话与 AI 生图 3–10s 等待焦虑的多模态反馈。", "anti_context": "无音频/视觉生成任务的纯文本报表", "keywords": ["ai", "voice", "语音", "生图", "image", "orb", "光球", "马赛克", "multimodal"]},
+    {"id": "51", "name": "3D Tilt + Glare（官网倾角光斑卡）", "source": "React Bits / Aceternity UI", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "±7deg tilt, glare ≤15%, 360ms spring reset", "why": "为主推产品卡/价格卡增添细腻物理反光戏眼。", "anti_context": "工作台业务卡片、阅读页", "keywords": ["3d", "tilt", "glare", "官网", "价格", "主推", "landing", "hero", "hardware"]},
+    {"id": "52", "name": "Text Reveal + Scramble（模糊揭示与解码）", "source": "affectUI / React Bits / Motion Primitives", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "word blur reveal 620ms stagger 55ms; single-run scramble", "why": "首屏标题一次性揭示建立高级刊物入场节奏。", "anti_context": "循环闪烁干扰阅读、表格数据", "keywords": ["reveal", "scramble", "标题", "首屏", "官网", "landing", "hero", "launch"]},
+    {"id": "53", "name": "Floating Dock（悬浮缩放坞）", "source": "Aceternity UI / Motion Primitives", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "pointer proximity scale ≤1.38, ≤6 items", "why": "仅限 ≤6 个入口的展示站底部导航，呼应桌面原生气质。", "anti_context": "入口 >6 的复杂业务后台导航", "keywords": ["dock", "悬浮", "导航", "展示", "官网", "portfolio", "demo", "macos"]},
+    {"id": "54", "name": "Drifting Grid + Beams（漂移网格与光束）", "source": "affectUI / Aceternity / React Bits", "category": "marketing", "modes_allowed": ["persuade"], "physics": "expressive-isolated", "params": "3s grid drift + 3.6s hero beam, contrast ≥7:1", "why": "暗色官网 Hero 底层微光氛围，主标题对比度始终 ≥7:1。", "anti_context": "Operate 工作台、Read 文档、任何表单页", "keywords": ["grid", "beam", "网格", "光束", "暗色", "dark", "hero", "官网", "landing", "发布页"]}
+  ],
+  "decision_rules": [
+    {
+      "id": "if_data_heavy",
+      "signals": ["数据", "大屏", "报表", "表格", "监控", "风控", "仪表盘", "analytics", "dashboard", "monitoring", "telemetry", "erp", "crm", "data"],
+      "enforce_mode": "operate",
+      "prefer_systems": ["ibm-carbon", "ant-design"],
+      "forbid_a14": true,
+      "constraints": ["强制开启 tabular-nums", "优先使用 24 栅格或 2x Grid", "严禁漂移网格/3D/流光背景干扰数据阅读"]
+    },
+    {
+      "id": "if_ai_agent",
+      "signals": ["ai", "agent", "智能体", "写作", "对话", "chat", "assistant", "copilot", "llm", "prompt", "生图", "语音"],
+      "boost_categories": ["ai"],
+      "constraints": ["单屏最多 1 个显著呼吸焦点（Border Beam / Thinking Orb）", "审批确认须停留 1100ms 缓冲再平滑收起", "历史已完成的思考胶囊挂载即静态 data-still"]
+    },
+    {
+      "id": "if_mobile",
+      "signals": ["手机", "移动", "ios", "android", "折叠屏", "平板", "mobile", "phone", "tablet", "foldable"],
+      "constraints": ["严守 Safe Area / Insets（Background Edge-to-Edge）", "触控热区 iOS 44pt / Android 48dp", "支持 Vertical Compact 横屏高度压缩与 Filter/FAB 跨断点迁移"]
+    },
+    {
+      "id": "if_reading_longform",
+      "signals": ["阅读", "写作", "文档", "知识库", "文章", "笔记", "docs", "article", "reading", "writing", "wiki", "markdown", "editor"],
+      "enforce_mode": "read",
+      "constraints": ["正文栏严格锁宽（中文 30–40 字 / 西文 60–75 字符）", "正文背景绝对平静（禁 A14 特效）", "正文 APCA 感知对比度建议 |Lc| ≥ 75"]
+    },
+    {
+      "id": "if_marketing_launch",
+      "signals": ["官网", "落地页", "发布页", "发布会", "营销", "作品集", "hero", "landing", "launch", "marketing", "showcase", "portfolio", "hardware", "硬件"],
+      "enforce_mode": "persuade",
+      "prefer_systems": ["apple-hig"],
+      "allow_a14": true,
+      "constraints": ["整页最多允许 1 处 A14 视觉戏眼（Hero Moment），其余区域克制退后", "宏观留白可启用 space.1200(96)–space.2000(160) 或流体间距", "所有重特效必须完整响应 prefers-reduced-motion 静帧回退"]
+    },
+    {
+      "id": "if_dark_mode",
+      "signals": ["暗色", "深色", "黑夜", "夜间", "dark", "dark mode", "theme"],
+      "constraints": ["大面积表面禁用 bg-[var(--foreground)] 避免刺眼白块（A21）", "暗底浅字（WoB）须使用 color-audit.py 校核 APCA 感知对比度", "用微妙表面色阶差与 0.5px 描边替代厚重黑阴影"]
+    },
+    {
+      "id": "if_high_frequency",
+      "signals": ["后台", "工作台", "工具", "协作", "工单", "表单", "设置", "admin", "workbench", "tool", "form", "settings", "jira", "notion"],
+      "enforce_mode": "operate",
+      "forbid_a14": true,
+      "constraints": ["严格遵守 50×/day 克制律（120–320ms）", "键盘方向键导航强制 0ms 零动画", "所有状态切换全量可中断折返"]
+    },
+    {
+      "id": "if_multi_pane",
+      "signals": ["双栏", "三栏", "分栏", "检查器", "知识库", "邮件", "工单", "list-detail", "split", "inspector", "pane", "ide", "notion"],
+      "constraints": ["双窗格间距遵循 M3 标准 24dp（space.300）", "Compact (<600) 严禁硬挤多栏，降级为 Push 跳转或 Bottom Sheet", "右侧检查器宽 280–360 且可手动折叠"]
+    }
+  ],
+  "universal_commonalities": [
+    "4/8 偶数模度与逻辑单位（pt / dp / px / rem，光学补偿允许 2/6/10）",
+    "空间尺寸驱动而非设备名硬编码（兼容 320px 极窄分屏与自由窗口缩放）",
+    "动列定槽与最大阅读宽（Gutter 恒定，长文/表单强制 max-width）",
+    "留白优先于分割线与框套框（亲密性分组，克制描边与重阴影）",
+    "安全区避让与 Edge-to-Edge 分层（背景通栏，控件严守安全区）",
+    "动态字号弹性与最小触控热区（44pt / 48dp / 桌面指针 ≥32px）",
+    "组件零外部 margin 与 5 大布局原语化（Box / Stack / Inline / Grid / Bleed）",
+    "逻辑方向与 RTL 就绪（leading/trailing、paddingInline/paddingBlock）"
+  ]
+}

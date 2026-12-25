@@ -126,10 +126,11 @@ def validate_html(path: pathlib.Path) -> list[str]:
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
-        print("Usage: validate-showcase.py <path/to/showcase.html>", file=sys.stderr)
+    if len(sys.argv) < 2:
+        print("Usage: validate-showcase.py <path/to/showcase.html> [--color-check]", file=sys.stderr)
         return 2
     target = pathlib.Path(sys.argv[1])
+    run_color = "--color-check" in sys.argv[2:]
     if not target.is_file():
         print(f"File not found: {target}", file=sys.stderr)
         return 2
@@ -143,6 +144,14 @@ def main() -> int:
     cards = len(re.findall(r'class="template-card\b', s))
     ids = len(re.findall(r'\bid="([^"]+)"', s))
     print(f"ALL CHECKS PASSED: {target.name} (cards={cards}, ids={ids}, bytes={len(s.encode('utf-8'))})")
+    if run_color:
+        import subprocess
+        ca = pathlib.Path(__file__).resolve().parents[2] / "ui-design-aesthetic" / "scripts" / "color-audit.py"
+        if ca.is_file():
+            out = subprocess.check_output([sys.executable, str(ca), "scan", str(target)], text=True)
+            print("APCA color scan:", out.strip()[:400])
+    else:
+        print("Tip: pass --color-check (or run color-audit.py) to audit explicit hex contrast pairs.")
     return 0
 
 

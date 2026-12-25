@@ -1,12 +1,13 @@
 {
   "name": "ui-design-aesthetic",
   "displayName": "UI Design & Layout Aesthetic",
-  "version": "1.7.0",
+  "version": "2.0.0",
   "repository": "https://github.com/yehaha2008/ui-design-aesthetic",
-  "description": "Global multi-platform UI layout, spacing, responsive design, motion/micro-interactions (layout-spec v2.0 with R01-R24, 6-system traits/commonalities matrix & project-context routing across Apple HIG/M3/Fluent 2/Carbon/Atlassian/AntD, 10 motion rules M01-M10, 22 anti-patterns A01-A22, 54 verified showcase templates), automated learning skill (learn-ui-reference) with showcase QA validation, and a dedicated UI design reviewer subagent.",
+  "description": "Global multi-platform UI layout, motion & design-intelligence engine (v2.0): layout-spec v2.0 (R01-R24, 6-system traits & routing), motion-spec v1.3 (M01-M10, 54 verified templates), A01-A22 anti-patterns, 3 surface modes (Operate/Read/Persuade), BM25 Design Brief engine, APCA-W3 & HCT color-audit engine, runtime DOM/focus-shift probe, automated showcase QA, and ui-design-reviewer subagent.",
   "suggestedPrompts": [
-    "按 R01-R24 与 M01-M10 规范评审当前界面的布局、动效与视觉审美",
-    "设计一个适配手机、平板与桌面端的多端页面布局方案",
+    "运行 recommend-design.py 为当前项目生成设计简报与模式安全动效方案",
+    "用 color-audit.py 从品牌主色派生暗/亮双主题 APCA 感知对比色板",
+    "按 R01-R24、M01-M10 与 A01-A22 评审当前界面（Distill / Break / Polish）",
     "学习 https://..."
   ]
 }

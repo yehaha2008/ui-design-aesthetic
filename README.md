@@ -1,6 +1,6 @@
 # ui-design-aesthetic（全局 UI 排版与审美插件）
 
-将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`，`v1.7.0` 升级至 `layout-spec v2.0`：完整补齐 6 大设计体系特性对比、8 条跨厂共性底线与按项目背景选型路由）**、**10 条交互动效规范（`M01`–`M10`，覆盖 7 大开源 UI/动效库源码深挖，11 档 Spring、20 套产品微交互，展厅共 54 套）**、**22 条审美与动效黑名单（`A01`–`A22`）**、**官网特效隔离参考库**、**视觉标杆基准**、**展厅自动质检脚本** 与 **独立评审子代理** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
+将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`，`layout-spec v2.0`）**、**10 条交互动效规范（`M01`–`M10`，7 大开源 UI/动效库 54 套实测模版）**、**22 条审美与动效黑名单（`A01`–`A22`）**、**`v2.0.0` 结构化 BM25 设计简报引擎**、**三态界面模式（`Operate / Read / Persuade`）**、**APCA-W3 & HCT 色彩算法** 与 **运行时 DOM / 抖动探针** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
 
 ## 目录结构
 
@@ -16,10 +16,17 @@ ui-design-aesthetic/
     │       ├── sync-to-github.py            # 通过 GitHub 插件一键原子同步（含截图）
     │       └── validate-showcase.py         # 展厅静态质检（拦截 A20–A22 与脏数据）
     └── ui-design-aesthetic/
-        ├── SKILL.md                             # 4 步设计执行与多断点自检流程
+        ├── SKILL.md                             # Brief → Build → Distill/Break → Polish 执行流 (v2.0)
+        ├── data/
+        │   └── knowledge-base.json              # 结构化索引：3 模式 + 6 体系 + 54 动效 + 8 决策规则
+        ├── scripts/
+        │   ├── recommend-design.py              # 本地 BM25 设计简报与 DTCG/CSS Token 生成器
+        │   ├── color-audit.py                   # APCA-W3 感知对比度 + CIE L* Tone + 厌恶色修正 + 双主题派生
+        │   └── dom-probe.js                     # 浏览器运行时探针（溢出/裁切/热区/4-8 间距/Focus 抖动）
         ├── references/
         │   ├── layout-spec.md                   # 24 条排版规范 + 6 大体系特征/共性/项目路由 (v2.0)
         │   ├── motion-spec.md                   # 10 条交互动效、Spring 阶梯与 AI 状态机（M01-M10）
+        │   ├── refinement-playbooks.md          # 三态模式 + Brief / Distill / Break / Polish 精修剧本
         │   ├── showcase-effects.md              # 官网营销特效隔离库与 6 大开源库选型表
         │   ├── anti-patterns.md                 # 22 条审美与动效黑名单（A01-A22）
         │   └── taste-benchmarks.md              # 标杆品味锚点 + 专属补充区

@@ -4,21 +4,23 @@ description: >-
   Use this skill whenever designing, implementing, refactoring, critiquing, or handing off UI/UX interfaces, layouts, spacing systems, responsive breakpoints, motion/micro-interactions, or component styling across iOS, Android, Desktop, and Web. Enforces the 24 layout rules (R01-R24), 10 motion rules (M01-M10), anti-patterns blacklist (A01-A22), visual taste benchmarks, isolated marketing showcase effects, and screenshot-based self-review.
 ---
 
-# UI Design & Layout Aesthetic 技能工作流
+# UI Design & Layout Aesthetic 技能工作流（v2.0）
 
-本技能将团队的 **6 大类 24 条多端排版规范（`R01`–`R24`）**、**10 条交互动效规范（`M01`–`M10`）**、**22 条审美与动效黑名单（`A01`–`A22`）** 与 **视觉标杆基准** 转化为可执行的 4 步设计与自检流程，适用于 iOS（`pt`）/ Android（`dp`）/ Desktop（`px`/`pt`）与 Web 界面。
+本技能将团队的 **6 大类 24 条多端排版规范（`R01`–`R24`，含 6 大体系对比与项目路由）**、**10 条交互动效规范（`M01`–`M10`）**、**22 条审美与动效黑名单（`A01`–`A22`）**、**三态界面模式（`Operate / Read / Persuade`）** 与 **本地检索/色彩/运行时算法工具** 转化为可执行的 `Brief → Build → Distill / Break → Polish` 闭环工作流。
 
 ## 4 步标准执行流程
 
-### Step 1 — 先定范式与空间骨架
+### Step 1 — `Brief`：先扫资产、定模式、出简报
 
-动手画方案或写 UI 代码前，先明确 5 项结构决策（完整规则表按需查阅 [layout-spec.md](./references/layout-spec.md)）：
+动手画方案或写 UI 代码前，先执行 3 个快速动作（完整细节见 [refinement-playbooks.md](./references/refinement-playbooks.md) 与 [layout-spec.md](./references/layout-spec.md)）：
 
-0. **按项目背景选定主参考体系（`layout-spec.md` 第七章）**：先识别当前项目的平台与业务类型（Apple 原生 / Android 与折叠屏 / B 端中后台 / 数据监控云平台 / 跨端协作 SaaS / Windows 桌面 / 官网发布页），命中主参考体系 + 辅助体系，并结合**六大体系 8 条共性底线**与该体系独有规范给出建议（而非千篇一律套用单一模板）。
-1. **页面范式归类（`R13`–`R17`）**：属于 Feed 信息流、List-Detail 双栏、Supporting Pane 检查器、Manuscript/Form 聚焦单栏，还是渐进式披露组合？
-2. **空间尺寸类与断点（`R09`–`R12`）**：按可用宽度（及 Apple `Vertical Compact` 高度紧凑态）定义断点与导航演进；必要时对照 Fluent 2（6 档）或 Ant Design（`576/768/992/1200/1600/1920`）官方阈值。
-3. **栅格与安全区（`R05`–`R08`）**：声明列数（4/8/12/24）、固定 Gutter、双窗格 `24dp` 间距、动列定槽策略、平台安全区避让与 `leading/trailing` / `inline/block` 逻辑方向。
-4. **间距 Token 分层（`R01`–`R04`）**：按 Small（0–8）、Medium（12–24）、Large（32–80）及 Macro（96/160）选用 `space.*` Token（宏观区域按需采用 Carbon 流体间距），不在子组件与模块间混用。
+0. **扫描既有资产并运行本地检索脚本**：在已有项目中先扫 CSS 变量 / Tailwind / 组件目录 / 字体；然后调用 `recommend-design.py` 一键生成包含**三态模式（`Operate` / `Read` / `Persuade`）**、**主/辅版式体系**、**物理性格**、**模式安全动效子集**与**冲突警告**的《设计简报》：
+   ```bash
+   python3 ~/.gemini/config/plugins/ui-design-aesthetic/skills/ui-design-aesthetic/scripts/recommend-design.py "<项目描述>"
+   ```
+   *(加 `--format tokens` 可直接输出 W3C DTCG JSON 与 CSS 变量骨架。)*
+1. **锁定三态模式纪律**：`Operate`（工作台，禁用 `A14`）、`Read`（阅读，正文绝对平静）、`Persuade`（展示，整页最多 1 处 `A14` 戏眼）。
+2. **页面范式与空间骨架（`R01`–`R17`）**：确认 Feed / List-Detail（`24dp` 窗格距）/ Supporting Pane / Manuscript；确认二维 Size Class（含 `Vertical Compact`）、栅格与逻辑轴方向（`leading/trailing`、`paddingInline/Block`）。
 
 ### Step 2 — 对齐审美基准与黑名单
 
@@ -37,11 +39,15 @@ description: >-
 - **可执行设计建议输出**：当用户要求“给设计建议 / 评审”而非写代码时，逐条引用规则编号（`R01`–`R24`、`M01`–`M10`、`A01`–`A22`），直接给出可落地的目标 Token 值、断点/状态行为与修改前后对比。
 - **产研交付四要素（`R23`）**：交付设计方案时明确标注 ① 动态/固定区域、② 偶数/Token 值、③ Columns/Gutter/Margin/Breakpoint、④ 以起止列而非像素 X 坐标定位模块。
 
-### Step 4 — 多断点视觉自检与评审闭环
+### Step 4 — `Distill / Break / Polish`：算法质检与多断点视觉闭环
 
-1. **红线自检（`R24` + `M08`）**：逐项核对 320/1920 极端宽度、跨断点连续性、200% 动态字体缩放、安全区与最小热区（iOS `44pt` / Android `48dp` / 桌面指针 `≥32px`）、零魔法硬编码，以及 `prefers-reduced-motion: reduce` 与折叠态 `inert`。
-2. **可运行界面截屏复审**：若产出的是可运行网页或界面预览，使用浏览器或 Chrome DevTools 分别在 **`390`（手机）**、**`834`（平板）**、**`1440`（桌面）** 三个宽度下实际截屏观察；以设计总监视角至少挑出 2–3 个可优化点（留白呼吸感、视觉重心、对齐线、文字行宽与截断风险），直接修正一轮后再交付。
-3. **独立走查（可选）**：对复杂核心页面，可调用 `ui-design-reviewer` 子代理基于本技能的规范与黑名单执行独立审计。
+1. **`Distill` 做减法 & `Break` 压测**：按 [refinement-playbooks.md](./references/refinement-playbooks.md) 过一遍 8 项认知负荷检查清单（组块 `≤4`、单步决策、去冗余边框），并核对 `320px` 极窄、超长文案、空/加载/报错态、`200%` 字体缩放与 `prefers-reduced-motion: reduce`。
+2. **算法级色彩与对比度校验**：需要生成明暗双主题色板或核查对比度时，调用 `color-audit.py`（APCA `Lc` 感知对比度 + CIE `L*` Tone 差 + 厌恶色检测）：
+   ```bash
+   python3 ~/.gemini/config/plugins/ui-design-aesthetic/skills/ui-design-aesthetic/scripts/color-audit.py derive "#2563EB"
+   ```
+3. **可运行界面截屏 + 运行时探针复审**：在 **`390`（手机）**、**`834`（平板）**、**`1440`（桌面）** 三个宽度下实际截屏，并注入执行 `scripts/dom-probe.js` 检测横向溢出、裁切、热区不足、魔法奇数与 Focus 布局抖动，区分 **`Broken`** 与 **`Awkward`**（坚持 *Repair, never redesign*）修正后再交付。
+4. **独立走查（可选）**：对复杂核心页面，可调用 `ui-design-reviewer` 子代理基于本技能的规范与黑名单执行独立审计。
 
 ## 持续进化
 
