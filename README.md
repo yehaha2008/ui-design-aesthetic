@@ -1,6 +1,6 @@
 # ui-design-aesthetic（全局 UI 排版与审美插件）
 
-将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`）**、**10 条交互动效规范（`M01`–`M10`，含 `v1.6.0` 完成全部 7 大开源 UI/动效库源码深挖，11 档 Spring、20 套产品微交互，展厅共 54 套）**、**19 条审美与动效黑名单（`A01`–`A19`）**、**官网特效隔离参考库**、**视觉标杆基准** 与 **独立评审子代理** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
+将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`）**、**10 条交互动效规范（`M01`–`M10`，含 `v1.6.0` 完成全部 7 大开源 UI/动效库源码深挖，11 档 Spring、20 套产品微交互，展厅共 54 套）**、**22 条审美与动效黑名单（`A01`–`A22`）**、**官网特效隔离参考库**、**视觉标杆基准**、**展厅自动质检脚本** 与 **独立评审子代理** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
 
 ## 目录结构
 
@@ -12,14 +12,16 @@ ui-design-aesthetic/
 └── skills/
     ├── learn-ui-reference/
     │   ├── SKILL.md                         # 自动学习新 UI/动效网站并去重合入规范
-    │   └── scripts/sync-to-github.py        # 通过 GitHub 插件一键原子同步（含截图）
+    │   └── scripts/
+    │       ├── sync-to-github.py            # 通过 GitHub 插件一键原子同步（含截图）
+    │       └── validate-showcase.py         # 展厅静态质检（拦截 A20–A22 与脏数据）
     └── ui-design-aesthetic/
         ├── SKILL.md                             # 4 步设计执行与多断点自检流程
         ├── references/
         │   ├── layout-spec.md                   # 24 条完整排版规范（R01-R24）
         │   ├── motion-spec.md                   # 10 条交互动效、Spring 阶梯与 AI 状态机（M01-M10）
         │   ├── showcase-effects.md              # 官网营销特效隔离库与 6 大开源库选型表
-        │   ├── anti-patterns.md                 # 19 条审美与动效黑名单（A01-A19）
+        │   ├── anti-patterns.md                 # 22 条审美与动效黑名单（A01-A22）
         │   └── taste-benchmarks.md              # 标杆品味锚点 + 专属补充区
         └── examples/
             ├── README.md                        # 参考图库说明
