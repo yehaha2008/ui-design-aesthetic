@@ -359,40 +359,40 @@
     }
   ],
   "motion_types": {
-    "text": {
-      "label": "文字与数字",
-      "en": "Text & Numbers",
-      "benchmark": "React Bits TextAnimations / Magic UI Text Effects / Animate UI Text Effects"
+    "micro": {
+      "label": "微交互",
+      "en": "Micro-interactions",
+      "benchmark": "Godly Microinteraction / Awwwards Microinteractions / Motion.dev Interactions / React Bits Micro"
     },
-    "controls": {
-      "label": "按钮与控件",
-      "en": "Buttons & Controls",
-      "benchmark": "React Bits Micro / Magic UI Buttons / Animate UI Buttons & Base / Motion.dev"
+    "hover-cursor": {
+      "label": "悬停与光标",
+      "en": "Hover & Cursor",
+      "benchmark": "Awwwards Hovers & Cursors / Motion.dev Cursor / Motion Primitives Spotlight & Magnetic"
     },
-    "nav-layout": {
-      "label": "导航与形变",
-      "en": "Navigation, Drawers & Layout Morph",
-      "benchmark": "React Bits Components / 60fps.design Overlays & Layout / Motion.dev FLIP"
-    },
-    "cards-hover": {
-      "label": "卡片与悬停",
-      "en": "Cards, Hover & Media FX",
-      "benchmark": "React Bits Animations & Components / Magic UI Cards & Layout / Aceternity UI"
+    "layout-morph": {
+      "label": "布局形变",
+      "en": "Layout & Morph",
+      "benchmark": "Motion.dev Layout animations / 60fps.design FLIP & Morph"
     },
     "scroll": {
-      "label": "滚动驱动",
-      "en": "Scroll-Driven",
-      "benchmark": "Motion.dev Scroll / Aceternity UI Scroll / 60fps.design"
+      "label": "滚动视差",
+      "en": "Scroll",
+      "benchmark": "Awwwards Scroll & Scrollytelling / Motion.dev Scroll"
     },
-    "loading-ai": {
-      "label": "加载与 AI",
-      "en": "Loaders & AI States",
-      "benchmark": "React Bits Micro / Libraries.dev AI States / affectUI"
+    "kinetic-text": {
+      "label": "文字与数字",
+      "en": "Text & Ticker",
+      "benchmark": "Motion.dev Text & Ticker / Motion Primitives Text & Number Effects / Magic UI Text Animations"
     },
-    "backgrounds": {
-      "label": "背景与氛围",
-      "en": "Backgrounds & Shader/FX",
-      "benchmark": "React Bits Backgrounds / Magic UI Backgrounds & Special FX / Animate UI Backgrounds"
+    "loading": {
+      "label": "加载状态",
+      "en": "Loading",
+      "benchmark": "Godly Loading Animation / Motion.dev Loading / Aceternity Loaders"
+    },
+    "transitions-fx": {
+      "label": "转场与光效",
+      "en": "Transitions & Shaders",
+      "benchmark": "Godly Transitions & 3D / Awwwards Transitions / Magic UI Special Effects & Backgrounds"
     }
   },
   "ui_surfaces": {
@@ -456,7 +456,7 @@
         "dashboard",
         "workbench"
       ],
-      "motion_type": "cards-hover",
+      "motion_type": "hover-cursor",
       "ui_surfaces": [
         "saas",
         "dashboard",
@@ -489,7 +489,7 @@
         "submit",
         "ai"
       ],
-      "motion_type": "text",
+      "motion_type": "kinetic-text",
       "ui_surfaces": [
         "saas",
         "dashboard",
@@ -522,7 +522,7 @@
         "macos",
         "apple"
       ],
-      "motion_type": "nav-layout",
+      "motion_type": "layout-morph",
       "ui_surfaces": [
         "saas",
         "docs",
@@ -552,7 +552,7 @@
         "roll",
         "品牌"
       ],
-      "motion_type": "text",
+      "motion_type": "kinetic-text",
       "ui_surfaces": [
         "landing",
         "portfolio"
@@ -583,7 +583,7 @@
         "settings",
         "onboarding"
       ],
-      "motion_type": "nav-layout",
+      "motion_type": "layout-morph",
       "ui_surfaces": [
         "mobile",
         "saas"
@@ -614,7 +614,7 @@
         "writing",
         "写作"
       ],
-      "motion_type": "nav-layout",
+      "motion_type": "layout-morph",
       "ui_surfaces": [
         "ai",
         "saas",
@@ -646,7 +646,7 @@
         "notion",
         "reorder"
       ],
-      "motion_type": "nav-layout",
+      "motion_type": "layout-morph",
       "ui_surfaces": [
         "saas",
         "dashboard",
@@ -677,7 +677,7 @@
         "analytics",
         "dashboard"
       ],
-      "motion_type": "cards-hover",
+      "motion_type": "micro",
       "ui_surfaces": [
         "saas",
         "dashboard",
@@ -710,7 +710,7 @@
         "admin",
         "ios"
       ],
-      "motion_type": "controls",
+      "motion_type": "micro",
       "ui_surfaces": [
         "saas",
         "dashboard",
@@ -744,7 +744,7 @@
         "开发",
         "写作"
       ],
-      "motion_type": "controls",
+      "motion_type": "micro",
       "ui_surfaces": [
         "docs",
         "saas",
@@ -774,7 +774,7 @@
         "hero",
         "marketing"
       ],
-      "motion_type": "controls",
+      "motion_type": "transitions-fx",
       "ui_surfaces": [
         "landing",
         "portfolio"
@@ -804,7 +804,7 @@
         "chat",
         "智能体"
       ],
-      "motion_type": "loading-ai",
+      "motion_type": "loading",
       "ui_surfaces": [
         "ai",
         "mobile"
@@ -833,7 +833,7 @@
         "hardware",
         "launch"
       ],
-      "motion_type": "backgrounds",
+      "motion_type": "transitions-fx",
       "ui_surfaces": [
         "landing",
         "portfolio"
@@ -863,7 +863,7 @@
         "官网",
         "demo"
       ],
-      "motion_type": "backgrounds",
+      "motion_type": "transitions-fx",
       "ui_surfaces": [
         "landing",
         "ai",
@@ -896,7 +896,7 @@
         "editor",
         "媒体"
       ],
-      "motion_type": "controls",
+      "motion_type": "micro",
       "ui_surfaces": [
         "mobile",
         "saas"
@@ -924,7 +924,7 @@
         "showcase",
         "grid"
       ],
-      "motion_type": "cards-hover",
+      "motion_type": "hover-cursor",
       "ui_surfaces": [
         "landing",
         "portfolio"
@@ -952,7 +952,7 @@
         "landing",
         "studio"
       ],
-      "motion_type": "nav-layout",
+      "motion_type": "hover-cursor",
       "ui_surfaces": [
         "portfolio",
         "landing"
@@ -981,7 +981,7 @@
         "活动页",
         "demo"
       ],
-      "motion_type": "cards-hover",
+      "motion_type": "micro",
       "ui_surfaces": [
         "portfolio",
         "landing"
@@ -1011,7 +1011,7 @@
         "showcase",
         "portfolio"
       ],
-      "motion_type": "cards-hover",
+      "motion_type": "hover-cursor",
       "ui_surfaces": [
         "portfolio",
         "landing"
@@ -1041,7 +1041,7 @@
         "电商",
         "card"
       ],
-      "motion_type": "cards-hover",
+      "motion_type": "hover-cursor",
       "ui_surfaces": [
         "portfolio",
         "landing"
@@ -1073,7 +1073,7 @@
         "saas",
         "ai"
       ],
-      "motion_type": "controls",
+      "motion_type": "micro",
       "ui_surfaces": [
         "saas",
         "dashboard",
@@ -1107,7 +1107,7 @@
         "生图",
         "editor"
       ],
-      "motion_type": "cards-hover",
+      "motion_type": "micro",
       "ui_surfaces": [
         "portfolio",
         "saas",
@@ -1139,7 +1139,7 @@
         "analytics",
         "image"
       ],
-      "motion_type": "cards-hover",
+      "motion_type": "hover-cursor",
       "ui_surfaces": [
         "portfolio",
         "dashboard",
@@ -1171,7 +1171,7 @@
         "阅读",
         "apple"
       ],
-      "motion_type": "nav-layout",
+      "motion_type": "scroll",
       "ui_surfaces": [
         "landing",
         "docs",
@@ -1202,7 +1202,7 @@
         "assistant",
         "写作"
       ],
-      "motion_type": "controls",
+      "motion_type": "micro",
       "ui_surfaces": [
         "ai",
         "saas",
@@ -1233,7 +1233,7 @@
         "workflow",
         "deploy"
       ],
-      "motion_type": "loading-ai",
+      "motion_type": "loading",
       "ui_surfaces": [
         "ai",
         "saas",
@@ -1350,7 +1350,7 @@
         "发布页",
         "marketing"
       ],
-      "motion_type": "text",
+      "motion_type": "kinetic-text",
       "ui_surfaces": [
         "landing"
       ]
@@ -1378,7 +1378,7 @@
         "hardware",
         "launch"
       ],
-      "motion_type": "text",
+      "motion_type": "kinetic-text",
       "ui_surfaces": [
         "landing",
         "portfolio"
@@ -1406,7 +1406,7 @@
         "marketing",
         "hero"
       ],
-      "motion_type": "text",
+      "motion_type": "kinetic-text",
       "ui_surfaces": [
         "landing"
       ]
@@ -1433,7 +1433,7 @@
         "landing",
         "showcase"
       ],
-      "motion_type": "cards-hover",
+      "motion_type": "layout-morph",
       "ui_surfaces": [
         "landing",
         "portfolio",
@@ -1463,7 +1463,7 @@
         "hero",
         "launch"
       ],
-      "motion_type": "cards-hover",
+      "motion_type": "transitions-fx",
       "ui_surfaces": [
         "landing",
         "mobile"
@@ -1493,7 +1493,7 @@
         "官网",
         "发布页"
       ],
-      "motion_type": "backgrounds",
+      "motion_type": "transitions-fx",
       "ui_surfaces": [
         "landing"
       ]
@@ -1521,7 +1521,7 @@
         "demo",
         "portfolio"
       ],
-      "motion_type": "backgrounds",
+      "motion_type": "transitions-fx",
       "ui_surfaces": [
         "landing",
         "portfolio"
@@ -1551,7 +1551,7 @@
         "design system",
         "规范"
       ],
-      "motion_type": "controls",
+      "motion_type": "micro",
       "ui_surfaces": [
         "saas",
         "dashboard",
@@ -1585,7 +1585,7 @@
         "dashboard",
         "docs"
       ],
-      "motion_type": "nav-layout",
+      "motion_type": "layout-morph",
       "ui_surfaces": [
         "saas",
         "dashboard",
@@ -1619,7 +1619,7 @@
         "feed",
         "apple"
       ],
-      "motion_type": "nav-layout",
+      "motion_type": "layout-morph",
       "ui_surfaces": [
         "saas",
         "mobile",
@@ -1652,7 +1652,7 @@
         "agent",
         "notification"
       ],
-      "motion_type": "nav-layout",
+      "motion_type": "layout-morph",
       "ui_surfaces": [
         "mobile",
         "ai",
@@ -1686,7 +1686,7 @@
         "阅读",
         "feed"
       ],
-      "motion_type": "nav-layout",
+      "motion_type": "scroll",
       "ui_surfaces": [
         "mobile",
         "docs",
@@ -1718,7 +1718,7 @@
         "kanban",
         "workspace"
       ],
-      "motion_type": "cards-hover",
+      "motion_type": "layout-morph",
       "ui_surfaces": [
         "saas",
         "dashboard",
@@ -1750,7 +1750,7 @@
         "大屏",
         "金融"
       ],
-      "motion_type": "text",
+      "motion_type": "kinetic-text",
       "ui_surfaces": [
         "dashboard",
         "saas",
@@ -1782,7 +1782,7 @@
         "admin",
         "docs"
       ],
-      "motion_type": "loading-ai",
+      "motion_type": "loading",
       "ui_surfaces": [
         "dashboard",
         "saas",
@@ -1814,7 +1814,7 @@
         "官网",
         "demo"
       ],
-      "motion_type": "controls",
+      "motion_type": "hover-cursor",
       "ui_surfaces": [
         "landing",
         "portfolio",
@@ -1847,7 +1847,7 @@
         "chat",
         "assistant"
       ],
-      "motion_type": "loading-ai",
+      "motion_type": "loading",
       "ui_surfaces": [
         "ai",
         "docs",
@@ -1878,7 +1878,7 @@
         "workflow",
         "报错"
       ],
-      "motion_type": "loading-ai",
+      "motion_type": "layout-morph",
       "ui_surfaces": [
         "ai",
         "saas",
@@ -1909,7 +1909,7 @@
         "inbox",
         "decision"
       ],
-      "motion_type": "loading-ai",
+      "motion_type": "layout-morph",
       "ui_surfaces": [
         "ai",
         "dashboard",
@@ -1941,7 +1941,7 @@
         "写作",
         "chat"
       ],
-      "motion_type": "loading-ai",
+      "motion_type": "transitions-fx",
       "ui_surfaces": [
         "ai",
         "docs",
@@ -1972,7 +1972,7 @@
         "马赛克",
         "multimodal"
       ],
-      "motion_type": "loading-ai",
+      "motion_type": "loading",
       "ui_surfaces": [
         "ai",
         "mobile"
@@ -2001,7 +2001,7 @@
         "hero",
         "hardware"
       ],
-      "motion_type": "cards-hover",
+      "motion_type": "hover-cursor",
       "ui_surfaces": [
         "landing",
         "portfolio"
@@ -2029,7 +2029,7 @@
         "hero",
         "launch"
       ],
-      "motion_type": "text",
+      "motion_type": "kinetic-text",
       "ui_surfaces": [
         "landing",
         "portfolio"
@@ -2057,7 +2057,7 @@
         "demo",
         "macos"
       ],
-      "motion_type": "nav-layout",
+      "motion_type": "hover-cursor",
       "ui_surfaces": [
         "portfolio",
         "landing"
@@ -2087,7 +2087,7 @@
         "landing",
         "发布页"
       ],
-      "motion_type": "backgrounds",
+      "motion_type": "transitions-fx",
       "ui_surfaces": [
         "landing"
       ]
