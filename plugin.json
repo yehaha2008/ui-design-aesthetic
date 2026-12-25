@@ -1,7 +1,7 @@
 {
   "name": "ui-design-aesthetic",
   "displayName": "UI Design & Layout Aesthetic",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "repository": "https://github.com/yehaha2008/ui-design-aesthetic",
   "description": "Global multi-platform UI layout, spacing, responsive design, motion/micro-interactions (24 layout rules R01-R24, 10 motion rules M01-M10), 19 anti-patterns (A01-A19), isolated showcase effects library, an automated design-learning skill (learn-ui-reference), and a dedicated UI design reviewer subagent.",
   "suggestedPrompts": [

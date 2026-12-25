@@ -13,4 +13,4 @@ Whenever a task involves UI/UX design, page layout architecture, spacing or grid
 
 ## Shorthand Learning Trigger
 
-When the user writes `学习 <URL>`, `学一下 <URL>`, or `learn <URL>` (or shares a UI/design/motion URL or screenshot to learn from), automatically activate and follow the `learn-ui-reference` skill (inspect visually & extract real tokens/code, deduplicate & merge into `ui-design-aesthetic`, bump version, and report). If the opened URL turns out to be unrelated to UI/design/motion, summarize it normally and do **not** modify this plugin unless the user confirms.
+When the user writes `学习 <URL>`, `学一下 <URL>`, or `learn <URL>` (or shares a UI/design/motion URL or screenshot to learn from), automatically activate and follow the `learn-ui-reference` skill (inspect visually & extract real tokens/code, deduplicate & merge into `ui-design-aesthetic`, generate an interactive HTML showcase covering ALL learned motion/interaction templates, bump version, sync to GitHub, and report). If the opened URL turns out to be unrelated to UI/design/motion, summarize it normally and do **not** modify this plugin unless the user confirms.
