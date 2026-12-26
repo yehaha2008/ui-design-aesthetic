@@ -195,6 +195,31 @@ def recommend(query: str, mode_override: str = "auto", top_motion: int = 5) -> d
     primary_sys = scored_systems[0][1]
     secondary_sys = scored_systems[1][1]
 
+    # 2.5 Match full-page UI recipe (strictly mode-aligned)
+    recipes = kb.get("page_recipes", [])
+    mode_recipes = [r for r in recipes if r.get("mode") == chosen_mode_id] or recipes
+    chosen_recipe = None
+    if mode_recipes:
+        r_docs = [
+            tokenize(
+                " ".join(
+                    [
+                        r["id"],
+                        r["name"],
+                        r["source"],
+                        r["section_cadence"],
+                        r["macro_grid"],
+                        " ".join(r.get("keywords", [])),
+                    ]
+                )
+            )
+            for r in mode_recipes
+        ]
+        bm_r = BM25(r_docs)
+        scored_r = [(bm_r.score(q_tokens, i), r) for i, r in enumerate(mode_recipes)]
+        scored_r.sort(key=lambda x: x[0], reverse=True)
+        chosen_recipe = scored_r[0][1]
+
     # 3. Rank motion templates (filtered strictly by mode)
     boost_cats: set[str] = set()
     for r in rules:
@@ -246,6 +271,7 @@ def recommend(query: str, mode_override: str = "auto", top_motion: int = 5) -> d
         "physics_personality": physics_map[chosen_mode_id],
         "primary_system": primary_sys,
         "secondary_system": secondary_sys,
+        "page_recipe": chosen_recipe,
         "matched_rules": [r["id"] for r in rules],
         "constraints": constraints,
         "conflicts": conflicts,
@@ -282,6 +308,28 @@ def render_md(res: dict) -> str:
     for sr in ps["signature_rules"]:
         lines.append(f"  - {sr}")
 
+    pr = res.get("page_recipe")
+    if pr:
+        tr = pr.get("token_recipe", {})
+        rec_ids = ", ".join(f"`#{i}`" for i in pr.get("recommended_motion_ids", []))
+        lines.extend(
+            [
+                "",
+                f"## 2.5 推荐整页版式配方（Page Recipe：`{pr['id']}`）",
+                f"- **整页原型**：**{pr['name']}**（基准源：{pr['source']}）",
+                f"- **章节叙事骨架**：{pr['section_cadence']}",
+                f"- **宏观栅格纪律**：{pr['macro_grid']}",
+                f"- **视觉世界 Token 配方**：",
+                f"  - 表面：{tr.get('surface', '')}",
+                f"  - 色彩：{tr.get('color', '')}",
+                f"  - 字体：{tr.get('typography', '')}",
+                f"- **整页动效预算**：{pr['motion_budget']}（配套模版：{rec_ids}）",
+                f"- **禁用场景**：{pr['anti_context']}",
+            ]
+        )
+        if pr.get("pitfalls_to_fix"):
+            lines.append("- **落地避坑清单**：" + "；".join(pr["pitfalls_to_fix"]))
+
     if res["conflicts"]:
         lines.extend(["", "## 3. 冲突拦截与警示"])
         for c in res["conflicts"]:
@@ -317,6 +365,7 @@ def render_tokens(res: dict) -> str:
             "mode": mode_id,
             "primarySystem": res["primary_system"]["id"],
             "secondarySystem": res["secondary_system"]["id"],
+            "pageRecipe": res["page_recipe"]["id"] if res.get("page_recipe") else None,
         },
         "space": {
             "0": {"$type": "dimension", "$value": "0px"},

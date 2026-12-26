@@ -1,6 +1,6 @@
 {
-  "version": "2.1.0",
-  "description": "Structured design knowledge index for ui-design-aesthetic v2.1.0: 3 surface modes, 6 layout systems, 57 verified motion templates, 8 declarative decision rules, and 8 universal commonalities.",
+  "version": "2.2.0",
+  "description": "Structured design knowledge index for ui-design-aesthetic v2.2.0: 3 surface modes, 6 layout systems, 3 full-page UI recipes, 57 verified motion templates, 8 declarative decision rules, and 8 universal commonalities.",
   "modes": [
     {
       "id": "operate",
@@ -2379,6 +2379,81 @@
         "双窗格间距遵循 M3 标准 24dp（space.300）",
         "Compact (<600) 严禁硬挤多栏，降级为 Push 跳转或 Bottom Sheet",
         "右侧检查器宽 280–360 且可手动折叠"
+      ]
+    }
+  ],
+  "page_recipes": [
+    {
+      "id": "PR-01",
+      "name": "产品化设计 / 开发工作室官网（Architectural Editorial Studio）",
+      "mode": "persuade",
+      "source": "Mainline Studio (Aceternity UI Pro)",
+      "section_cadence": "浮动分舱顶栏 → 摄影渐隐白底 Hero + 真人头像 CTA → 4 步可玩沙盒 Bento → 胶片轨+中央放大作品墙 → 证言墙 → 全栈能力 Bento → 贴轨零间距一口价双卡 → 2 列 FAQ → 收尾 CTA + 底部换肤进度坞",
+      "macro_grid": "主容器锁宽 1152px (72rem) + 两侧全高 1px 虚线导轨 + 5×5px 正反 ±315deg 极淡斜纹舞台垫；章节间距 64–128px",
+      "token_recipe": {
+        "surface": "纯白画布 #ffffff → 1px 淡边卡片 → 2%–5% 斜纹舞台槽 → 深炭毛玻璃悬浮坞",
+        "color": "90%+ 纯白中性灰 + 单一皇家蓝 #2667ff 点亮关键词底纹与主 CTA（双环键帽描边）",
+        "typography": "Display Geist 36px/600/-0.9px，正文 Inter 16px，Bento 采同句双色字重引导"
+      },
+      "motion_budget": "主阅读流绝对克制，巧思收拢进卡片微缩沙盒；整页最多 1 处 A14 戏眼（#55 或 #56 二选一）",
+      "recommended_motion_ids": ["55", "56", "57", "24"],
+      "anti_context": "高频 Operate B 端工作台、Read 长文文档与复杂表单",
+      "pitfalls_to_fix": [
+        "必须补齐 prefers-reduced-motion 静帧回退",
+        "微缩沙盒内部非交互装饰控件强制加 inert",
+        "底边渐进模糊收敛在悬浮坞局部，禁止全宽遮挡正文"
+      ],
+      "keywords": [
+        "官网", "工作室", "studio", "agency", "landing", "营销", "落地页", "作品集",
+        "portfolio", "定价", "pricing", "品牌", "bento", "换肤", "案例", "saas 官网", "发布页"
+      ]
+    },
+    {
+      "id": "PR-02",
+      "name": "精密 AI Agent 决策与协作工作台（Precision Workbench）",
+      "mode": "operate",
+      "source": "affectUI + Linear / Atlassian",
+      "section_cadence": "单行安静吸顶指令栏 (≤65px) → 左定宽筛选/导航 (220–240px) + 右流体工作区 → 0fr→1fr 渐进披露卡片流 → AI 思考/审批状态流 → 底部选中态操作托盘",
+      "macro_grid": "严格 4/8px 偶数模度，原子组件零外部 margin；最大宽 1360px，≥1024px 双栏，<1024px 侧栏收进 0fr→1fr 抽屉",
+      "token_recipe": {
+        "surface": "2–3 级克制明度台阶 + 0.5px 极细描边 + 微复合阴影；暗色胶囊轻抬起防沉底黑洞",
+        "color": "静默中性灰承载元信息，彩色仅用于主行动点与语义状态（APCA |Lc| ≥ 60/75）",
+        "typography": "16/14/12px 清晰三档，计数/耗时/编号强制 tabular-nums"
+      },
+      "motion_budget": "禁用全部 A14 特效；cubic-bezier(0.22,1,0.36,1) 120–320ms，退出快于进入，键盘 0ms 瞬切，单屏最多 1 个呼吸焦点",
+      "recommended_motion_ids": ["38", "42", "46", "47", "48"],
+      "anti_context": "强情绪叙事型新品发布会官网、全屏营销活动页",
+      "pitfalls_to_fix": [
+        "<600px 触控断点交互按钮须 ≥ 44×44px",
+        "自动状态演示严禁派发合成 .click() 干扰宿主弹窗"
+      ],
+      "keywords": [
+        "工作台", "后台", "中后台", "dashboard", "workbench", "admin", "saas", "ai",
+        "agent", "审批", "协作", "工单", "控制台", "工具", "管理", "数据分析", "erp", "crm"
+      ]
+    },
+    {
+      "id": "PR-03",
+      "name": "沉浸式文档与长文知识库（Calm Editorial Docs）",
+      "mode": "read",
+      "source": "Apple HIG + Stripe Docs + Atlassian",
+      "section_cadence": "轻量吸顶顶栏 (48–56px) → 左章节目录树 (240px) + 居中限宽正文栏 (680–760px) + 右页内 TOC (200px) → 文末上下篇导航",
+      "macro_grid": "≥1200px 三栏，840–1199px 两栏，＜840px 单栏正文 + 抽屉目录；正文严守中文 30–40 字 / 西文 60–75 字符行宽",
+      "token_recipe": {
+        "surface": "零卡片嵌套正文，仅代码块/Callout/表格使用克制浅底 + 1px 细边",
+        "color": "高感知对比度（APCA |Lc| ≥ 75），单主色点亮链接与当前目录项",
+        "typography": "正文 15–16px、中文行高 1.6×（西文 1.5×），标题上大下小亲密性留白"
+      },
+      "motion_budget": "静态优先，正文区严禁持续闪烁或背景漂移；仅保留复制确认、轻进度与 0ms 键盘 Tabs",
+      "recommended_motion_ids": ["10", "27", "38", "41"],
+      "anti_context": "高频多表联动 ERP 监控大屏、强炫技营销首屏",
+      "pitfalls_to_fix": [
+        "严禁固定高度裁剪动态字号，确保 200% 缩放可用",
+        "320px 窄屏下代码块与表格须独立横向滚动不撑破页面"
+      ],
+      "keywords": [
+        "文档", "知识库", "阅读", "写作", "博客", "文章", "笔记", "docs", "documentation",
+        "wiki", "article", "blog", "guide", "手册", "规范", "帮助中心", "editor", "markdown"
       ]
     }
   ],

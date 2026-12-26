@@ -17,7 +17,7 @@ description: >-
 3. **双源实勘边界声明（借鉴 `explain-interface`）**：输出分析时必须显式说明信息来源与盲区——**脚本化浏览器**看到的是最终计算样式与实时动画（盲区是未访问的宽度/交互态）；**静态源码**看到的是原始 Token 与响应式变体（盲区是层叠胜出与运行时注入值）。
 4. **遵守边界**：仅分析公开/免费可访问的内容；不绕过登录态、付费墙或验证码。若打开后发现该链接**与 UI / 视觉设计 / 交互动效无关**，仅做正常摘要汇报并停止，不要污染 `ui-design-aesthetic` 插件。
 
-### Step 2 — 平面与布局解剖（对照 `R01`–`R24`） + 「设计师 4 问」提炼门
+### Step 2 — 整页 5 层解剖 + 平面与布局解剖（对照 `R01`–`R24`） + 「设计师 4 问」提炼门
 
 先过 **设计师 4 问**（答不出来就不要盲目收录，防止规则库膨胀成杂货铺）：
 1. **结构决策（Why）**：它为了服务什么业务目标与用户任务才这样排版/动效？
@@ -25,7 +25,14 @@ description: >-
 3. **频次边界（50×/day 测试）**：如果用户每天高频点 50 次会不会觉得烦或拖慢心流？
 4. **可迁移机制与反场景（Transferable & Anti-Context）**：剥掉品牌皮，底层规律是什么？严禁出现在哪些项目类型里？
 
-再从以下 5 个维度提炼结构化结论：
+若目标为**完整网页 / 整站设计**，按 **「5 层整页解剖法」** 系统提取：
+1. **模式与叙事骨架**：判定 `Operate / Read / Persuade`，拆解从首屏到页脚的章节漏斗链与松紧节奏；
+2. **宏观栅格与多端重排**：提取主容器锁宽、对齐轴线、章节留白阶梯（`64–160px`）及 `1440 / 834 / 390` 重排策略；
+3. **视觉世界 Token 配方**：拆解表面明度台阶、色彩预算与主色焦点、字体字重/负字距/行高阶梯；
+4. **组件语法与动效预算**：区分高频安静控件与核心戏眼，标定可复用模版；
+5. **反向挑刺与避坑**：注入 `dom-probe.js` 检查溢出/热区/焦点与 `prefers-reduced-motion`，只学精华、不抄缺陷。
+
+再从以下 5 个维度核对局部细节：
 - **空间与留白**：画布呼吸感、区块间距层级、内容最大宽度约束；
 - **色彩与表面**：主/辅/语义色比例、极细描边与阴影层次、明暗主题映射；
 - **文字与对齐**：字号/字重对比、行高韵律、`leading` 对齐轴线与 `tabular-nums`；
@@ -45,11 +52,12 @@ description: >-
 先读取本插件现有参考文件，**只合并增量新知，禁止盲目堆砌造成规则膨胀**：
 
 - 布局规范：[layout-spec.md](../ui-design-aesthetic/references/layout-spec.md)
+- **整页版式配方库（学完整网页必同步）**：[page-recipes.md](../ui-design-aesthetic/references/page-recipes.md)（按 `PR-XX` 沉淀整页章节骨架 + 宏观栅格 + 视觉世界 Token 配方 + 动效预算 + 实勘避坑清单）
 - 动效规范：[motion-spec.md](../ui-design-aesthetic/references/motion-spec.md)
 - 官网营销特效隔离库：[showcase-effects.md](../ui-design-aesthetic/references/showcase-effects.md)
 - 审美与动效黑名单：[anti-patterns.md](../ui-design-aesthetic/references/anti-patterns.md)
 - 标杆品味基准：[taste-benchmarks.md](../ui-design-aesthetic/references/taste-benchmarks.md)
-- **结构化检索索引（必同步）**：将新提炼的版式/动效条目（含 `why` / `modes_allowed` / `physics` / `params` / `anti_context` / `keywords`）同步写入 [knowledge-base.json](../ui-design-aesthetic/data/knowledge-base.json)，并运行 `python3 ../ui-design-aesthetic/scripts/recommend-design.py` 校验可正常命中。
+- **结构化检索索引（必同步）**：将新提炼的整页配方（`page_recipes`）与动效条目（`motion_templates`，含 `why` / `modes_allowed` / `physics` / `params` / `anti_context` / `keywords`）同步写入 [knowledge-base.json](../ui-design-aesthetic/data/knowledge-base.json)，并运行 `python3 ../ui-design-aesthetic/scripts/recommend-design.py` 校验可正常命中。
 
 同时维护多模态图库（**精品优先、优胜劣汰**）：
 - 精选截图 + 3 句话结构化批注存入 `../ui-design-aesthetic/examples/good/`（建议控制在 `≤ 10` 张）；

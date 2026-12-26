@@ -27,6 +27,7 @@ description: >-
 生成方案或视觉代码前，必须读取以下参考文件校验品味边界：
 
 - 必读审美与动效黑名单：[anti-patterns.md](./references/anti-patterns.md)（严格避开 22 类廉价感 / AI 味与动效实现反模式 `A01`–`A22`）
+- 必读整页版式配方库：[page-recipes.md](./references/page-recipes.md)（按三态模式调用已验证的整页章节骨架、宏观栅格与 Token 配方 `PR-01`–`PR-XX`）
 - 必读交互动效规范：[motion-spec.md](./references/motion-spec.md)（对齐 `M01`–`M10` 时长/弹簧阶梯、键盘零动画、可中断过渡、AI 状态机与多模态等待）
 - 必读标杆基准：[taste-benchmarks.md](./references/taste-benchmarks.md)（对齐留白比例、字重对比与层级克制感）
 - 按需隔离查阅（仅官网/营销发布页）：[showcase-effects.md](./references/showcase-effects.md)（`React Bits` / `Aceternity` 高表现力戏眼特效，严禁流入产品工作台）
