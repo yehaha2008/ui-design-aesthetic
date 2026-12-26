@@ -99,7 +99,7 @@
    - 逐字入场动效必须使用 `Intl.Segmenter` 按字素簇拆分（保护 Emoji 与音标不断裂）；完整文本放在 `.sr-only` 中供读屏器朗读，动画分片标记 `aria-hidden="true"`。
 6. **120Hz / 8ms 性能红线（来自 `emilkowalski/animation-performance`）**
    - 按 120Hz 屏幕 **`8ms`/帧**（60Hz `16.7ms`）预算设计，绝不以高配 MacBook 体感代替中端机实测。
-   - **严禁 `transition: all`**，必须显式列出动画属性；默认只动画化合成层属性 `transform` 与 `opacity`（阴影动画优先测用 `filter: drop-shadow()` 替代逐帧重绘的 `box-shadow`）。
+   - **严禁 `transition: all`**，必须显式列出动画属性；默认只动画化合成层属性 `transform` 与 `opacity`（图表柱形优先 `transform: scaleY()` 替代 `y / height` 几何过渡；氛围背景切换优先用叠层 `opacity` 替代 `background` 简写重绘过渡；阴影动画优先测用 `filter: drop-shadow()` 替代逐帧重绘的 `box-shadow`）。
    - **严禁在父元素上动画化继承型 CSS 变量来驱动子元素 `transform`**（每次改动会触发全量后代样式重算，列表一长立刻掉帧），应直接写入目标元素 `style.transform`。
    - **严禁在 React `setState` 中逐帧驱动动画**（`rAF` / `pointermove` / `scroll` 回调应直接写 `ref.current.style` 或 MotionValue）。
    - 动画化 `filter: blur()` 严格控制在 **`< 20px`**（Safari 高模糊极易掉帧）；**`will-change: transform` 仅在实测出现 1px 抖动或掉帧后局部添加**，严禁挂在 `*` 或大容器上。

@@ -1,7 +1,7 @@
 {
   "name": "ui-design-aesthetic",
   "displayName": "UI Design & Layout Aesthetic",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "repository": "https://github.com/yehaha2008/ui-design-aesthetic",
   "description": "Global multi-platform UI layout, motion, pixel-craft & design-intelligence engine (v2.4): layout-spec v2.0 (R01-R24, 6-system traits & routing), Page Recipes (PR-01..PR-04), motion-spec v1.4 (M01-M10, 63 verified templates + 120Hz/8ms perf & choreography physics), craft-and-copy discipline (3-layer slop remediation, UI copy truth, nested radii, overflow-x: clip, Operational UI defaults), A01-A25 anti-patterns, 3+1 surface modes, BM25 Design Brief engine, APCA-W3 & HCT color-audit engine, runtime DOM/focus-shift probe, automated showcase QA, and ui-design-reviewer subagent.",
   "suggestedPrompts": [
