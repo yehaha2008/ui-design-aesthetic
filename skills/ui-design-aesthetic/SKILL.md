@@ -1,12 +1,12 @@
 ---
 name: ui-design-aesthetic
 description: >-
-  Use this skill whenever designing, implementing, refactoring, critiquing, or handing off UI/UX interfaces, layouts, spacing systems, responsive breakpoints, motion/micro-interactions, or component styling across iOS, Android, Desktop, and Web. Enforces the 24 layout rules (R01-R24), 10 motion rules (M01-M10), anti-patterns blacklist (A01-A22), visual taste benchmarks, isolated marketing showcase effects, and screenshot-based self-review.
+  Use this skill whenever designing, implementing, refactoring, critiquing, or handing off UI/UX interfaces, layouts, spacing systems, responsive breakpoints, motion/micro-interactions, or component styling across iOS, Android, Desktop, and Web. Enforces the 24 layout rules (R01-R24), 10 motion rules (M01-M10), 25 aesthetic/motion/craft anti-patterns (A01-A25), pixel craft & UI copywriting discipline, visual taste benchmarks, isolated marketing showcase effects, and screenshot-based self-review.
 ---
 
-# UI Design & Layout Aesthetic 技能工作流（v2.0）
+# UI Design & Layout Aesthetic 技能工作流（v2.4）
 
-本技能将团队的 **6 大类 24 条多端排版规范（`R01`–`R24`，含 6 大体系对比与项目路由）**、**10 条交互动效规范（`M01`–`M10`）**、**22 条审美与动效黑名单（`A01`–`A22`）**、**三态界面模式（`Operate / Read / Persuade`）** 与 **本地检索/色彩/运行时算法工具** 转化为可执行的 `Brief → Build → Distill / Break → Polish` 闭环工作流。
+本技能将团队的 **6 大类 24 条多端排版规范（`R01`–`R24`，含 6 大体系对比与项目路由）**、**10 条交互动效规范（`M01`–`M10`，含 120Hz/8ms 性能红线与编排物理）**、**25 条审美/动效/工艺黑名单（`A01`–`A25`）**、**像素工艺与文案真实性规范（`craft-and-copy.md`）**、**三态界面模式（`Operate / Read / Persuade`）** 与 **本地检索/色彩/运行时算法工具** 转化为可执行的 `Brief → Build → Distill / Break → Polish` 闭环工作流。
 
 ## 4 步标准执行流程
 
@@ -26,7 +26,8 @@ description: >-
 
 生成方案或视觉代码前，必须读取以下参考文件校验品味边界：
 
-- 必读审美与动效黑名单：[anti-patterns.md](./references/anti-patterns.md)（严格避开 22 类廉价感 / AI 味与动效实现反模式 `A01`–`A22`）
+- 必读审美与动效黑名单：[anti-patterns.md](./references/anti-patterns.md)（严格避开 25 类廉价感 / AI 味、性能陷阱与编排反模式 `A01`–`A25`）
+- 必读像素工艺、文案纪律与三层反廉价治理：[craft-and-copy.md](./references/craft-and-copy.md)（3 秒直白文案、Layer 3→2→1 修复优先级、同心圆角、`overflow-x: clip`、品牌色相 `±40°` 与后台硬默认）
 - 必读整页版式配方库：[page-recipes.md](./references/page-recipes.md)（按三态模式调用已验证的整页章节骨架、宏观栅格与 Token 配方 `PR-01`–`PR-XX`）
 - 必读交互动效规范：[motion-spec.md](./references/motion-spec.md)（对齐 `M01`–`M10` 时长/弹簧阶梯、键盘零动画、可中断过渡、AI 状态机与多模态等待）
 - 必读标杆基准：[taste-benchmarks.md](./references/taste-benchmarks.md)（对齐留白比例、字重对比与层级克制感）

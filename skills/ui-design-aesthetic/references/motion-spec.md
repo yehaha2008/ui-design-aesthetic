@@ -1,6 +1,6 @@
-# 交互动效与微交互规范 v1.3（`M01`–`M10`）
+# 交互动效与微交互规范 v1.4（`M01`–`M10`）
 
-> **方法论来源**：提炼自 **affectUI**、**Animate UI**、**Motion Primitives**、**Cult UI**、**Libraries.dev**、**Aceternity UI** 与 **React Bits** 的开源源码、设计系统文档与交互状态机，融合多端原生应用性能与无障碍最佳实践。  
+> **方法论来源**：提炼自 **affectUI**、**Animate UI**、**Motion Primitives**、**Cult UI**、**Libraries.dev**、**Aceternity UI**、**React Bits**、**Emil Kowalski (`emilkowalski/skills`)** 与 **Apple WWDC Fluid Interfaces** 的开源源码、设计系统文档与交互状态机，融合多端原生应用性能与无障碍最佳实践。  
 > **规则总量**：**共 10 条核心动效规则（`M01`–`M10`）**。
 
 ---
@@ -13,7 +13,8 @@
 4. **状态切换绝不跳动（Nothing jumps）**：行高、卡片尺寸与锚点在加载、完成、报错切换时平滑过渡或预留稳定尺寸；不在组件旁重复展示相同状态信息。
 5. **“每天打开 50 次”克制律**（来自 Animate UI）：高频菜单、下拉、Popover 的动效必须快且不打扰——只交代“从哪来、到哪去”，立刻退场把舞台让给任务本身。
 6. **键盘导航零动画（Nothing on keyboard navigation）**：用户用方向键 `←/→/↑/↓` 快速切换菜单、Tab 或列表项时跳过过渡动画（`0ms`），绝不让动画拖慢键盘肌肉记忆。
-7. **全量可中断与原语注入**：连续点击或快速反向操作时，动画必须从当前帧平滑折返绝不阻塞吞事件；架构上优先在无头原语层（Radix / Base UI / React Aria）注入动效，不侵入业务组件的布局与样式。
+7. **全量可中断与原语注入**：连续点击或快速反向操作时，动画必须从当前帧平滑折返绝不阻塞吞事件；高频可连击控件（Toast / Toggle）优先用可自动折返的 CSS Transition 或 Spring，**禁用会归零重播的 `@keyframes`**；架构上优先在无头原语层（Radix / Base UI / React Aria）注入动效，且**单组件严禁混装两套动效引擎（如 GSAP + Motion）**。
+8. **入场与触发底线**：严禁 `scale(0)` 凭空出现（改用 `scale(0.9–0.97) + opacity: 0`）；UI 控件严禁使用 `ease-in`（开头迟滞显卡顿）；Popover/Dropdown/Tooltip 必须以触发点为 `transform-origin`（居中弹窗豁免）；Hover 动效必须包裹在 `@media (hover: hover) and (pointer: fine)` 中，防止触屏点击触发幽灵悬停。
 
 ---
 
@@ -96,6 +97,13 @@
    - 骨架屏设置 `background-attachment: fixed; background-size: 150vw 100%;`，让同屏所有骨架块共享同一道连续扫过的光波，消除“各闪各的”割裂感。
 5. **多字节字符安全拆分**
    - 逐字入场动效必须使用 `Intl.Segmenter` 按字素簇拆分（保护 Emoji 与音标不断裂）；完整文本放在 `.sr-only` 中供读屏器朗读，动画分片标记 `aria-hidden="true"`。
+6. **120Hz / 8ms 性能红线（来自 `emilkowalski/animation-performance`）**
+   - 按 120Hz 屏幕 **`8ms`/帧**（60Hz `16.7ms`）预算设计，绝不以高配 MacBook 体感代替中端机实测。
+   - **严禁 `transition: all`**，必须显式列出动画属性；默认只动画化合成层属性 `transform` 与 `opacity`（阴影动画优先测用 `filter: drop-shadow()` 替代逐帧重绘的 `box-shadow`）。
+   - **严禁在父元素上动画化继承型 CSS 变量来驱动子元素 `transform`**（每次改动会触发全量后代样式重算，列表一长立刻掉帧），应直接写入目标元素 `style.transform`。
+   - **严禁在 React `setState` 中逐帧驱动动画**（`rAF` / `pointermove` / `scroll` 回调应直接写 `ref.current.style` 或 MotionValue）。
+   - 动画化 `filter: blur()` 严格控制在 **`< 20px`**（Safari 高模糊极易掉帧）；**`will-change: transform` 仅在实测出现 1px 抖动或掉帧后局部添加**，严禁挂在 `*` 或大容器上。
+   - 与路由切换、数据拉取或水合并发的动效（如导航激活滑块），优先用 CSS / WAAPI 移出主线程。
 
 ---
 
@@ -143,10 +151,16 @@
 
 ## `M08` 无障碍动效降级红线
 
-所有位移动画、模糊、缩放、循环光扫与 `rAF` 数字滚动，必须完整响应 `@media (prefers-reduced-motion: reduce)`：
-- 关闭或缩短至 `1ms`，移除 `animation` 与循环渐变位移；
-- 光扫文字回退为纯色 `-webkit-text-fill-color: currentColor`；
-- **完整保留所有状态切换、计数更新与可读文本**，不能因禁用动效而丢失反馈。
+所有位移动画、模糊、缩放、循环光扫与 `rAF` 数字滚动，必须完整响应三项独立系统偏好：
+- **`@media (prefers-reduced-motion: reduce)`**：关闭或缩短至 `1ms` / 柔和纯透明度 Crossfade，折叠所有 stagger 延迟让组内元素同时显现；光扫文字回退纯色 `-webkit-text-fill-color: currentColor`；**完整保留所有状态切换、计数更新与可读文本**。
+- **`@media (prefers-reduced-transparency: reduce)`**：毛玻璃/半透明浮层提高底色不透明度并移除 `backdrop-filter: blur()`。
+- **`@media (prefers-contrast: more)`**：浮层切换为近实底并补足高对比度边框。
+
+### 群组编排与苹果级触控物理（来自 `emilkowalski/choreograph` & `apple-design`）
+1. **群组选角（Cast First）**：多元素联动前先分角——**Lead（主角：先动、位移最大） / Support（配角：更短更轻跟随） / Decoration（装饰：仅淡入或不移动） / Static（静止：含已被外层带着走的容器）**。
+2. **单容器单入场 & 禁止节拍器 Stagger**：外层抽屉/面板滑入时，内部子项不得再叠加错峰入场；高频菜单/命令面板禁用 stagger；必须错峰时严禁机械等间隔，应按主次递减间距且产品 UI 总耗时 **`≲300ms`**；退场时全员同步、更短更轻（禁用反向 stagger）。
+3. **退场立刻让出布局流**：元素移除或容器内切视图时，令离开元素立即脱离文档流（Motion `AnimatePresence mode="popLayout"` 或 `position: absolute`），让兄弟元素在它淡出的同时滑入补位。
+4. **苹果级触控与动量投射**：按下即反馈（`pointerdown` 而非 `click`）；拖拽用 `setPointerCapture` 并保留抓握偏移实现 1:1 跟手；松手用指数衰减投射落点 `projected = current + (v/1000)·d/(1-d)`（`d ≈ 0.998`）再把松手速度无缝交给 Spring；超界使用橡胶阻尼 `(overshoot·dim·0.55)/(dim + 0.55·|overshoot|)` 替代生硬撞墙。
 
 ---
 

@@ -1,6 +1,6 @@
 # ui-design-aesthetic（全局 UI 排版与审美插件）
 
-将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`，`layout-spec v2.0`）**、**整页版式配方库（`Page Recipes`，`PR-01`–`PR-04` 章节骨架 + 宏观栅格 + Token 配方）**、**10 条交互动效规范（`M01`–`M10`，7 大开源 UI/动效库 63 套实测模版）**、**22 条审美与动效黑名单（`A01`–`A22`）**、**`v2.3.0` 结构化 BM25 设计简报引擎**、**三态界面模式（`Operate / Read / Persuade`）**、**APCA-W3 & HCT 色彩算法** 与 **运行时 DOM / 抖动探针** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
+将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`，`layout-spec v2.0`）**、**整页版式配方库（`Page Recipes`，`PR-01`–`PR-04`）**、**10 条交互动效规范（`M01`–`M10`，`motion-spec v1.4`，7 大开源库 63 套实测模版 + 120Hz/8ms 性能红线与编排物理）**、**像素工艺与文案真实性治理（`craft-and-copy.md`）**、**25 条审美/动效/工艺黑名单（`A01`–`A25`）**、**`v2.4.0` 结构化 BM25 设计简报引擎**、**三态界面模式（`Operate / Read / Persuade`）**、**APCA-W3 & HCT 色彩算法** 与 **运行时 DOM / 抖动探针** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
 
 ## 目录结构
 
@@ -16,7 +16,7 @@ ui-design-aesthetic/
     │       ├── sync-to-github.py            # 通过 GitHub 插件一键原子同步（含截图）
     │       └── validate-showcase.py         # 展厅静态质检（拦截 A20–A22 与脏数据）
     └── ui-design-aesthetic/
-        ├── SKILL.md                             # Brief → Build → Distill/Break → Polish 执行流 (v2.0)
+        ├── SKILL.md                             # Brief → Build → Distill/Break → Polish 执行流 (v2.4)
         ├── data/
         │   └── knowledge-base.json              # 结构化索引：3 模式 + 6 体系 + 4 整页配方 + 63 动效 + 8 决策规则
         ├── scripts/
@@ -26,10 +26,11 @@ ui-design-aesthetic/
         ├── references/
         │   ├── layout-spec.md                   # 24 条排版规范 + 6 大体系特征/共性/项目路由 (v2.0)
         │   ├── page-recipes.md                  # 整页版式配方库（章节骨架/宏观栅格/Token 配方/避坑清单）
-        │   ├── motion-spec.md                   # 10 条交互动效、Spring 阶梯与 AI 状态机（M01-M10）
-        │   ├── refinement-playbooks.md          # 三态模式 + Brief / Distill / Break / Polish 精修剧本
-        │   ├── showcase-effects.md              # 官网营销特效隔离库与 6 大开源库选型表
-        │   ├── anti-patterns.md                 # 22 条审美与动效黑名单（A01-A22）
+        │   ├── motion-spec.md                   # 10 条交互动效、120Hz/8ms 性能红线与编排物理（M01-M10, v1.4）
+        │   ├── craft-and-copy.md                # 像素工艺、3 秒文案纪律、三层排错优先级与后台硬默认 (v2.4)
+        │   ├── refinement-playbooks.md          # 三态模式 + Brief / Distill / Break / Polish 精修剧本 (v2.1)
+        │   ├── showcase-effects.md              # 官网营销特效隔离库与开源库选型表
+        │   ├── anti-patterns.md                 # 25 条审美、动效与工艺黑名单（A01-A25）
         │   └── taste-benchmarks.md              # 标杆品味锚点 + 专属补充区
         └── examples/
             ├── README.md                        # 参考图库说明

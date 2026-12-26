@@ -1,6 +1,6 @@
 {
-  "version": "2.3.0",
-  "description": "Structured design knowledge index for ui-design-aesthetic v2.3.0: 3 surface modes, 6 layout systems, 4 full-page UI recipes, 63 verified motion templates, 8 declarative decision rules, and 8 universal commonalities.",
+  "version": "2.4.0",
+  "description": "Structured design knowledge index for ui-design-aesthetic v2.4.0: 3 surface modes, 6 layout systems, 4 full-page UI recipes, 63 verified motion templates, 8 declarative decision rules, 8 universal commonalities, plus craft-and-copy & 120Hz/8ms motion perf discipline.",
   "modes": [
     {
       "id": "operate",

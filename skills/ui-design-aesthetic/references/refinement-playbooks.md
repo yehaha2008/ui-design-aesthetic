@@ -1,6 +1,6 @@
-# 艺术总监级精修剧本与三态模式（v2.0）
+# 艺术总监级精修剧本与三态模式（v2.1）
 
-> 借鉴自 `pbakaus/impeccable`、`jakubkrehel/skills`、`julianoczkowski/designer-skills` 与 `nextlevelbuilder/ui-ux-pro-max-skill`，将“做高级一点”转化为可执行的 **3 态界面模式 + 3 条铁律 + 4 套精修动作**。
+> 借鉴自 `pbakaus/impeccable`、`jakubkrehel/skills`、`julianoczkowski/designer-skills`、`nextlevelbuilder/ui-ux-pro-max-skill`、`taste-skill`、`hallmark`、`design-anti-slop`、`no-slop-ui`、`no-slop-design` 与 `emilkowalski/skills`，将“做高级一点”转化为可执行的 **3+1 态界面模式 + 3 条铁律 + 4 套精修动作**。
 
 ---
 
@@ -29,10 +29,12 @@
   ```bash
   python3 ~/.gemini/config/plugins/ui-design-aesthetic/skills/ui-design-aesthetic/scripts/recommend-design.py "<项目需求>"
   ```
-- 输出并锁定：界面模式、主/辅版式体系、物理性格、仅 `3–6` 套模式安全动效、冲突警示与专属 Token 骨架（`--format tokens`）。
+- 输出并锁定：界面模式、表现力×交互深度（`R1–R4 × I1–I4`）、主/辅版式体系、物理性格、仅 `3–6` 套模式安全动效、冲突警示与专属 Token 骨架（`--format tokens`）。**若检索返回 0 命中，必须如实声明回退默认基线，绝不伪造匹配。**
+- **风险定级（Stake Calibration）**：对外发布页走全套简报；内部后台工具直奔核心数据与 `Operate` 硬默认；一次性原型走极速路径。
+- **首屏先行门（Hero-First Gate）**：营销/展示页先搭建并验收首屏（`1280×800` 内可见 ≤7 词标题 + ≤12 词副标题 + 主 CTA）与视觉世界，再向下铺展其余章节。
 
-### 2. `Distill`（做减法 · 8 项认知负荷检查）
-对照删除所有“没赚到存在感”的元素，目标 **`≤ 1` 项失败**：
+### 2. `Distill`（做减法 · 三层优先 + 8 项认知负荷检查）
+先按 **`Layer 3 概念/文案 → Layer 2 结构 → Layer 1 视觉`** 顺序排错，再对照删除所有“没赚到存在感”的元素，目标 **`≤ 1` 项失败**（交付前执行 **Chanel 原则**：照镜子摘掉一件多余装饰）：
 - [ ] **单一焦点**：首屏能否一眼完成主任务，不被并发装饰分散？
 - [ ] **组块控制**：每组信息/字段是否 `≤ 4` 项？
 - [ ] **亲密性分组**：是否优先用留白而不是框套框边框（`A01`）？
@@ -42,16 +44,17 @@
 - [ ] **工作记忆**：是否需要用户死记上一页信息才能操作当前页？
 - [ ] **渐进披露**：低频设置与高级参数是否已收归折叠组/二级视图（`R17`）？
 
-### 3. `Break`（单组件极限压测）
-对关键新组件在最坏数据下逐项过一遍，不靠肉眼想象：
-- `320px` 极窄宽度 & `1920px` 宽屏
-- 超长不换行英文 / 复杂多行中文 / Emoji
-- 空态 / 加载态 / 报错态 / `0`、`1`、`100` 条数据
-- `200%` 系统字体放大与 `prefers-reduced-motion: reduce`
-- RTL 镜像方向（`leading/trailing`、`paddingInline/Block`）
+### 3. `Break`（单组件极限压测 · 最坏真实数据）
+对关键新组件在**真实可信的最坏数据**（绝非 `aaaa...` 乱码）下逐项过一遍，不靠肉眼想象：
+- `320px` 极窄宽度（含浏览器放大字号重排）& `1920px` 宽屏
+- 超长姓名/不换行邮箱与 URL（`min-width: 0` + `overflow-wrap: anywhere`）、单字短名、多行中文、Emoji（`Intl.Segmenter` 提取首字母）
+- 空态 / 加载态 / 报错态 / `0`、`1`（`Intl.PluralRules` 防 `"1 members"`）、`1,000+` 行数据（虚拟滚动或分页）
+- 常见高频崩溃速修：头像/徽章/右侧菜单加 `flex-shrink: 0`；多行换行行内头像改 `align-items: flex-start`；文件名/哈希用**中间截断**；**金额/数字/日期永不截断**并开启 `tabular-nums`
+- `200%` 系统字体放大、`prefers-reduced-motion` / `prefers-reduced-transparency` / `prefers-contrast: more` 与 RTL 镜像分级（`full / partial / caveats`）
 
 ### 4. `Polish`（终审打磨 · 眼见为实）
 铁律：**`Seen at a width, not predicted`**（源码里看到 `w-[480px]` 只是去 `320px` 截图看的理由，不是直接定罪的结论）。
 - **静态色彩与对比度**：运行 `color-audit.py`（APCA `Lc` + CIE `L*` Tone 差 + 厌恶色检查；**注意准确表述为 “APCA 感知对比度参考”，勿称 “WCAG 3 Compliant”**）。
 - **静态展厅质检**：运行 `validate-showcase.py`（拦 `<pre>`、重复 ID、`A20`/`A21`）。
-- **运行时浏览器探针**：在 `390 / 834 / 1440` 三个宽度下运行 `dom-probe.js` 检查横向溢出、文字裁切、热区不足、4/8 间距违例与 **Focus/状态切换引起的盒模型抖动**，按 **`Broken`（不可读/不可达/裁切/抖动）** 与 **`Awkward`（能用但别扭）** 分级修复。
+- **运行时浏览器探针与半屏滚动条带检查**：在 `390 / 834 / 1440` 三个宽度下运行 `dom-probe.js` 检查横向溢出、文字裁切、热区不足、4/8 间距违例与 **Focus/状态切换引起的盒模型抖动**；对长页额外做**半屏步进滚动条带检查**（捕捉章节衔接断裂、重复视觉节奏与粘性遮挡），按 **`Broken`** 与 **`Awkward`** 分级修复。
+- **中性态前后对比 & 镜子测试**：前后对比截图必须在**完全相同的中性初始状态**下拍摄（严禁在“改后图”里预先展开面板作弊）；最后做一次 **Mirror Test**（换个相邻题材是否会产出同一套版式？）。
