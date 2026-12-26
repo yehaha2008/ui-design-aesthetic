@@ -332,6 +332,18 @@ flowchart LR
 | **Windows 桌面 / 办公软件** | **Microsoft Fluent 2** | Atlassian Design | 参照 `320/480/640/1024/1366/1920` 6 档断点、5 种响应式变换与鼠标/触控双热区自适应 |
 | **官网 / 新品发布页 / 作品集展示** | **Apple HIG + IBM Carbon** | `showcase-effects.md` | 宏观留白启用 `space.1200`（96）–`space.2000`（160）与流体间距，整页最多 1 处 `A14` 隔离区视觉戏眼 |
 
+### 7.4 官网与创意工作室建筑化版式技法（`Persuade` 模式 · 来自 Mainline Studio）
+
+> **模式隔离提醒**：以下 5 项版式技法提取自 Aceternity Pro **Mainline Studio**（https://ui.aceternity.com/templates/design-development-studio-template ），**仅限 `Persuade` 官网、创意工作室与发布页使用**；**严禁流入 `Operate` 高频工作台或 `Read` 长文档正文**。
+
+| # | 版式技法 | 可执行工程实现 | 适用场景 |
+| :---: | :--- | :--- | :--- |
+| **1** | **建筑制图虚线骨架 + 边缘渐隐** | 主容器锁宽 `1152px`（`72rem`），两侧贯穿全页 `1px` 虚线导轨；横向虚线用 `linear-gradient(to right, var(--color) 50%, transparent 0)`（`5px × 1px`）配合两端 `90% → transparent` 的 `mask-image` 渐隐 | 设计工作室、开发者工具官网、技术架构发布页 |
+| **2** | **`5×5px` 正反 `±315deg` 斜纹舞台垫** | 双层 `repeating-linear-gradient(±315deg, var(--pattern-fg) 0 1px, transparent 0 50%)`（`background-size: 5px 5px`，浓度 `2%–5%`），也可在蓝色主推价格卡叠 `white/12` 同款暗纹托起纯白元素 | 官网 Bento 舞台底垫、组件演示画布（替代死灰底） |
+| **3** | **物理双环键帽表面（Double-Ring Keycap）** | 微渐变背景 + 内高光 `inset 0 0 10px rgba(255,255,255,0.2)` + `ring-1 ring-inset ring-white/20` + `ring-offset-2 ring-offset-primary`，纯 CSS 做出精密双层倒角 | 精品工具主 CTA、步骤序号徽章、应用图标底座 |
+| **4** | **同句双色字重引导（Split-Tone Copy）** | 将“标题 + 副文”两行合并为单句：首词深炭黑（`neutral-800`）+ 后半句中性灰（`neutral-400`），视觉组块直接减半（契合 `Distill` 原则） | 官网特性卡、Bento 图文说明、产品引导页 |
+| **5** | **贴轨零间距价格卡 + 底栏通铺按钮** | 双档/三档价格卡零间距并排贴合虚线导轨，CTA 固定在卡片最底部的通栏色带，彻底根治因列表长短不一导致的按钮高低错位 | SaaS / 独立产品 / 工作室透明一口价定价区 |
+
 ---
 
 ## 附录 A：扩展硬件平台（watchOS / tvOS / visionOS）布局约束速查

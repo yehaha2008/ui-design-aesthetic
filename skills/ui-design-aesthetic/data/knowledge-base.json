@@ -1,6 +1,6 @@
 {
-  "version": "2.0.0",
-  "description": "Structured design knowledge index for ui-design-aesthetic v2.0.0: 3 surface modes, 6 layout systems, 54 verified motion templates, 8 declarative decision rules, and 8 universal commonalities.",
+  "version": "2.1.0",
+  "description": "Structured design knowledge index for ui-design-aesthetic v2.1.0: 3 surface modes, 6 layout systems, 57 verified motion templates, 8 declarative decision rules, and 8 universal commonalities.",
   "modes": [
     {
       "id": "operate",
@@ -2090,6 +2090,99 @@
       "motion_type": "transitions-fx",
       "ui_surfaces": [
         "landing"
+      ]
+    },
+    {
+      "id": "55",
+      "name": "Theme-Tuner & Progress Dock（实时换肤与环形进度坞）",
+      "source": "Aceternity UI",
+      "category": "marketing",
+      "modes_allowed": [
+        "persuade"
+      ],
+      "physics": "snappy-compact",
+      "params": "backdrop-blur-2xl, SVG stroke-dashoffset ring, in-place font/brand popover",
+      "why": "底置三舱毛玻璃胶囊原地展开字体与品牌色试衣间，并实时映射阅读进度与当前章节。",
+      "anti_context": "高频 Operate 工作台与无章节长表格",
+      "keywords": [
+        "dock",
+        "theme",
+        "font",
+        "brand",
+        "换肤",
+        "进度",
+        "官网",
+        "studio",
+        "portfolio",
+        "landing"
+      ],
+      "motion_type": "layout-morph",
+      "ui_surfaces": [
+        "landing",
+        "portfolio",
+        "docs"
+      ]
+    },
+    {
+      "id": "56",
+      "name": "Center-Stage Loupe Filmstrip（胶片轨与中央放大视窗）",
+      "source": "Aceternity UI",
+      "category": "marketing",
+      "modes_allowed": [
+        "persuade"
+      ],
+      "physics": "expressive-isolated",
+      "params": "marquee 192×112 saturate-85 + center loupe translateY + blur(18→0px)",
+      "why": "底层缩略胶片轨传达案例丰富度，中央浮起大视窗同步放大细节，兼顾广度与清晰度。",
+      "anti_context": "需要同时精读对比多张图表的后台面板",
+      "keywords": [
+        "filmstrip",
+        "loupe",
+        "marquee",
+        "gallery",
+        "作品集",
+        "案例墙",
+        "放大",
+        "studio",
+        "portfolio",
+        "landing"
+      ],
+      "motion_type": "scroll",
+      "ui_surfaces": [
+        "portfolio",
+        "landing"
+      ]
+    },
+    {
+      "id": "57",
+      "name": "Interactive Micro-Sandbox Bento（微缩可玩双标签沙盒卡）",
+      "source": "Aceternity UI",
+      "category": "product",
+      "modes_allowed": [
+        "persuade",
+        "operate"
+      ],
+      "physics": "calm-zero-overshoot",
+      "params": "Browser↔Figma dual-tab + inert decorative chrome + live mock preview",
+      "why": "用可动手试玩的微缩产品状态机替代静态截图，直接建立高客单价专业信任感（装饰内部须加 inert）。",
+      "anti_context": "未对微缩内部假按钮加 inert 导致键盘焦点与热区污染",
+      "keywords": [
+        "bento",
+        "sandbox",
+        "figma",
+        "browser",
+        "微缩",
+        "沙盒",
+        "交互预览",
+        "studio",
+        "saas",
+        "landing"
+      ],
+      "motion_type": "layout-morph",
+      "ui_surfaces": [
+        "landing",
+        "saas",
+        "portfolio"
       ]
     }
   ],
