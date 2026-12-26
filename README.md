@@ -1,6 +1,6 @@
 # ui-design-aesthetic（全局 UI 排版与审美插件）
 
-将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`，`layout-spec v2.0`）**、**整页版式配方库（`Page Recipes`，章节骨架 + 宏观栅格 + Token 配方）**、**10 条交互动效规范（`M01`–`M10`，7 大开源 UI/动效库 57 套实测模版）**、**22 条审美与动效黑名单（`A01`–`A22`）**、**`v2.2.0` 结构化 BM25 设计简报引擎**、**三态界面模式（`Operate / Read / Persuade`）**、**APCA-W3 & HCT 色彩算法** 与 **运行时 DOM / 抖动探针** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
+将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`，`layout-spec v2.0`）**、**整页版式配方库（`Page Recipes`，`PR-01`–`PR-04` 章节骨架 + 宏观栅格 + Token 配方）**、**10 条交互动效规范（`M01`–`M10`，7 大开源 UI/动效库 63 套实测模版）**、**22 条审美与动效黑名单（`A01`–`A22`）**、**`v2.3.0` 结构化 BM25 设计简报引擎**、**三态界面模式（`Operate / Read / Persuade`）**、**APCA-W3 & HCT 色彩算法** 与 **运行时 DOM / 抖动探针** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
 
 ## 目录结构
 
@@ -18,7 +18,7 @@ ui-design-aesthetic/
     └── ui-design-aesthetic/
         ├── SKILL.md                             # Brief → Build → Distill/Break → Polish 执行流 (v2.0)
         ├── data/
-        │   └── knowledge-base.json              # 结构化索引：3 模式 + 6 体系 + 整页配方 + 57 动效 + 8 决策规则
+        │   └── knowledge-base.json              # 结构化索引：3 模式 + 6 体系 + 4 整页配方 + 63 动效 + 8 决策规则
         ├── scripts/
         │   ├── recommend-design.py              # 本地 BM25 设计简报与 DTCG/CSS Token 生成器
         │   ├── color-audit.py                   # APCA-W3 感知对比度 + CIE L* Tone + 厌恶色修正 + 双主题派生

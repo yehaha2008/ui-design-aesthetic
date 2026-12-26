@@ -40,7 +40,16 @@ https://github.com/yehaha2008/ui-design-aesthetic
 - **第 4 层 · 组件语法与动效预算**：高频控件如何保持安静，整页最多 1–2 处核心交互戏眼是什么。
 - **第 5 层 · 反向挑刺与避坑清单**：至少挑出 2–3 个真实缺点（例如：缺少 `prefers-reduced-motion` 降级、触控热区 < 32/44px、微缩演示内部未加 `inert`、全宽模糊遮挡阅读、框套框或过度居中），确保只学精华、不抄缺陷。
 
-### 4. 标准 JSON 交付块（用于直接合入 knowledge-base.json）
+### 4. 修改展厅时的 6 条硬性交付自检门（永久生效）
+凡涉及直接向 `交互动效选型台.html` 新增或修改卡片，必须逐条通过以下 6 项硬性门禁后方可交付：
+1. **先读真实上下文再动刀**：修改展厅前必须先核对现有全局函数与类名（如 `isReduced()`、`autoPlayEnabled`、`onDemoClick` / `silentTrigger`、`AutoShowcaseDirector`、`body.sim-reduced`），绝不凭记忆臆造新类名。
+2. **键盘零延迟铁律（`M01` / `A19`）**：凡支持方向键 `←/→/↑/↓`（及 `Home`/`End`）导航的列表/Tab，鼠标态保留平滑过渡、键盘态强制 `transition = 'none'` 实现 `0ms` 瞬切。
+3. **无障碍真降级铁律（`M08` / `A17`）**：每张新卡的 CSS 动画、光扫文字、JS `rAF`/`setTimeout` 循环必须同时兼容 `@media (prefers-reduced-motion: reduce)` 与顶部「降级」开关（`body.sim-reduced` + 全局 `isReduced()`）；非交互微缩装饰区必须加 `inert`。
+4. **自动演示统一调度 + 零合成事件铁律**：每张新卡都必须接入 `AutoShowcaseDirector`（受视口可见性、悬停即时退让与「自动演示」总开关统一控制），且严禁在自动演示里调用 `.click()` / `.focus()` / `dispatchEvent()`，必须使用 `onDemoClick` + `silentTrigger` 或纯状态函数。
+5. **色彩感知对比度铁律（APCA）**：严禁直接写低对比亮红/亮黄底配纯白字（如 `#ef4444` + `#fff`），文字与徽章对比度必须达到 APCA `|Lc| ≥ 75`（暗色模式大表面禁用 `bg-[var(--foreground)]`）。
+6. **交付前必须输出 5 项自检回执**：改完后逐条核对并汇报：① JS 语法无报错、② 无障碍降级实测生效、③ 键盘导航 `0ms`、④ 自动演示零 `.click()`/`dispatchEvent`、⑤ 同步输出可导入 `knowledge-base.json` 的标准 JSON 块。
+
+### 5. 标准 JSON 交付块（用于直接合入 knowledge-base.json）
 在回复最末尾必须附带一个合法 JSON 代码块，结构严格遵循下方模板（若无全新可复用动效，将 `motion_templates` 设为 `[]`）。
 ```
 

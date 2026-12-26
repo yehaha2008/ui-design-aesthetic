@@ -1,6 +1,6 @@
 {
-  "version": "2.2.0",
-  "description": "Structured design knowledge index for ui-design-aesthetic v2.2.0: 3 surface modes, 6 layout systems, 3 full-page UI recipes, 57 verified motion templates, 8 declarative decision rules, and 8 universal commonalities.",
+  "version": "2.3.0",
+  "description": "Structured design knowledge index for ui-design-aesthetic v2.3.0: 3 surface modes, 6 layout systems, 4 full-page UI recipes, 63 verified motion templates, 8 declarative decision rules, and 8 universal commonalities.",
   "modes": [
     {
       "id": "operate",
@@ -2184,6 +2184,174 @@
         "saas",
         "portfolio"
       ]
+    },
+    {
+      "id": "58",
+      "name": "Hold Button（长按液面确认按钮）",
+      "source": "React Bits 2.0",
+      "category": "product",
+      "modes_allowed": [
+        "operate"
+      ],
+      "physics": "precision-zero-bounce",
+      "params": "holdTime: 2000ms; releaseTime: 200ms; pressScale: 0.97; waveAmplitude: 6px; resetAfter: 1200ms; onTap 拦截 <250ms 误触",
+      "why": "用可感知的 2000ms 连续液面蓄力替代传统二次确认弹窗，在不打断工作台心流的前提下拦截高危删除/清空误触。",
+      "anti_context": "高频日常确认按钮（50×/day 场景，如保存草稿、翻页、普通提交）严禁使用长按阻尼",
+      "keywords": [
+        "hold-button",
+        "long-press",
+        "destructive-confirm",
+        "liquid-fill",
+        "长按确认",
+        "防误触",
+        "删除"
+      ],
+      "motion_type": "micro",
+      "ui_surfaces": [
+        "saas",
+        "dashboard",
+        "mobile"
+      ]
+    },
+    {
+      "id": "59",
+      "name": "Bell Toggle（16% 悬点阻尼铃铛开关）",
+      "source": "React Bits 2.0",
+      "category": "product",
+      "modes_allowed": [
+        "operate",
+        "read"
+      ],
+      "physics": "snappy-compact",
+      "params": "ringPivot: 50% 16%; ringAmplitude: 17deg; ringPasses: 5; ringDuration: 820ms; badgeBg: #b91c1c (APCA |Lc|>=75)",
+      "why": "以铃顶 16% 为真实物理轴点进行 5 次衰减摆动，同时预留最长文案宽度防止邻近元素抖动，外部数据回填不误触发动画。",
+      "anti_context": "批量表格行内静默开关、无声后台配置项",
+      "keywords": [
+        "bell-toggle",
+        "notification-switch",
+        "damped-swing",
+        "铃铛开关",
+        "阻尼摆动",
+        "通知"
+      ],
+      "motion_type": "micro",
+      "ui_surfaces": [
+        "saas",
+        "dashboard",
+        "mobile",
+        "docs"
+      ]
+    },
+    {
+      "id": "60",
+      "name": "Animated List（边缘渐隐与键盘滑轨列表）",
+      "source": "React Bits 2.0",
+      "category": "product",
+      "modes_allowed": [
+        "operate",
+        "read"
+      ],
+      "physics": "calm-zero-overshoot",
+      "params": "fadeSize: 56px; 鼠标悬停滑轨 transform 200ms var(--motion-ease); 键盘 ↑/↓/Home/End 0ms 瞬切",
+      "why": "通过上下边缘渐隐暗示可滚动区域，并结合平滑悬停滑轨与 0ms 键盘瞬切兼顾视觉引导与高频检索效率。",
+      "anti_context": "超过 500 行的超长数据表（应使用虚拟滚动表格而非逐项 stagger 列表）",
+      "keywords": [
+        "animated-list",
+        "scroll-fade",
+        "keyboard-rail",
+        "边缘渐隐",
+        "键盘导航列表",
+        "列表"
+      ],
+      "motion_type": "layout-morph",
+      "ui_surfaces": [
+        "saas",
+        "dashboard",
+        "ai",
+        "docs"
+      ]
+    },
+    {
+      "id": "61",
+      "name": "Text Type（拟人变速误敲打字机）",
+      "source": "React Bits 2.0",
+      "category": "ai",
+      "modes_allowed": [
+        "persuade",
+        "read"
+      ],
+      "physics": "calm-zero-overshoot",
+      "params": "variableSpeed: 60–120ms; deletingSpeed: 30–50ms; pause: 1500ms; deleteMode: backspace | select; 降级静帧",
+      "why": "用非匀速击键节律与可选误敲修正/整句选中清空打破机械等速打字感，适合 Hero 标语轮播或 AI 对话引导。",
+      "anti_context": "高频工具栏标签、长段正文阅读、表单报错提示（拖慢扫读效率）",
+      "keywords": [
+        "text-type",
+        "typewriter",
+        "variable-speed",
+        "打字机",
+        "拟人变速",
+        "ai"
+      ],
+      "motion_type": "kinetic-text",
+      "ui_surfaces": [
+        "landing",
+        "ai",
+        "portfolio"
+      ]
+    },
+    {
+      "id": "62",
+      "name": "Shiny Text（120° 金属扫光状态词）",
+      "source": "React Bits 2.0",
+      "category": "ai",
+      "modes_allowed": [
+        "operate",
+        "read",
+        "persuade"
+      ],
+      "physics": "calm-zero-overshoot",
+      "params": "angle: 120deg; shineWidth: 40%; speed: 2s; trigger: loop | hover; 降级态回退纯色 var(--foreground)",
+      "why": "以极克制的 120° 柔和斜向扫光传达 AI 推理中或状态徽标活跃度，零位移、零面积膨胀。",
+      "anti_context": "大段正文、同时超过 2 处并行扫光的密集仪表盘",
+      "keywords": [
+        "shiny-text",
+        "shimmer",
+        "ai-thinking",
+        "金属扫光",
+        "状态词",
+        "ai"
+      ],
+      "motion_type": "loading",
+      "ui_surfaces": [
+        "ai",
+        "saas",
+        "landing"
+      ]
+    },
+    {
+      "id": "63",
+      "name": "Target Cursor（圆角吸附四角瞄准框）",
+      "source": "React Bits 2.0",
+      "category": "marketing",
+      "modes_allowed": [
+        "persuade"
+      ],
+      "physics": "expressive-isolated",
+      "params": "size: 36px; cornerSize: 12px; thickness: 3px; padding: 6px; hoverDuration: 0.2s; 严格舞台内隔离",
+      "why": "在营销 Hero 或作品集展示区内以四角瞄准框自动吸附目标按钮尺寸与圆角，强化交互精准感与视觉记忆点。",
+      "anti_context": "严禁用于任何 B 端后台、文档编辑、表单输入页，且严禁隐藏或劫持全局系统光标",
+      "keywords": [
+        "target-cursor",
+        "reticle",
+        "magnetic-frame",
+        "瞄准框",
+        "营销特效"
+      ],
+      "motion_type": "hover-cursor",
+      "ui_surfaces": [
+        "landing",
+        "portfolio"
+      ]
     }
   ],
   "decision_rules": [
@@ -2454,6 +2622,31 @@
       "keywords": [
         "文档", "知识库", "阅读", "写作", "博客", "文章", "笔记", "docs", "documentation",
         "wiki", "article", "blog", "guide", "手册", "规范", "帮助中心", "editor", "markdown"
+      ]
+    },
+    {
+      "id": "PR-04",
+      "name": "React Bits 2.0 开源交互组件库（Component Showcase）",
+      "mode": "persuade",
+      "source": "React Bits 2.0 (https://reactbits.dev/)",
+      "section_cadence": "顶栏（版本徽标 + 导航 + GitHub Star）→ Hero（强对比大标题 + 双 CTA + 动态背景舞台）→ 分类组件展厅 → 交互 Props 调试台与 4 形态源码切页 → 页脚",
+      "macro_grid": "左侧分类目录 + 右侧居中预览舞台的双栏工作台结构；组件预览区独立卡片容器锁宽，移动端折叠侧栏为抽屉导航",
+      "token_recipe": {
+        "surface": "深色高对比画布衬托局部动效预览舞台，组件演示槽与代码面板通过极细边框与轻度明度台阶分层，避免框套框",
+        "color": "高占比深中性底色 + 品牌亮色仅聚焦在核心 CTA 与激活态徽标，语义警示徽章满足 APCA |Lc| ≥ 75（#b91c1c 配 #fff）",
+        "typography": "无衬线高对比标题配合等宽字体呈现 Props 参数、CLI 命令与数值计数（tabular-nums）"
+      },
+      "motion_budget": "将高频可用的 Micro/Components 控件与强视觉营销特效（Target Cursor）严格分层隔离，主阅读流保持克制",
+      "recommended_motion_ids": ["58", "59", "60", "61", "62", "63"],
+      "anti_context": "严禁将 Backgrounds 炫技着色器或 Target Cursor 瞄准光标照搬进高频 B 端 ERP/财务工作台或专注长文阅读页",
+      "pitfalls_to_fix": [
+        "动态文字与扫光默认持续循环，必须补齐 prefers-reduced-motion 与降级开关纯色/静帧回退",
+        "Animated List 键盘方向键切换强制 0ms 瞬切",
+        "通知红点徽章禁用 #ef4444 配白字，改用 #b91c1c 满足 APCA |Lc| ≥ 75"
+      ],
+      "keywords": [
+        "react-bits", "组件库", "展厅", "micro-interactions", "hold-button", "bell-toggle",
+        "animated-list", "text-type", "shiny-text", "target-cursor", "shadcn"
       ]
     }
   ],

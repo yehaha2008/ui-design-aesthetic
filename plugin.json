@@ -1,9 +1,9 @@
 {
   "name": "ui-design-aesthetic",
   "displayName": "UI Design & Layout Aesthetic",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "repository": "https://github.com/yehaha2008/ui-design-aesthetic",
-  "description": "Global multi-platform UI layout, motion & design-intelligence engine (v2.2): layout-spec v2.0 (R01-R24, 6-system traits & routing + Mainline Studio architectural editorial traits), Page Recipes library (PR-01..PR-03 full-page cadence & token recipes), motion-spec v1.3 (M01-M10, 57 verified templates), A01-A22 anti-patterns, 3 surface modes (Operate/Read/Persuade), BM25 Design Brief engine, APCA-W3 & HCT color-audit engine, runtime DOM/focus-shift probe, automated showcase QA, and ui-design-reviewer subagent.",
+  "description": "Global multi-platform UI layout, motion & design-intelligence engine (v2.3): layout-spec v2.0 (R01-R24, 6-system traits & routing + Mainline Studio architectural editorial traits), Page Recipes library (PR-01..PR-04 full-page cadence & token recipes), motion-spec v1.3 (M01-M10, 63 verified templates incl. React Bits 2.0), A01-A22 anti-patterns, 3 surface modes (Operate/Read/Persuade), BM25 Design Brief engine, APCA-W3 & HCT color-audit engine, runtime DOM/focus-shift probe, automated showcase QA, and ui-design-reviewer subagent.",
   "suggestedPrompts": [
     "运行 recommend-design.py 为当前项目生成设计简报与模式安全动效方案",
     "用 color-audit.py 从品牌主色派生暗/亮双主题 APCA 感知对比色板",
