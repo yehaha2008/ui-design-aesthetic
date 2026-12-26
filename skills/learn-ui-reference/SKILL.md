@@ -67,6 +67,8 @@ description: >-
 - **持久化 DOM（禁 `A20`）**：凡需播放 `transition` 的交互组件（卡片栈、进度/投票条、里程表数字等），必须初始化挂载一次 DOM，点击/更新时只改 `style` / `textContent` 或使用 FLIP，严禁在回调里 `innerHTML = ''` 重建节点（确需重建做 FLIP/重置时标注 `/* allow-wipe */`）；
 - **语义表面与忠实还原（禁 `A21`）**：大面积组件与翻牌格严禁使用 `bg-[var(--foreground)]` 造成暗色刺眼白块；忠实还原核心交互机制（如真双半片翻页），演示词条严格去尾空格；
 - **舞台余量（禁 `A22`）**：层叠、3D 翻转、放大、阴影舞台按最大位移预留 `min-height` 与内边距，保证静默态即层次清晰不被裁切；
+- **新增成果置顶高亮**：每次新学习并增补交互/设计卡片时，必须为本批新卡片标记 `data-new="true"` 与 `NEW` 徽章，默认按「最新优先」置顶展示在展厅首屏，并更新顶部「本次新增」条与「仅看新增」一键筛选；
+- **同步桌面端独立入口**：每次更新展厅后，同步复制到 `~/.gemini/config/plugins/ui-design-aesthetic/showcase/motion_templates_showcase.html`（确保桌面端快捷入口 `~/Desktop/交互动效选型台.html` 永远指向最新版，并在独立浏览器打开时自动启用明暗主题回退）；
 - **自动化质检 + 真渲染验真（必跑）**：写完展厅后先运行校验脚本通过全部静态断言，再在浏览器工具可用时打开页面检查暗/亮主题视觉与实际点击动效，确认无异常后再交付：
   ```bash
   python3 ~/.gemini/config/plugins/ui-design-aesthetic/skills/learn-ui-reference/scripts/validate-showcase.py <path/to/showcase.html>
