@@ -1,6 +1,6 @@
 # ui-design-aesthetic（全局 UI 排版与审美插件）
 
-将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`，`layout-spec v2.0`）**、**整页版式配方库（`Page Recipes`，`PR-01`–`PR-04`）**、**10 条交互动效规范（`M01`–`M10`，`motion-spec v1.4`，7 大开源库 63 套实测模版 + 120Hz/8ms 性能红线与编排物理）**、**像素工艺与文案真实性治理（`craft-and-copy.md`）**、**25 条审美/动效/工艺黑名单（`A01`–`A25`）**、**`v2.4.0` 结构化 BM25 设计简报引擎**、**三态界面模式（`Operate / Read / Persuade`）**、**APCA-W3 & HCT 色彩算法** 与 **运行时 DOM / 抖动探针** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
+将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`，`layout-spec v2.0`）**、**整页版式配方库（`Page Recipes`，`PR-01`–`PR-05`，含 Nuvio Activity 独立原型）**、**10 条交互动效规范（`M01`–`M10`，`motion-spec v1.4`，72 套交互展厅模版 + 120Hz/8ms 性能红线与编排物理）**、**像素工艺与文案真实性治理（`craft-and-copy.md`）**、**26 条审美/动效/工艺黑名单（`A01`–`A26`）**、**`v2.5.0` 结构化 BM25 设计简报引擎**、**三态界面模式（`Operate / Read / Persuade`）**、**APCA-W3 & HCT 色彩算法** 与 **运行时 DOM / 抖动探针** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
 
 ## 目录结构
 

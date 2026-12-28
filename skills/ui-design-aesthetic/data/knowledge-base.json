@@ -1,6 +1,6 @@
 {
-  "version": "2.4.0",
-  "description": "Structured design knowledge index for ui-design-aesthetic v2.4.0: 3 surface modes, 6 layout systems, 4 full-page UI recipes, 63 verified motion templates, 8 declarative decision rules, 8 universal commonalities, plus craft-and-copy & 120Hz/8ms motion perf discipline.",
+  "version": "2.5.0",
+  "description": "Structured design knowledge index for ui-design-aesthetic v2.5.0: 3 surface modes, 6 layout systems, 5 full-page UI recipes (PR-01..PR-05), 65 indexed motion templates (72 showcase cards), 8 declarative decision rules, 8 universal commonalities, plus craft-and-copy & 120Hz/8ms motion perf discipline.",
   "modes": [
     {
       "id": "operate",
@@ -2352,6 +2352,63 @@
         "landing",
         "portfolio"
       ]
+    },
+    {
+      "id": "64",
+      "name": "Audit Row Quick-Inspect Popover（审计行快查浮层）",
+      "source": "Nuvio Activity (inferred)",
+      "category": "product",
+      "modes_allowed": [
+        "operate"
+      ],
+      "physics": "recommended-inferred-not-measured",
+      "params": "hover_delay: 150ms; enter: 180ms cubic-bezier(0.22, 1, 0.36, 1); exit: 120ms ease-out; properties: opacity, transform; mobile_fallback: click-bottom-sheet; verified_live: false",
+      "why": "Keep high-frequency feed rows scannable while surfacing structured KV metadata and raw AI prompt on demand",
+      "anti_context": "多行横向比对数据表或纯触屏无点击兜底场景（touch-hover-only）",
+      "keywords": [
+        "popover",
+        "inspect",
+        "audit-row",
+        "prompt-preview",
+        "keyboard-enter",
+        "nuvio",
+        "审计行",
+        "快查浮层"
+      ],
+      "motion_type": "hover-cursor",
+      "ui_surfaces": [
+        "dashboard",
+        "saas",
+        "ai"
+      ]
+    },
+    {
+      "id": "65",
+      "name": "Spotlit Today Spark-Bar Reveal（单焦点今日高光柱图）",
+      "source": "Nuvio Activity (inferred)",
+      "category": "product",
+      "modes_allowed": [
+        "operate",
+        "read"
+      ],
+      "physics": "recommended-inferred-not-measured",
+      "params": "enter: 420ms cubic-bezier(0.22, 1, 0.36, 1); stagger: 30ms; properties: transform (scaleY), opacity; transform-origin: bottom; verified_live: false",
+      "why": "Emphasize today's activity column against muted historical baseline without noisy axis chrome",
+      "anti_context": "多序列精密统计分析图表（precision-multi-series-analytics）",
+      "keywords": [
+        "spark-bar",
+        "kpi",
+        "weekly-chart",
+        "today-highlight",
+        "nuvio",
+        "周柱图",
+        "今日高光"
+      ],
+      "motion_type": "transitions-fx",
+      "ui_surfaces": [
+        "dashboard",
+        "saas"
+      ]
     }
   ],
   "decision_rules": [
@@ -2564,7 +2621,12 @@
         "typography": "Display Geist 36px/600/-0.9px，正文 Inter 16px，Bento 采同句双色字重引导"
       },
       "motion_budget": "主阅读流绝对克制，巧思收拢进卡片微缩沙盒；整页最多 1 处 A14 戏眼（#55 或 #56 二选一）",
-      "recommended_motion_ids": ["55", "56", "57", "24"],
+      "recommended_motion_ids": [
+        "55",
+        "56",
+        "57",
+        "24"
+      ],
       "anti_context": "高频 Operate B 端工作台、Read 长文文档与复杂表单",
       "pitfalls_to_fix": [
         "必须补齐 prefers-reduced-motion 静帧回退",
@@ -2572,8 +2634,23 @@
         "底边渐进模糊收敛在悬浮坞局部，禁止全宽遮挡正文"
       ],
       "keywords": [
-        "官网", "工作室", "studio", "agency", "landing", "营销", "落地页", "作品集",
-        "portfolio", "定价", "pricing", "品牌", "bento", "换肤", "案例", "saas 官网", "发布页"
+        "官网",
+        "工作室",
+        "studio",
+        "agency",
+        "landing",
+        "营销",
+        "落地页",
+        "作品集",
+        "portfolio",
+        "定价",
+        "pricing",
+        "品牌",
+        "bento",
+        "换肤",
+        "案例",
+        "saas 官网",
+        "发布页"
       ]
     },
     {
@@ -2589,15 +2666,37 @@
         "typography": "16/14/12px 清晰三档，计数/耗时/编号强制 tabular-nums"
       },
       "motion_budget": "禁用全部 A14 特效；cubic-bezier(0.22,1,0.36,1) 120–320ms，退出快于进入，键盘 0ms 瞬切，单屏最多 1 个呼吸焦点",
-      "recommended_motion_ids": ["38", "42", "46", "47", "48"],
+      "recommended_motion_ids": [
+        "38",
+        "42",
+        "46",
+        "47",
+        "48"
+      ],
       "anti_context": "强情绪叙事型新品发布会官网、全屏营销活动页",
       "pitfalls_to_fix": [
         "<600px 触控断点交互按钮须 ≥ 44×44px",
         "自动状态演示严禁派发合成 .click() 干扰宿主弹窗"
       ],
       "keywords": [
-        "工作台", "后台", "中后台", "dashboard", "workbench", "admin", "saas", "ai",
-        "agent", "审批", "协作", "工单", "控制台", "工具", "管理", "数据分析", "erp", "crm"
+        "工作台",
+        "后台",
+        "中后台",
+        "dashboard",
+        "workbench",
+        "admin",
+        "saas",
+        "ai",
+        "agent",
+        "审批",
+        "协作",
+        "工单",
+        "控制台",
+        "工具",
+        "管理",
+        "数据分析",
+        "erp",
+        "crm"
       ]
     },
     {
@@ -2613,15 +2712,36 @@
         "typography": "正文 15–16px、中文行高 1.6×（西文 1.5×），标题上大下小亲密性留白"
       },
       "motion_budget": "静态优先，正文区严禁持续闪烁或背景漂移；仅保留复制确认、轻进度与 0ms 键盘 Tabs",
-      "recommended_motion_ids": ["10", "27", "38", "41"],
+      "recommended_motion_ids": [
+        "10",
+        "27",
+        "38",
+        "41"
+      ],
       "anti_context": "高频多表联动 ERP 监控大屏、强炫技营销首屏",
       "pitfalls_to_fix": [
         "严禁固定高度裁剪动态字号，确保 200% 缩放可用",
         "320px 窄屏下代码块与表格须独立横向滚动不撑破页面"
       ],
       "keywords": [
-        "文档", "知识库", "阅读", "写作", "博客", "文章", "笔记", "docs", "documentation",
-        "wiki", "article", "blog", "guide", "手册", "规范", "帮助中心", "editor", "markdown"
+        "文档",
+        "知识库",
+        "阅读",
+        "写作",
+        "博客",
+        "文章",
+        "笔记",
+        "docs",
+        "documentation",
+        "wiki",
+        "article",
+        "blog",
+        "guide",
+        "手册",
+        "规范",
+        "帮助中心",
+        "editor",
+        "markdown"
       ]
     },
     {
@@ -2637,7 +2757,14 @@
         "typography": "无衬线高对比标题配合等宽字体呈现 Props 参数、CLI 命令与数值计数（tabular-nums）"
       },
       "motion_budget": "将高频可用的 Micro/Components 控件与强视觉营销特效（Target Cursor）严格分层隔离，主阅读流保持克制",
-      "recommended_motion_ids": ["58", "59", "60", "61", "62", "63"],
+      "recommended_motion_ids": [
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63"
+      ],
       "anti_context": "严禁将 Backgrounds 炫技着色器或 Target Cursor 瞄准光标照搬进高频 B 端 ERP/财务工作台或专注长文阅读页",
       "pitfalls_to_fix": [
         "动态文字与扫光默认持续循环，必须补齐 prefers-reduced-motion 与降级开关纯色/静帧回退",
@@ -2645,8 +2772,73 @@
         "通知红点徽章禁用 #ef4444 配白字，改用 #b91c1c 满足 APCA |Lc| ≥ 75"
       ],
       "keywords": [
-        "react-bits", "组件库", "展厅", "micro-interactions", "hold-button", "bell-toggle",
-        "animated-list", "text-type", "shiny-text", "target-cursor", "shadcn"
+        "react-bits",
+        "组件库",
+        "展厅",
+        "micro-interactions",
+        "hold-button",
+        "bell-toggle",
+        "animated-list",
+        "text-type",
+        "shiny-text",
+        "target-cursor",
+        "shadcn"
+      ]
+    },
+    {
+      "id": "PR-05",
+      "name": "暖灰单色协作审计台（Nuvio Activity）",
+      "mode": "operate",
+      "source": "Nuvio Activity screenshot (2026-12-27)",
+      "verified_live": false,
+      "section_cadence": "全高暖灰左栏（品牌 + New Session + 主导航 + 绿色文件夹树 + 底部账号卡）→ 主区顶栏（胶囊面包屑 + ⌘+K 搜索 + 通知 + 主题）→ 双栏主区（自然语言按日活动流 + 右侧单焦点周柱/双 KPI 竖线卡/Needs attention 一键修复故障卡）",
+      "macro_grid": "桌面 ~1440px 下左栏 ~216–228px、右辅栏 ~296–320px，中间时间流自适应；834px 收侧栏为抽屉且 Needs attention 置顶；390px 隐藏键帽，检查浮层转 Bottom Sheet",
+      "token_recipe": {
+        "surface": "侧栏 ~#F5F4F2 → 主区 #FFFFFF → 右栏卡 ~#FAFAFA + 1px solid #EBEAE7",
+        "color": "90%+ 暖灰中性色 + 统一选中暖石色 ~#ECEAE5 + 主聚焦近黑 #181818；彩色仅压缩进文件夹锚点/状态小图标/故障红框",
+        "typography": "形状编码实体头像（圆+黑白人像/黑圆角方星标/描边圆角方节点）、未读黑点置于 tabular-nums 时间左侧、统一 ⌘+N/⌘+K/↵ 键帽"
+      },
+      "tokens_estimated": {
+        "sidebar_bg": "#F5F4F2",
+        "canvas_bg": "#FFFFFF",
+        "rail_card_bg": "#FAFAFA",
+        "active_tint": "#ECEAE5",
+        "accent_ink": "#181818",
+        "hairline": "#EBEAE7"
+      },
+      "key_patterns": [
+        "shape-coded-actor-avatars",
+        "monochrome-human-portraits",
+        "icon-only-tinted-status-pills",
+        "unread-dot-left-of-tabular-time",
+        "actionable-needs-attention-card",
+        "inline-kbd-hints-cmd-n-cmd-k-enter"
+      ],
+      "motion_budget": "严禁 A14 特效；反推工程建议推荐 #64/#71（180ms 审计行快查浮层）与 #65/#72（420ms scaleY 今日高光周柱）",
+      "recommended_motion_ids": [
+        "64",
+        "65"
+      ],
+      "anti_context": "高密度金融多表台账、强情绪消费级营销落地页",
+      "pitfalls_to_fix": [
+        "浮层绝不可盖住后续 3 行以上邻近标题",
+        "图表日期区间与柱数/汇总口径必须自洽，历史柱保持足够对比度",
+        "勿在顶栏与左下侧栏重复渲染用户头像入口",
+        "白底辅助文字保持 APCA |Lc| ≥ 60 / WCAG AA ≥ 4.5:1"
+      ],
+      "keywords": [
+        "dashboard",
+        "activity",
+        "audit-log",
+        "ai-actions",
+        "warm-monochrome",
+        "needs-attention",
+        "workflows",
+        "nuvio",
+        "仪表盘",
+        "动态流",
+        "审计台",
+        "工作台"
       ]
     }
   ],
