@@ -24,13 +24,19 @@ SKIP_SUFFIXES = {".pyc"}
 
 
 def find_gh() -> str:
+    in_agy = bool(os.environ.get("ANTIGRAVITY_AGENT") or os.environ.get("ANTIGRAVITY_PLUGIN_SHIM_DIR"))
     launcher = Path.home() / ".gemini/config/plugins/github/skills/github/scripts/gh"
-    if launcher.exists() and os.access(launcher, os.X_OK):
+    if in_agy and launcher.exists() and os.access(launcher, os.X_OK):
         return str(launcher)
     system_gh = shutil.which("gh")
     if system_gh:
         return system_gh
-    sys.exit("ERROR: gh CLI launcher not found. Enable/sign in to the GitHub plugin first.")
+    if launcher.exists() and os.access(launcher, os.X_OK):
+        return str(launcher)
+    sys.exit(
+        "ERROR: gh CLI not found. Inside Antigravity, sign in to the GitHub plugin; "
+        "in external terminals / Gemini CLI, run `brew install gh && gh auth login`."
+    )
 
 
 def gh_api(gh: str, endpoint: str, method: str = "GET", payload: dict | None = None) -> dict:
