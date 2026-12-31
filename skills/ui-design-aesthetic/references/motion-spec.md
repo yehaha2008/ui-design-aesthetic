@@ -225,3 +225,4 @@ AI 产品最核心的体验痛点是模型思考/语音/生图那 `3–10s` 的�
 | **Liquid Gooey（液态粘连）** | SVG `feGaussianBlur` + `feColorMatrix` alpha 阈值融合（极克制使用） | 胶囊按钮展开合并、多选气泡聚合 |
 | **Image Generation Mosaic Loader** | 从低分辨率彩色马赛克网格随进度逐格清晰演变为成图 | AI 生图、视觉内容加载过渡 |
 | **BotAvatars（动态表情智能体头像）** | 2D Canvas 矢量充气造型 + 眨眼/环顾微动作，内置 `idle / working / sleeping` 三态交叉动画，零 WebGL 依赖，支持 `prefers-reduced-motion` 静帧 | Agent 在线状态人格化表达（补齐 `Libraries.dev` 9/9 开源包） |
+| **`#66` Rotary Dial ↔ Station List Scrub Morph（旋钮刻度盘与频率列表双态切换）** | 阻尼弧形刻度旋钮 + 首位补零 `tabular-nums` 频率数字，260ms `cubic-bezier(0.22, 1, 0.36, 1)` 切换至居中红色播放定线纵向列表与底部深炭微型频率胶囊；支持中途折返，`prefers-reduced-motion` 回退至离散步进按钮与静态列表 | 移动端音频/电台、智能家居温控与硬件伴侣 App（源自 Geex Arts / Slava Kornilov Radio 实拍视频） |

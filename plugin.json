@@ -1,9 +1,9 @@
 {
   "name": "ui-design-aesthetic",
   "displayName": "UI Design & Layout Aesthetic",
-  "version": "2.5.0",
+  "version": "2.7.0",
   "repository": "https://github.com/yehaha2008/ui-design-aesthetic",
-  "description": "Global multi-platform UI layout, motion, pixel-craft & design-intelligence engine (v2.5): layout-spec v2.0 (R01-R24 + 6-system routing + Nuvio audit grammar), Page Recipes (PR-01..PR-05 incl. Nuvio Activity prototype), motion-spec v1.4 (M01-M10, 72 showcase templates / 65 indexed KB templates + 120Hz/8ms perf & choreography physics), craft-and-copy discipline (3-layer slop remediation, UI copy truth, Phosphor/Fontshare infra, Operational UI defaults), A01-A26 anti-patterns, 3+1 surface modes, BM25 Design Brief engine, APCA-W3 & HCT color-audit engine, runtime DOM/focus-shift probe, automated showcase QA, and ui-design-reviewer subagent.",
+  "description": "Global multi-platform UI layout, motion, art-direction & design-intelligence engine (v2.7): layout-spec v2.0 (R01-R24 + 6-system routing + Nuvio audit grammar), Page Recipes (PR-01..PR-10, incl. 5 mobile recipes), motion-spec v1.4 (M01-M10, 66 indexed templates / 72 showcase cards + 120Hz/8ms perf & choreography physics), 8 curated visual examples (2 desktop + 6 mobile), craft-and-copy + Art Direction Gate & Visual Asset Law (no cartoon SVG stand-ins, no image-gen UI text, Base64 inline, zero blind handoff), A01-A27 anti-patterns, 3+1 surface modes, BM25 Design Brief engine, APCA-W3 & HCT color-audit engine, runtime DOM/focus-shift probe, automated showcase QA, and ui-design-reviewer subagent.",
   "suggestedPrompts": [
     "运行 recommend-design.py 为当前项目生成设计简报与模式安全动效方案",
     "用 color-audit.py 从品牌主色派生暗/亮双主题 APCA 感知对比色板",

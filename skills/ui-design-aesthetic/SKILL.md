@@ -26,8 +26,8 @@ description: >-
 
 生成方案或视觉代码前，必须读取以下参考文件校验品味边界：
 
-- 必读审美与动效黑名单：[anti-patterns.md](./references/anti-patterns.md)（严格避开 25 类廉价感 / AI 味、性能陷阱与编排反模式 `A01`–`A25`）
-- 必读像素工艺、文案纪律与三层反廉价治理：[craft-and-copy.md](./references/craft-and-copy.md)（3 秒直白文案、Layer 3→2→1 修复优先级、同心圆角、`overflow-x: clip`、品牌色相 `±40°` 与后台硬默认）
+- 必读审美与动效黑名单：[anti-patterns.md](./references/anti-patterns.md)（严格避开 27 类廉价感 / AI 味、性能陷阱、编排与视觉资产反模式 `A01`–`A27`）
+- 必读像素工艺、文案纪律与美术指导硬闸门：[craft-and-copy.md](./references/craft-and-copy.md)（Art Direction 4 项前置锁死、生图/代码分工与零盲交红线、3 秒直白文案、Layer 3→2→1 排错、同心圆角、`overflow-x: clip`、品牌色相 `±40°` 与后台硬默认）
 - 必读整页版式配方库：[page-recipes.md](./references/page-recipes.md)（按三态模式调用已验证的整页章节骨架、宏观栅格与 Token 配方 `PR-01`–`PR-XX`）
 - 必读交互动效规范：[motion-spec.md](./references/motion-spec.md)（对齐 `M01`–`M10` 时长/弹簧阶梯、键盘零动画、可中断过渡、AI 状态机与多模态等待）
 - 必读标杆基准：[taste-benchmarks.md](./references/taste-benchmarks.md)（对齐留白比例、字重对比与层级克制感）

@@ -1,6 +1,6 @@
 # ui-design-aesthetic（全局 UI 排版与审美插件）
 
-将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`，`layout-spec v2.0`）**、**整页版式配方库（`Page Recipes`，`PR-01`–`PR-05`，含 Nuvio Activity 独立原型）**、**10 条交互动效规范（`M01`–`M10`，`motion-spec v1.4`，72 套交互展厅模版 + 120Hz/8ms 性能红线与编排物理）**、**像素工艺与文案真实性治理（`craft-and-copy.md`）**、**26 条审美/动效/工艺黑名单（`A01`–`A26`）**、**`v2.5.0` 结构化 BM25 设计简报引擎**、**三态界面模式（`Operate / Read / Persuade`）**、**APCA-W3 & HCT 色彩算法** 与 **运行时 DOM / 抖动探针** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
+将多端原生应用 **6 大类 24 条排版规范（`R01`–`R24`，`layout-spec v2.0`）**、**整页版式配方库（`Page Recipes`，`PR-01`–`PR-10`，含 5 套桌面/通用 + 5 套移动端标杆配方与 Nuvio Activity 独立原型）**、**10 条交互动效规范（`M01`–`M10`，`motion-spec v1.4`，66 条索引动效 / 72 套交互展厅模版 + 120Hz/8ms 性能红线与编排物理）**、**像素工艺、文案真实性与美术指导硬闸门（`craft-and-copy.md`）**、**27 条审美/动效/工艺黑名单（`A01`–`A27`）**、**`v2.7.0` 结构化 BM25 设计简报引擎**、**三态界面模式（`Operate / Read / Persuade`）**、**APCA-W3 & HCT 色彩算法** 与 **运行时 DOM / 抖动探针** 打包为 Antigravity 全局插件，所有项目和 Agent 自动生效。
 
 ## 目录结构
 
@@ -18,7 +18,7 @@ ui-design-aesthetic/
     └── ui-design-aesthetic/
         ├── SKILL.md                             # Brief → Build → Distill/Break → Polish 执行流 (v2.4)
         ├── data/
-        │   └── knowledge-base.json              # 结构化索引：3 模式 + 6 体系 + 4 整页配方 + 63 动效 + 8 决策规则
+        │   └── knowledge-base.json              # 结构化索引：3 模式 + 6 体系 + 10 整页配方 + 66 动效 + 8 决策规则
         ├── scripts/
         │   ├── recommend-design.py              # 本地 BM25 设计简报与 DTCG/CSS Token 生成器
         │   ├── color-audit.py                   # APCA-W3 感知对比度 + CIE L* Tone + 厌恶色修正 + 双主题派生
@@ -27,14 +27,14 @@ ui-design-aesthetic/
         │   ├── layout-spec.md                   # 24 条排版规范 + 6 大体系特征/共性/项目路由 (v2.0)
         │   ├── page-recipes.md                  # 整页版式配方库（章节骨架/宏观栅格/Token 配方/避坑清单）
         │   ├── motion-spec.md                   # 10 条交互动效、120Hz/8ms 性能红线与编排物理（M01-M10, v1.4）
-        │   ├── craft-and-copy.md                # 像素工艺、3 秒文案纪律、三层排错优先级与后台硬默认 (v2.4)
+        │   ├── craft-and-copy.md                # 像素工艺、3 秒文案纪律、美术指导硬闸门与后台硬默认 (v2.6)
         │   ├── refinement-playbooks.md          # 三态模式 + Brief / Distill / Break / Polish 精修剧本 (v2.1)
         │   ├── showcase-effects.md              # 官网营销特效隔离库与开源库选型表
-        │   ├── anti-patterns.md                 # 25 条审美、动效与工艺黑名单（A01-A25）
-        │   └── taste-benchmarks.md              # 标杆品味锚点 + 专属补充区
+        │   ├── anti-patterns.md                 # 27 条审美、动效、工艺与资产黑名单（A01-A27）
+        │   └── taste-benchmarks.md              # 标杆品味锚点 + 专属补充区（含移动端 6 大锚点）
         └── examples/
             ├── README.md                        # 参考图库说明
-            ├── good/                            # 标杆界面批注（含 affectUI 示例）
+            ├── good/                            # 8 套标杆界面图文（2 套 affectUI 桌面端 + 6 套移动端）
             └── bad/                             # 反面界面截图 + 批注
 ```
 

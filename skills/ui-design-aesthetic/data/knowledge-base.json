@@ -1,6 +1,6 @@
 {
-  "version": "2.5.0",
-  "description": "Structured design knowledge index for ui-design-aesthetic v2.5.0: 3 surface modes, 6 layout systems, 5 full-page UI recipes (PR-01..PR-05), 65 indexed motion templates (72 showcase cards), 8 declarative decision rules, 8 universal commonalities, plus craft-and-copy & 120Hz/8ms motion perf discipline.",
+  "version": "2.7.0",
+  "description": "Structured design knowledge index for ui-design-aesthetic v2.7.0: 3 surface modes, 6 layout systems, 10 full-page UI recipes (PR-01..PR-10, incl. 5 mobile recipes), 66 indexed motion templates (72 showcase cards), 8 declarative decision rules, 8 universal commonalities, plus craft-and-copy, Art Direction Gate & Visual Asset Law, and 120Hz/8ms motion perf discipline.",
   "modes": [
     {
       "id": "operate",
@@ -38,7 +38,39 @@
         "风控",
         "监控",
         "数据",
-        "协作"
+        "协作",
+        "库存",
+        "物流",
+        "报价",
+        "盘点",
+        "看板",
+        "运营",
+        "异常",
+        "电商",
+        "商城",
+        "购物",
+        "购物车",
+        "商详",
+        "结算",
+        "inventory",
+        "logistics",
+        "delivery",
+        "quoting",
+        "bento",
+        "ops",
+        "ecommerce",
+        "commerce",
+        "shop",
+        "cart",
+        "checkout",
+        "pdp",
+        "radio",
+        "player",
+        "audio",
+        "utility",
+        "播放器",
+        "收音机",
+        "仪表"
       ]
     },
     {
@@ -75,7 +107,14 @@
         "blog",
         "journal",
         "editor",
-        "reader"
+        "reader",
+        "游记",
+        "日记",
+        "相册",
+        "diary",
+        "地图",
+        "日志",
+        "photo-journal"
       ]
     },
     {
@@ -111,7 +150,16 @@
         "website",
         "demo",
         "hardware",
-        "硬件"
+        "硬件",
+        "旅行",
+        "旅游",
+        "目的地",
+        "发现",
+        "预订",
+        "travel",
+        "destination",
+        "lifestyle",
+        "booking"
       ]
     }
   ],
@@ -2409,6 +2457,42 @@
         "dashboard",
         "saas"
       ]
+    },
+    {
+      "id": "66",
+      "name": "Rotary Dial ↔ Station List Scrub Morph（旋钮刻度盘与频率列表双态切换）",
+      "source": "Geex Arts / Slava Kornilov Radio (inferred from mp4)",
+      "category": "product",
+      "modes_allowed": [
+        "operate",
+        "persuade"
+      ],
+      "physics": "damped-scrub-zero-bounce",
+      "params": "enter: 260ms cubic-bezier(0.22, 1, 0.36, 1); exit: 180ms; properties: transform, opacity; tabular-nums + muted leading zero; prefers-reduced-motion: discrete step buttons & static list; verified_live: false",
+      "why": "Pair tactile precision scrubbing (rotary arc dial) with fast linear browsing (center-ruled list + mini frequency capsule) inside one single-focus mobile utility screen",
+      "anti_context": "多表联动管理后台与长文阅读页",
+      "keywords": [
+        "rotary-dial",
+        "radio",
+        "player",
+        "scrub",
+        "list-morph",
+        "mobile",
+        "hardware",
+        "tactile",
+        "旋钮",
+        "刻度盘",
+        "收音机",
+        "播放器",
+        "双态切换",
+        "移动端"
+      ],
+      "motion_type": "gestures-spatial",
+      "ui_surfaces": [
+        "mobile",
+        "hardware",
+        "media"
+      ]
     }
   ],
   "decision_rules": [
@@ -2479,12 +2563,26 @@
         "mobile",
         "phone",
         "tablet",
-        "foldable"
+        "foldable",
+        "移动端",
+        "app",
+        "电商",
+        "商城",
+        "旅行",
+        "游记",
+        "播放器",
+        "收音机",
+        "库存",
+        "报价",
+        "ecommerce",
+        "travel",
+        "journal"
       ],
       "constraints": [
         "严守 Safe Area / Insets（Background Edge-to-Edge）",
         "触控热区 iOS 44pt / Android 48dp",
-        "支持 Vertical Compact 横屏高度压缩与 Filter/FAB 跨断点迁移"
+        "支持 Vertical Compact 横屏高度压缩与 Filter/FAB 跨断点迁移",
+        "照片叠字须使用 120–160px 局部渐变压暗，主色卡片文本须通过 color-audit.py 核验 APCA 对比度"
       ]
     },
     {
@@ -2838,7 +2936,297 @@
         "仪表盘",
         "动态流",
         "审计台",
-        "工作台"
+        "工作台",
+        "活动日志",
+        "异常",
+        "协作",
+        "审计",
+        "activity-log",
+        "audit"
+      ]
+    },
+    {
+      "id": "PR-06",
+      "name": "瑞士工业感单焦点移动端仪表工具（Tactile Hardware-Instrument Utility）",
+      "mode": "operate",
+      "source": "Material iOS Radio + Geex Arts / Slava Kornilov video (2026-12)",
+      "verified_live": false,
+      "section_cadence": "极简顶栏（大标题 + 右角视图切换）→ 核心读数舞台（实体标签 + 超大首位补零灰化 tabular-nums 数值 + FM/AM 微切换）→ 弧形刻度旋钮盘 ↔ 居中红线纵向频率列表与底部深炭微型频率胶囊 → 底部大留白三键传输控制",
+      "macro_grid": "390px 单屏锁高 100dvh 零纵向溢出（严守 Safe Area 避让灵动岛与 Home Indicator）；834px / 横屏 Vertical Compact 转为左读数右旋钮双栏并排并压缩顶栏高度",
+      "token_recipe": {
+        "surface": "哑光浅灰纸感画布 ~#EBEBEB/#F2F2F0 → 刻度盘微凹浅槽 → 白色浮标指针钮与柔和内阴影",
+        "color": "95%+ 中性浅灰 + 炭黑 #181818 + 唯一焦橙强调色 ~#FF5A1F（仅点亮指针、激活模式与当前定线）",
+        "typography": "几何无衬线超大 tabular-nums（48–56pt），前导零低对比灰化降权，有效数值高对比炭黑"
+      },
+      "tokens_estimated": {
+        "canvas_bg": "#EBEBEB",
+        "surface_elevated": "#F2F2F0",
+        "ink": "#181818",
+        "accent_orange": "#FF5A1F"
+      },
+      "key_patterns": [
+        "leading-zero-muted-tabular-nums",
+        "rotary-dial-to-list-morph",
+        "single-accent-orange-needle",
+        "minimal-three-button-transport"
+      ],
+      "motion_budget": "严禁 A14 炫技；核心物理交互绑定 #66（Rotary Dial ↔ Station List Scrub Morph，260ms 阻尼切换）",
+      "recommended_motion_ids": [
+        "66"
+      ],
+      "anti_context": "多表联动运营后台、高信息密度社区信息流、长篇文档阅读页",
+      "pitfalls_to_fix": [
+        "忽略原海报右缘 Guidels 拼写错与 {0029} 占位字符",
+        "确保 FM/AM、视图切换与三枚传输控制键热区 ≥ 44×44pt",
+        "prefers-reduced-motion 下回退至离散步进按钮与静态列表切换"
+      ],
+      "keywords": [
+        "radio",
+        "player",
+        "audio",
+        "hardware",
+        "tactile",
+        "dial",
+        "utility",
+        "ios",
+        "mobile",
+        "收音机",
+        "播放器",
+        "音频",
+        "仪表",
+        "旋钮",
+        "瑞士",
+        "硬件",
+        "计时器",
+        "移动端",
+        "工具"
+      ]
+    },
+    {
+      "id": "PR-07",
+      "name": "暖砂纹理 Bento 移动端运营与报价台（Warm-Sand Textured Bento Mobile Ops）",
+      "mode": "operate",
+      "source": "Ron Design Inventory/Delivery/Quoting + Token Sheet (2026-12)",
+      "verified_live": false,
+      "section_cadence": "Inventory 看板屏（品牌小标 + 筛选胶囊条 + 亮黄 Orders 纹理柱卡 + 暖橙 Stock 纹理饼卡 + 底部五键悬浮胶囊坞）→ Delivery 异常屏（状态标题 + 极简虚线路径图 + 叠放真实棚拍产品卡）→ Quoting 选品屏（2 列摄影选择卡 + 亮黄选中态 + 悬浮 Create quote 主栏）",
+      "macro_grid": "390px 下左右安全边距 16px、Bento 卡间距 12px、圆角 20–24px；834px 下 Orders/Stock 双列并排、选品扩至 3–4 列、底坞收敛为左侧 Navigation Rail",
+      "token_recipe": {
+        "surface": "暖砂雾面背景 → 高明度亮黄 #F5ED31 / 暖橙 #FF934F Bento 主卡 → 半透明磨砂胶囊控件",
+        "color": "Token Sheet 实测双主色 #F5ED31 / #FF934F + 极黑 #0D0C0B 墨色 + 中性 #DDDDDD/#FFFFFF，斜纹/点阵/渐变纹理编码图表类别（色盲友好）",
+        "typography": "实测字体 Urbanist，所有订单/库存/价格数值强制 tabular-nums，异常标题直白短句"
+      },
+      "tokens_estimated": {
+        "font_family": "Urbanist (measured from Token Sheet)",
+        "accent_yellow": "#F5ED31 (measured)",
+        "accent_orange": "#FF934F (measured)",
+        "neutral_gray": "#DDDDDD (measured)",
+        "white": "#FFFFFF (measured)",
+        "ink_black": "#0D0C0B (measured)"
+      },
+      "key_patterns": [
+        "warm-sand-matte-canvas",
+        "pattern-encoded-bento-charts",
+        "floating-five-slot-pill-dock",
+        "real-product-photo-exception-card"
+      ],
+      "motion_budget": "严禁 A14 特效；推荐 #38（方向感知切换）与 #65（单焦点柱形 scaleY 显现）",
+      "recommended_motion_ids": [
+        "38",
+        "65"
+      ],
+      "anti_context": "传统金融超密报表、强沉浸长文阅读器、严肃政务表单",
+      "pitfalls_to_fix": [
+        "硬性对比度修复：Quoting 亮黄 #F5ED31 选中卡严禁用白字，必须改为 #0D0C0B 炭黑字",
+        "暖砂底上半透明圆形返回/更多按钮需补 1px 细描边与 ≥44×44pt 热区",
+        "产品图严禁用简笔画 SVG 冒充硬件（A27）"
+      ],
+      "keywords": [
+        "inventory",
+        "logistics",
+        "delivery",
+        "quoting",
+        "bento",
+        "ops",
+        "mobile",
+        "urbanist",
+        "库存",
+        "物流",
+        "异常",
+        "报价",
+        "运营",
+        "看板",
+        "移动端",
+        "纹理",
+        "bento"
+      ]
+    },
+    {
+      "id": "PR-08",
+      "name": "全幅摄影发现流与磨砂浮卡详情（Editorial Full-Bleed Discovery & Frosted Sheet）",
+      "mode": "persuade",
+      "source": "Bromo Mountain 3-screen + Nusa Penida 2-screen (2026-12)",
+      "verified_live": false,
+      "section_cadence": "发现首页（全幅摄影弧形页头 + 跨界悬浮双列白卡 / 或搜索筛选栏 → 单主色激活分类轨 → 56–62% 卡宽右缘窥视横滑 Peek-Scroll → 热门横卡）→ 2 列错落高度摄影瀑布流 → 满屏摄影 + 16px 内缩磨砂浮卡详情（三指标同行 + 高对比白按钮 Book Now）",
+      "macro_grid": "390px 边距 16px、卡间距 12px，横滑卡宽 56–62% 自然露出次卡边缘；834px 瀑布流扩至 3 列，详情演进为左主图右信息双栏（R14）",
+      "token_recipe": {
+        "surface": "纯白画布 #FFFFFF + 高清自然摄影 → 详情页中性暗色磨砂或带品牌色相半透明浮卡（blur 16px，守 A24 blur < 20px）",
+        "color": "单一品牌主色（如深海青 ~#1F5653，±40° 色相纪律）贯穿筛选、激活态与底栏",
+        "typography": "粗体无衬线标题 + 精简三指标同行（评分/气温/天数，tabular-nums）"
+      },
+      "tokens_estimated": {
+        "canvas_bg": "#FFFFFF",
+        "brand_teal": "#1F5653",
+        "frosted_blur": "16px",
+        "peek_card_width": "56-62%"
+      },
+      "key_patterns": [
+        "arc-hero-bridge-kpi-card",
+        "peek-scroll-carousel-56-62",
+        "staggered-2col-photo-masonry",
+        "inset-frosted-detail-sheet"
+      ],
+      "motion_budget": "整页仅保留 1 处核心视觉焦点，配合 #41（局部边缘渐进模糊）与 #42（Shift Card 轻展开）",
+      "recommended_motion_ids": [
+        "41",
+        "42"
+      ],
+      "anti_context": "高频 B 端 ERP/工单台账、纯文本沉浸写作/阅读器",
+      "pitfalls_to_fix": [
+        "摄影卡片白字叠图必须叠加 120–160px 底部局部渐变压暗遮罩（Local Scrim）",
+        "磨砂浮卡内 Read More 灰字对比度偏低，改高对比白字或下划线",
+        "底部未选中 Tab 图标对比度须清晰可辨且热区 ≥44×44pt"
+      ],
+      "keywords": [
+        "travel",
+        "destination",
+        "explore",
+        "booking",
+        "lifestyle",
+        "discovery",
+        "frosted",
+        "peek-scroll",
+        "mobile",
+        "旅行",
+        "旅游",
+        "目的地",
+        "发现",
+        "预订",
+        "酒店",
+        "磨砂",
+        "浮卡",
+        "瀑布流",
+        "移动端"
+      ]
+    },
+    {
+      "id": "PR-09",
+      "name": "单色极简游记与地图双切视图（Monochrome Photo-Journal & Map Switcher）",
+      "mode": "read",
+      "source": "My Trips / Kappl 3-screen (2026-12)",
+      "verified_live": false,
+      "section_cadence": "列表视图（标题 + 右上角列表/地图二态切换，省去冗余底部 Tab Bar → 全宽圆角摄影卡）↔ 地图视图（浅灰单色矢量底图 + 圆角实景缩略图 Pin 原地展开 + 底部唯一黑胶囊 CTA）→ 详情阅读视图（58% 圆底头图衔接平静纯白阅读栏 + 极简路线示意图）",
+      "macro_grid": "390px 左右边距 16px、列表卡高 140–160px/圆角 12–16px；834px / 桌面升级为左列表右常驻地图双栏（R14 24dp），正文栏锁宽 640–760px（R16）",
+      "token_recipe": {
+        "surface": "纯白画布 #FFFFFF + 浅灰单色地图底 #F2F3F5 + 单纯黑主胶囊 #111111",
+        "color": "极致黑白单色纪律，UI 零装饰彩色，100% 色彩表现力由用户摄影提供",
+        "typography": "简洁无衬线阅读体系，正文 APCA |Lc| ≥ 75、行高 1.5–1.6×，日期与天数 tabular-nums"
+      },
+      "tokens_estimated": {
+        "canvas_bg": "#FFFFFF",
+        "map_bg": "#F2F3F5",
+        "primary_cta": "#111111"
+      },
+      "key_patterns": [
+        "single-entity-no-tab-bar",
+        "list-map-binary-switcher",
+        "rounded-hero-to-calm-reader",
+        "photo-thumbnail-map-pins"
+      ],
+      "motion_budget": "Read 模式静态优先，仅保留 #38（列表/地图二态切换）与 180ms 原地摘要卡轻展开",
+      "recommended_motion_ids": [
+        "38"
+      ],
+      "anti_context": "多模块复杂社交平台、高频多条件电商导购台",
+      "pitfalls_to_fix": [
+        "详情页顶部状态栏与 < Back / Edit 叠在高反差照片上，须加顶部 ~88px 轻压暗遮罩或半透明圆形控件底托（≥44×44pt）",
+        "地图 Pin 缩略图之间保持避让间距并扩展点击热区至 ≥44×44pt"
+      ],
+      "keywords": [
+        "journal",
+        "diary",
+        "trip",
+        "map",
+        "photo-journal",
+        "reading",
+        "monochrome",
+        "mobile",
+        "游记",
+        "日记",
+        "相册",
+        "地图",
+        "旅行",
+        "单色",
+        "极简",
+        "阅读",
+        "移动端"
+      ]
+    },
+    {
+      "id": "PR-10",
+      "name": "画廊级极简移动端电商成交闭环（Gallery-Minimalist Mobile Commerce）",
+      "mode": "operate",
+      "source": "Nike F.C. Cart / PDP / Checkout 3-screen (2026-12)",
+      "verified_live": false,
+      "section_cadence": "Cart 购物车屏（浅灰底 + 纯白商品块 + 吸底汇总与全宽黑按钮）→ PDP 商详屏（56% 棚拍白底主图 + 跨界收藏圆钮 + 底部 40% 尺码下拉 / 60% 纯黑 Add To Bag 拇指黄金切分）→ Checkout 结算屏（单列支付勾选 + 地址 + 优惠码内置核销键 + 吸底明细与全宽 Checkout）",
+      "macro_grid": "390px 左右边距 16px、白块间距 12px（明度差代替粗边框），主按钮高 48–52px 避让 Home Indicator；834px / 桌面 PDP 转左图右信息双栏，Checkout 表单限宽 560–720px",
+      "token_recipe": {
+        "surface": "画廊浅灰底 ~#F5F5F5 → 纯白分组块 #FFFFFF → 纯黑主行动块 #0A0A0A",
+        "color": "95%+ 黑白灰三阶，仅价格使用单一克制暖红（#B9382A），零假倒计时与小红点噪点",
+        "typography": "现代无衬线清晰层级，全部价格/数量/尺码/运费/总计强制 tabular-nums"
+      },
+      "tokens_estimated": {
+        "canvas_bg": "#F5F5F5",
+        "block_bg": "#FFFFFF",
+        "primary_cta": "#0A0A0A",
+        "price_accent": "#B9382A (contrast-fixed)"
+      },
+      "key_patterns": [
+        "surface-delta-card-grouping",
+        "pdp-40-60-thumb-action-split",
+        "inline-coupon-black-icon-button",
+        "zero-promo-noise-gallery-commerce"
+      ],
+      "motion_budget": "严禁 A14 特效；推荐 #10（加购/核销即时反馈）与 #38（支付方式切换），全量可中断折返",
+      "recommended_motion_ids": [
+        "10",
+        "38"
+      ],
+      "anti_context": "多品促大促聚合卖场、重型后台数据台账",
+      "pitfalls_to_fix": [
+        "硬性口径修复：原稿 $45+$125+$54.55=$224.55 但 Total 写 $150，必须由单一状态源自动派生小计/运费/总计",
+        "原稿珊瑚红价格 #E07A70 在白底偏浅，须加深至 #B9382A 达 APCA |Lc| ≥ 60",
+        "忽略展示图左上角设计软件图标徽章"
+      ],
+      "keywords": [
+        "ecommerce",
+        "commerce",
+        "shop",
+        "cart",
+        "checkout",
+        "pdp",
+        "retail",
+        "mobile",
+        "ios",
+        "电商",
+        "商城",
+        "购物",
+        "购物车",
+        "商详",
+        "结算",
+        "极简",
+        "零售",
+        "服饰",
+        "移动端"
       ]
     }
   ],
